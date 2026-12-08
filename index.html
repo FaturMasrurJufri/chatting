@@ -6,17 +6,17 @@
   <title>AURUM PRIVÉ — Ruang Obrolan Privat</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-obsidian: #07090d;
-      --bg-surface: #11151d;
+      --bg-surface: #10141c;
       --bg-elevated: #171c26;
-      --bg-glass: rgba(15, 19, 27, 0.82);
+      --bg-glass: rgba(13, 17, 24, 0.86);
       --gold-1: #9f7a24;
       --gold-2: #d4af37;
       --gold-3: #f5df98;
-      --emerald-glow: rgba(16, 185, 129, 0.16);
+      --emerald-glow: rgba(16, 185, 129, 0.14);
       --gold-glow: rgba(212, 175, 55, 0.14);
       --border-subtle: rgba(212, 175, 55, 0.22);
       --border-strong: rgba(212, 175, 55, 0.45);
@@ -24,8 +24,6 @@
       --text-muted: #98a0b3;
       --danger: #e05252;
       --green-live: #22c55e;
-      --radius-lg: 18px;
-      --radius-md: 14px;
     }
 
     * {
@@ -46,223 +44,17 @@
 
     body {
       background-image:
-        radial-gradient(circle at 15% 12%, var(--gold-glow), transparent 42%),
-        radial-gradient(circle at 85% 88%, var(--emerald-glow), transparent 45%);
+        radial-gradient(circle at 12% 10%, var(--gold-glow), transparent 42%),
+        radial-gradient(circle at 88% 90%, var(--emerald-glow), transparent 45%);
     }
 
-    /* Scrollbar */
     ::-webkit-scrollbar { width: 5px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.28); border-radius: 10px; }
 
-    /* Utilities */
     .hidden { display: none !important; }
 
-    .gold-text {
-      background: linear-gradient(135deg, var(--gold-3) 0%, var(--gold-2) 55%, var(--gold-1) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    /* ==================== LOCK SCREEN ==================== */
-    #lockScreen {
-      position: fixed;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      overflow-y: auto;
-      z-index: 20;
-    }
-
-    .vault-card {
-      width: 100%;
-      max-width: 420px;
-      background: linear-gradient(180deg, rgba(22, 27, 37, 0.94), rgba(11, 14, 20, 0.96));
-      border: 1px solid var(--border-subtle);
-      border-radius: 24px;
-      padding: 30px 24px 24px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(245, 223, 152, 0.14);
-      backdrop-filter: blur(18px);
-      position: relative;
-    }
-
-    .vault-emblem {
-      width: 60px;
-      height: 60px;
-      margin: 0 auto 14px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, rgba(245, 223, 152, 0.22), rgba(212, 175, 55, 0.05));
-      border: 1px solid var(--border-strong);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 0 28px rgba(212, 175, 55, 0.2);
-    }
-
-    .vault-title {
-      font-family: 'Cinzel', serif;
-      font-size: 1.55rem;
-      letter-spacing: 0.14em;
-      text-align: center;
-      margin-bottom: 4px;
-    }
-
-    .vault-subtitle {
-      text-align: center;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-bottom: 22px;
-      line-height: 1.45;
-    }
-
-    .alert-banner {
-      background: rgba(224, 82, 82, 0.12);
-      border: 1px solid rgba(224, 82, 82, 0.4);
-      color: #fca5a5;
-      font-size: 0.76rem;
-      padding: 10px 12px;
-      border-radius: 12px;
-      margin-bottom: 16px;
-      line-height: 1.45;
-    }
-
-    .field-group {
-      margin-bottom: 14px;
-    }
-
-    .field-label {
-      display: block;
-      font-size: 0.74rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--gold-3);
-      margin-bottom: 6px;
-      font-weight: 600;
-    }
-
-    .input-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-
-    .vault-input {
-      width: 100%;
-      background: rgba(7, 9, 13, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      color: var(--text-main);
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 0.92rem;
-      font-family: inherit;
-      outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-
-    .vault-input:focus {
-      border-color: var(--gold-2);
-      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.14);
-    }
-
-    .toggle-pin-btn {
-      position: absolute;
-      right: 10px;
-      background: none;
-      border: none;
-      color: var(--text-muted);
-      cursor: pointer;
-      padding: 6px;
-      display: flex;
-      align-items: center;
-    }
-
-    .btn-gold {
-      width: 100%;
-      margin-top: 8px;
-      padding: 13px 18px;
-      border: none;
-      border-radius: 13px;
-      background: linear-gradient(135deg, var(--gold-3) 0%, var(--gold-2) 52%, var(--gold-1) 100%);
-      color: #141006;
-      font-weight: 700;
-      font-size: 0.92rem;
-      letter-spacing: 0.04em;
-      cursor: pointer;
-      box-shadow: 0 10px 24px rgba(212, 175, 55, 0.25);
-      transition: transform 0.15s, filter 0.2s;
-    }
-
-    .btn-gold:hover { filter: brightness(1.06); }
-    .btn-gold:active { transform: scale(0.985); }
-    .btn-gold:disabled { opacity: 0.55; cursor: not-allowed; }
-
-    .security-pill {
-      margin-top: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      font-size: 0.72rem;
-      color: var(--text-muted);
-    }
-
-    .vault-footer {
-      margin-top: 18px;
-      padding-top: 14px;
-      border-top: 1px solid rgba(255, 255, 255, 0.07);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .dev-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: rgba(34, 197, 94, 0.08);
-      border: 1px solid rgba(34, 197, 94, 0.28);
-      font-size: 0.72rem;
-      color: #bbf7d0;
-      letter-spacing: 0.02em;
-    }
-
-    .pulse-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--green-live);
-      box-shadow: 0 0 8px var(--green-live);
-      animation: pulseGreen 1.8s infinite;
-    }
-
-    @keyframes pulseGreen {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.35); opacity: 0.55; }
-    }
-
-    .btn-text-gold {
-      background: none;
-      border: 1px solid var(--border-subtle);
-      color: var(--gold-3);
-      font-size: 0.74rem;
-      padding: 6px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-      font-family: inherit;
-      transition: background 0.2s;
-    }
-
-    .btn-text-gold:hover {
-      background: rgba(212, 175, 55, 0.12);
-    }
-
-    /* ==================== CHAT SHELL ==================== */
+    /* ==================== MAIN CHAT SHELL ==================== */
     #chatScreen {
       display: flex;
       flex-direction: column;
@@ -270,64 +62,101 @@
       height: 100dvh;
       max-width: 860px;
       margin: 0 auto;
-      background: rgba(10, 13, 19, 0.72);
+      background: rgba(10, 13, 19, 0.78);
       border-left: 1px solid rgba(212, 175, 55, 0.12);
       border-right: 1px solid rgba(212, 175, 55, 0.12);
       position: relative;
     }
 
+    /* Header */
     .chat-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 16px;
+      padding: 11px 14px;
       background: var(--bg-glass);
       backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border-subtle);
       z-index: 10;
-      gap: 10px;
+      gap: 8px;
     }
 
-    .room-meta {
+    .room-trigger {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
       min-width: 0;
+      background: none;
+      border: none;
+      color: inherit;
+      text-align: left;
+      cursor: pointer;
+      padding: 2px 4px;
+      border-radius: 12px;
+      transition: background 0.18s;
+    }
+
+    .room-trigger:hover {
+      background: rgba(212, 175, 55, 0.08);
     }
 
     .room-avatar {
       width: 40px;
       height: 40px;
       border-radius: 13px;
-      background: linear-gradient(135deg, rgba(245, 223, 152, 0.2), rgba(159, 122, 36, 0.12));
+      background: linear-gradient(135deg, rgba(245, 223, 152, 0.22), rgba(159, 122, 36, 0.12));
       border: 1px solid var(--border-strong);
       display: flex;
       align-items: center;
       justify-content: center;
       font-family: 'Cinzel', serif;
       font-weight: 700;
+      font-size: 1.05rem;
       color: var(--gold-3);
       flex-shrink: 0;
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.15);
     }
 
     .room-text { min-width: 0; }
 
+    .room-name-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
     .room-name {
       font-weight: 700;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
       color: var(--gold-3);
+      max-width: 170px;
     }
 
     .room-status {
       display: flex;
       align-items: center;
-      gap: 6px;
-      font-size: 0.71rem;
+      gap: 5px;
+      font-size: 0.7rem;
       color: var(--text-muted);
       margin-top: 2px;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green-live);
+      box-shadow: 0 0 8px var(--green-live);
+      animation: pulseGreen 1.8s infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes pulseGreen {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.5; }
     }
 
     .header-actions {
@@ -335,6 +164,28 @@
       align-items: center;
       gap: 6px;
       flex-shrink: 0;
+    }
+
+    .btn-room-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border-strong);
+      background: linear-gradient(135deg, rgba(245, 223, 152, 0.16), rgba(159, 122, 36, 0.1));
+      color: var(--gold-3);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s;
+      white-space: nowrap;
+    }
+
+    .btn-room-pill:hover {
+      background: linear-gradient(135deg, rgba(245, 223, 152, 0.28), rgba(159, 122, 36, 0.18));
     }
 
     .icon-btn {
@@ -349,6 +200,7 @@
       justify-content: center;
       cursor: pointer;
       transition: all 0.18s;
+      flex-shrink: 0;
     }
 
     .icon-btn:hover {
@@ -363,11 +215,74 @@
       background: rgba(224, 82, 82, 0.12);
     }
 
+    /* Sub-bar Identitas & Developer Badge */
+    .sub-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 14px;
+      background: rgba(8, 11, 16, 0.85);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.73rem;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .identity-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: border-color 0.18s;
+    }
+
+    .identity-chip:hover {
+      border-color: var(--border-strong);
+    }
+
+    .identity-chip strong {
+      color: var(--gold-3);
+      font-weight: 600;
+    }
+
+    .identity-edit-tag {
+      color: var(--gold-2);
+      font-size: 0.68rem;
+      text-decoration: underline;
+      margin-left: 2px;
+    }
+
+    .dev-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.08);
+      border: 1px solid rgba(34, 197, 94, 0.25);
+      font-size: 0.69rem;
+      color: #bbf7d0;
+    }
+
+    .config-banner {
+      background: rgba(224, 82, 82, 0.14);
+      border-bottom: 1px solid rgba(224, 82, 82, 0.4);
+      color: #fca5a5;
+      font-size: 0.75rem;
+      padding: 8px 14px;
+      text-align: center;
+    }
+
     /* Message Feed */
     .chat-feed {
       flex: 1;
       overflow-y: auto;
-      padding: 18px 16px 20px;
+      padding: 16px 14px 20px;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -377,7 +292,7 @@
     .empty-state {
       margin: auto;
       text-align: center;
-      max-width: 300px;
+      max-width: 310px;
       padding: 24px 18px;
       border-radius: 18px;
       background: rgba(255, 255, 255, 0.025);
@@ -387,9 +302,13 @@
       line-height: 1.55;
     }
 
+    .empty-state strong {
+      color: var(--gold-3);
+    }
+
     .date-divider {
       align-self: center;
-      font-size: 0.69rem;
+      font-size: 0.68rem;
       color: var(--gold-3);
       background: rgba(212, 175, 55, 0.1);
       border: 1px solid rgba(212, 175, 55, 0.2);
@@ -403,11 +322,11 @@
       display: flex;
       flex-direction: column;
       max-width: 82%;
-      animation: msgIn 0.22s ease-out;
+      animation: msgIn 0.2s ease-out;
     }
 
     @keyframes msgIn {
-      from { opacity: 0; transform: translateY(8px); }
+      from { opacity: 0; transform: translateY(7px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
@@ -421,7 +340,6 @@
       font-size: 0.9rem;
       word-break: break-word;
       white-space: pre-wrap;
-      position: relative;
     }
 
     .msg-row.mine .msg-bubble {
@@ -475,7 +393,7 @@
       resize: none;
       max-height: 120px;
       min-height: 44px;
-      background: rgba(7, 9, 13, 0.88);
+      background: rgba(7, 9, 13, 0.9);
       border: 1px solid rgba(212, 175, 55, 0.25);
       border-radius: 20px;
       padding: 11px 16px;
@@ -502,13 +420,12 @@
       cursor: pointer;
       flex-shrink: 0;
       box-shadow: 0 4px 16px rgba(212, 175, 55, 0.3);
-      transition: transform 0.15s, opacity 0.2s;
+      transition: transform 0.15s;
     }
 
     .send-btn:active { transform: scale(0.93); }
-    .send-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
-    /* ==================== MODAL & TOAST ==================== */
+    /* ==================== MODALS ==================== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -517,20 +434,20 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 18px;
+      padding: 16px;
       z-index: 50;
     }
 
     .modal-box {
       width: 100%;
-      max-width: 480px;
-      max-height: 84vh;
+      max-width: 450px;
+      max-height: 85vh;
       overflow-y: auto;
       background: #10141c;
       border: 1px solid var(--border-strong);
       border-radius: 20px;
-      padding: 22px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
+      padding: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
     }
 
     .modal-header {
@@ -544,10 +461,158 @@
 
     .modal-title {
       font-family: 'Cinzel', serif;
-      font-size: 1.08rem;
+      font-size: 1.02rem;
       color: var(--gold-3);
       letter-spacing: 0.08em;
     }
+
+    .field-label {
+      display: block;
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold-3);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .modal-input {
+      width: 100%;
+      background: rgba(7, 9, 13, 0.9);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      color: var(--text-main);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .modal-input:focus {
+      border-color: var(--gold-2);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.14);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .btn-gold {
+      flex: 1;
+      padding: 11px 14px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold-3) 0%, var(--gold-2) 52%, var(--gold-1) 100%);
+      color: #141006;
+      font-weight: 700;
+      font-size: 0.85rem;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .btn-outline {
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: rgba(212, 175, 55, 0.08);
+      color: var(--gold-3);
+      font-weight: 600;
+      font-size: 0.82rem;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-outline:hover { background: rgba(212, 175, 55, 0.16); }
+
+    .section-divider {
+      margin: 18px 0 10px;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .room-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .room-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      gap: 8px;
+    }
+
+    .room-item.active {
+      border-color: var(--border-strong);
+      background: rgba(212, 175, 55, 0.1);
+    }
+
+    .room-item-btn {
+      flex: 1;
+      text-align: left;
+      background: none;
+      border: none;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .room-item-btn span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .active-pill {
+      font-size: 0.65rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.18);
+      color: #86efac;
+      flex-shrink: 0;
+    }
+
+    .room-item-actions {
+      display: flex;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .mini-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+    }
+
+    .mini-btn:hover { color: var(--gold-3); border-color: var(--border-strong); }
+    .mini-btn.del:hover { color: #fca5a5; border-color: rgba(224, 82, 82, 0.5); }
 
     .modal-body {
       font-size: 0.83rem;
@@ -558,7 +623,7 @@
     .modal-body h4 {
       color: var(--gold-2);
       margin: 14px 0 6px;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       text-transform: uppercase;
       letter-spacing: 0.05em;
     }
@@ -569,12 +634,12 @@
     }
 
     .license-box {
-      margin-top: 12px;
+      margin-top: 10px;
       padding: 12px;
       background: rgba(0, 0, 0, 0.4);
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 10px;
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       color: var(--text-muted);
       white-space: pre-wrap;
       line-height: 1.5;
@@ -582,7 +647,7 @@
 
     #toast {
       position: fixed;
-      top: 18px;
+      top: 16px;
       left: 50%;
       transform: translateX(-50%) translateY(-16px);
       background: rgba(18, 23, 33, 0.96);
@@ -597,11 +662,20 @@
       z-index: 99;
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
       white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     #toast.show {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 480px) {
+      .room-name { max-width: 125px; font-size: 0.9rem; }
+      .btn-room-pill { padding: 0 9px; font-size: 0.72rem; }
+      .icon-btn { width: 33px; height: 33px; }
     }
   </style>
 </head>
@@ -609,81 +683,38 @@
 
   <div id="toast"></div>
 
-  <!-- ==================== LOCK SCREEN ==================== -->
-  <section id="lockScreen">
-    <div class="vault-card">
-      <div class="vault-emblem">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f5df98" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="11" width="18" height="11" rx="3"></rect>
-          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-          <circle cx="12" cy="16" r="1.4" fill="#d4af37"></circle>
-        </svg>
-      </div>
-
-      <h1 class="vault-title gold-text">AURUM PRIVÉ</h1>
-      <p class="vault-subtitle">Ruang Obrolan Privat Terenkripsi AES-256</p>
-
-      <div id="configWarning" class="alert-banner hidden"></div>
-
-      <form id="joinForm" autocomplete="off">
-        <div class="field-group">
-          <label class="field-label" for="inputName">Nama Tampilan</label>
-          <input id="inputName" class="vault-input" type="text" maxlength="28" placeholder="Misal: Pak Fatchur" required />
-        </div>
-
-        <div class="field-group">
-          <label class="field-label" for="inputRoom">Kode Ruangan (Room ID)</label>
-          <input id="inputRoom" class="vault-input" type="text" maxlength="32" placeholder="Misal: RuangVIP63" required />
-        </div>
-
-        <div class="field-group">
-          <label class="field-label" for="inputPin">PIN / Kunci Rahasia</label>
-          <div class="input-wrap">
-            <input id="inputPin" class="vault-input" type="password" maxlength="40" placeholder="Kunci enkripsi ruangan" style="padding-right: 42px;" required />
-            <button type="button" id="togglePinBtn" class="toggle-pin-btn" aria-label="Tampilkan PIN">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                <circle cx="12" cy="12" r="3"></circle>
-              </svg>
-            </button>
-          </div>
-        </div>
-
-        <button type="submit" id="enterBtn" class="btn-gold">Buka Ruang Privat</button>
-      </form>
-
-      <div class="security-pill">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="2">
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-        </svg>
-        <span>Pesan diacak di perangkat sebelum masuk Spreadsheet</span>
-      </div>
-
-      <div class="vault-footer">
-        <div class="dev-badge">
-          <span class="pulse-dot"></span>
-          <span>developer : fatur62</span>
-        </div>
-        <button type="button" class="btn-text-gold" onclick="openReadme()">Baca Saya</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== CHAT ROOM ==================== -->
-  <main id="chatScreen" class="hidden">
+  <!-- ==================== CHAT SHELL (LANGSUNG TERBUKA) ==================== -->
+  <main id="chatScreen">
     <header class="chat-header">
-      <div class="room-meta">
-        <div class="room-avatar" id="roomAvatar">A</div>
+      <button type="button" class="room-trigger" onclick="openRoomModal()" title="Ganti atau Buat Ruang">
+        <div class="room-avatar" id="roomAvatar">L</div>
         <div class="room-text">
-          <div class="room-name" id="headerRoomName">Ruang Privat</div>
+          <div class="room-name-row">
+            <span class="room-name" id="headerRoomName">Lounge Utama</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="2.2">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
           <div class="room-status">
-            <span class="pulse-dot" style="width:6px;height:6px;"></span>
-            <span id="statusText">AES-256 Aktif • Sinkron</span>
+            <span class="pulse-dot"></span>
+            <span id="statusText">Menghubungkan...</span>
           </div>
         </div>
-      </div>
+      </button>
 
       <div class="header-actions">
+        <button type="button" class="btn-room-pill" onclick="openRoomModal()">+ Ruang</button>
+
+        <button type="button" class="icon-btn" title="Bagikan Link Ruangan ke WhatsApp" onclick="shareViaWA()">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="18" cy="5" r="3"></circle>
+            <circle cx="6" cy="12" r="3"></circle>
+            <circle cx="18" cy="19" r="3"></circle>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+          </svg>
+        </button>
+
         <button type="button" class="icon-btn" id="soundBtn" title="Suara Notifikasi" onclick="toggleSound()">
           <svg id="soundIconOn" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
@@ -696,16 +727,6 @@
           </svg>
         </button>
 
-        <button type="button" class="icon-btn" title="Bagikan Undangan via WhatsApp" onclick="shareViaWA()">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="18" cy="5" r="3"></circle>
-            <circle cx="6" cy="12" r="3"></circle>
-            <circle cx="18" cy="19" r="3"></circle>
-            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
-            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
-          </svg>
-        </button>
-
         <button type="button" class="icon-btn" title="Baca Saya" onclick="openReadme()">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="12" cy="12" r="10"></circle>
@@ -714,7 +735,7 @@
           </svg>
         </button>
 
-        <button type="button" class="icon-btn danger" title="Sapu Bersih Obrolan Ruangan" onclick="confirmClearRoom()">
+        <button type="button" class="icon-btn danger" title="Sapu Bersih Obrolan Ruangan Ini" onclick="confirmClearRoom()">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <polyline points="3 6 5 6 21 6"></polyline>
             <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
@@ -722,22 +743,32 @@
             <path d="M14 11v6"></path>
           </svg>
         </button>
-
-        <button type="button" class="icon-btn danger" title="Kunci & Keluar" onclick="lockVault()">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="3" y="11" width="18" height="11" rx="2"></rect>
-            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-          </svg>
-        </button>
       </div>
     </header>
 
+    <div class="sub-bar">
+      <button type="button" class="identity-chip" onclick="openNameModal()">
+        <span>Nama:</span>
+        <strong id="displayMyName">Tamu</strong>
+        <span class="identity-edit-tag">Ubah</span>
+      </button>
+
+      <div class="dev-badge">
+        <span class="pulse-dot" style="width:6px;height:6px;"></span>
+        <span>developer : fatur62</span>
+      </div>
+    </div>
+
+    <div id="configBanner" class="config-banner hidden">
+      URL Google Apps Script belum diisi di dalam file index.html.
+    </div>
+
     <section class="chat-feed" id="chatFeed">
-      <div class="empty-state">Memuat obrolan terenkripsi...</div>
+      <div class="empty-state">Membuka ruang obrolan...</div>
     </section>
 
     <footer class="chat-composer">
-      <textarea id="msgInput" rows="1" placeholder="Tulis pesan rahasia..." maxlength="1200"></textarea>
+      <textarea id="msgInput" rows="1" placeholder="Tulis pesan..." maxlength="1200"></textarea>
       <button type="button" id="sendBtn" class="send-btn" title="Kirim Pesan" onclick="sendMessage()">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <line x1="22" y1="2" x2="11" y2="13"></line>
@@ -747,6 +778,50 @@
     </footer>
   </main>
 
+  <!-- ==================== MODAL BUAT / PILIH RUANG ==================== -->
+  <div id="roomModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeRoomModal()">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title">RUANG OBROLAN PRIVAT</div>
+        <button type="button" class="icon-btn" onclick="closeRoomModal()" aria-label="Tutup">✕</button>
+      </div>
+
+      <form id="createRoomForm" autocomplete="off">
+        <label class="field-label" for="newRoomInput">Buat atau Masuk ke Ruang Baru</label>
+        <input id="newRoomInput" class="modal-input" type="text" maxlength="36" placeholder="Ketik nama ruang atau klik Acak Kode..." required />
+
+        <div class="btn-row">
+          <button type="button" class="btn-outline" onclick="generateSecretRoomCode()">🎲 Acak Kode Privat</button>
+          <button type="submit" class="btn-gold">Masuk Ruang</button>
+        </div>
+      </form>
+
+      <div class="section-divider">
+        <span>Ruang Tersimpan di Perangkat Ini</span>
+        <button type="button" class="mini-btn" style="width:auto;padding:0 9px;font-size:0.7rem;" onclick="copyRoomLink()">Salin Link Aktif</button>
+      </div>
+
+      <div id="savedRoomsList" class="room-list"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL UBAH NAMA ==================== -->
+  <div id="nameModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeNameModal()">
+    <div class="modal-box" style="max-width: 380px;">
+      <div class="modal-header">
+        <div class="modal-title">NAMA TAMPILAN</div>
+        <button type="button" class="icon-btn" onclick="closeNameModal()" aria-label="Tutup">✕</button>
+      </div>
+      <form id="nameForm" autocomplete="off">
+        <label class="field-label" for="nameInput">Nama Anda di Obrolan</label>
+        <input id="nameInput" class="modal-input" type="text" maxlength="28" placeholder="Misal: Pak Fatchur" required />
+        <div class="btn-row">
+          <button type="submit" class="btn-gold">Simpan Nama</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- ==================== MODAL BACA SAYA ==================== -->
   <div id="readmeModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeReadme()">
     <div class="modal-box">
@@ -755,21 +830,21 @@
         <button type="button" class="icon-btn" onclick="closeReadme()" aria-label="Tutup">✕</button>
       </div>
       <div class="modal-body">
-        <p><strong>Aurum Privé</strong> adalah ruang obrolan privat berbasis satu file HTML dengan Google Sheets sebagai media penyimpanan terenkripsi.</p>
+        <p><strong>Aurum Privé</strong> adalah aplikasi chat privat satu file berbasis Google Sheets tanpa layar login atau PIN.</p>
 
-        <h4>Cara Menggunakan</h4>
+        <h4>Cara Pakai Cepat</h4>
         <ul>
-          <li>Sepakati <strong>Kode Ruangan</strong> dan <strong>PIN Rahasia</strong> bersama lawan bicara Anda.</li>
-          <li>Masukkan nama panggilan, kode ruangan, dan PIN yang sama persis untuk saling terhubung.</li>
-          <li>Gunakan tombol <strong>Bagikan</strong> di pojok kanan atas untuk mengirim tautan undangan lewat WhatsApp (PIN tidak ikut tertulis demi keamanan).</li>
-          <li>Gunakan tombol <strong>Sapu Bersih (ikon sampah)</strong> untuk menghapus seluruh riwayat ruangan ini dari Spreadsheet, atau ikon <strong>Gembok</strong> untuk langsung mengunci layar.</li>
+          <li><strong>Langsung Ngobrol:</strong> Begitu link dibuka, Anda langsung masuk ke ruangan tanpa hambatan.</li>
+          <li><strong>Buat Ruang Privat:</strong> Klik tombol <strong>+ Ruang</strong> di kanan atas, ketik nama ruang sendiri atau tekan <strong>Acak Kode Privat</strong> agar tidak bisa ditebak orang lain.</li>
+          <li><strong>Undang Lawan Bicara:</strong> Klik ikon <strong>Bagikan</strong> untuk mengirim tautan ruangan langsung ke WhatsApp. Begitu link diklik, lawan bicara otomatis masuk ke ruang yang sama.</li>
+          <li><strong>Ganti Nama:</strong> Klik tombol <strong>Ubah</strong> di samping nama Anda kapan saja.</li>
         </ul>
 
-        <h4>Keamanan & Privasi</h4>
+        <h4>Privasi Otomatis</h4>
         <ul>
-          <li>Seluruh isi pesan dan nama pengirim dienkripsi di perangkat menggunakan <strong>Web Crypto AES-256-GCM</strong> sebelum dikirim ke server.</li>
-          <li>PIN Rahasia hanya disimpan sementara di memori saat sesi aktif dan langsung hilang ketika halaman ditutup atau dikunci.</li>
-          <li>Wajib dijalankan melalui <strong>HTTPS</strong> (seperti GitHub Pages) agar mesin kriptografi browser aktif sepenuhnya.</li>
+          <li>Daftar ruangan bersifat rahasia (tidak ada direktori publik). Hanya pemegang link/kode ruang yang bisa masuk.</li>
+          <li>Seluruh pesan otomatis dienkripsi <strong>AES-256-GCM</strong> di perangkat sebelum masuk ke Google Sheets (saat dijalankan lewat HTTPS seperti GitHub Pages).</li>
+          <li>Tombol <strong>ikon sampah</strong> menghapus permanen seluruh riwayat ruangan aktif dari Spreadsheet.</li>
         </ul>
 
         <h4>Lisensi MIT</h4>
@@ -793,17 +868,19 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     const SCRIPT_URL = "
 https://script.google.com/macros/s/AKfycbzvVnz8A4V1fZrMQXLHRx1xvW0VEb_6Wvs2lgkNvE5CE7W380hcW8P8bkDbsQvm6uPN/exec
 ";
-    const POLL_INTERVAL_MS = 3500; // Smart polling 3.5 detik saat layar aktif
+    const DEFAULT_ROOM = "Lounge Utama";
+    const POLL_INTERVAL_MS = 3500;
 
     // =========================================================================
-    // STATE APLIKASI (PIN & KUNCI HANYA DI MEMORI, TIDAK DISIMPAN DI STORAGE)
+    // STATE APLIKASI
     // =========================================================================
     const state = {
       name: "",
-      roomDisplay: "",
+      roomDisplay: DEFAULT_ROOM,
       roomHash: "",
       cryptoKey: null,
-      messages: new Map(), // id -> { id, ts, sender, text, pending }
+      useWebCrypto: Boolean(window.crypto && window.crypto.subtle),
+      messages: new Map(),
       pollTimer: null,
       isFetching: false,
       initialLoaded: false,
@@ -814,38 +891,24 @@ https://script.google.com/macros/s/AKfycbzvVnz8A4V1fZrMQXLHRx1xvW0VEb_6Wvs2lgkNv
     const $ = id => document.getElementById(id);
 
     // =========================================================================
-    // INISIALISASI AWAL
+    // INISIALISASI LANGSUNG MASUK RUANG
     // =========================================================================
-    (function init() {
-      const savedName = localStorage.getItem("aurum_last_name");
-      if (savedName) $("inputName").value = savedName;
+    (async function init() {
+      // 1. Siapkan nama pengguna (otomatis dari penyimpanan lokal atau alias tamu)
+      let savedName = localStorage.getItem("aurum_user_name");
+      if (!savedName) {
+        savedName = `Tamu-${Math.floor(100 + Math.random() * 900)}`;
+        localStorage.setItem("aurum_user_name", savedName);
+      }
+      state.name = savedName;
+      $("displayMyName").textContent = savedName;
 
-      // Isi otomatis Kode Ruangan jika dibuka dari link undangan (?room=...)
-      const urlRoom = new URLSearchParams(window.location.search).get("room");
-      if (urlRoom) $("inputRoom").value = urlRoom;
-
-      const warnings = [];
+      // 2. Cek URL Script
       if (!SCRIPT_URL || SCRIPT_URL.includes("PASTE_URL_WEB_APP")) {
-        warnings.push("URL Google Apps Script belum diisi di dalam file index.html.");
-      }
-      if (!window.crypto || !window.crypto.subtle) {
-        warnings.push("Enkripsi AES-256 butuh koneksi aman (HTTPS / GitHub Pages). Membuka langsung dari file lokal HP biasanya menonaktifkan Web Crypto.");
+        $("configBanner").classList.remove("hidden");
       }
 
-      if (warnings.length > 0) {
-        const box = $("configWarning");
-        box.innerHTML = warnings.map(w => "• " + w).join("<br>");
-        box.classList.remove("hidden");
-      }
-
-      $("togglePinBtn").addEventListener("click", () => {
-        const pinEl = $("inputPin");
-        pinEl.type = pinEl.type === "password" ? "text" : "password";
-      });
-
-      $("joinForm").addEventListener("submit", handleJoin);
-
-      // Auto-resize textarea & Enter untuk kirim di desktop
+      // 3. Pasang listener input & form
       const msgInput = $("msgInput");
       msgInput.addEventListener("input", () => {
         msgInput.style.height = "auto";
@@ -859,20 +922,73 @@ https://script.google.com/macros/s/AKfycbzvVnz8A4V1fZrMQXLHRx1xvW0VEb_6Wvs2lgkNv
         }
       });
 
-      // Smart Polling: jeda saat tab disembunyikan, langsung tarik saat dibuka lagi
+      $("createRoomForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const raw = $("newRoomInput").value.trim();
+        if (!raw) return;
+        closeRoomModal();
+        await enterRoom(raw);
+        showToast(`Masuk ke ruang: ${raw}`);
+      });
+
+      $("nameForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const nextName = $("nameInput").value.trim();
+        if (!nextName) return;
+        state.name = nextName;
+        localStorage.setItem("aurum_user_name", nextName);
+        $("displayMyName").textContent = nextName;
+        closeNameModal();
+        renderMessages(false);
+        showToast(`Nama diubah menjadi ${nextName}`);
+      });
+
+      $("savedRoomsList").addEventListener("click", async (e) => {
+        const btn = e.target.closest("[data-action]");
+        if (!btn) return;
+        const action = btn.getAttribute("data-action");
+        const room = btn.getAttribute("data-room");
+        if (!room) return;
+
+        if (action === "switch") {
+          closeRoomModal();
+          await enterRoom(room);
+        } else if (action === "share") {
+          shareViaWA(room);
+        } else if (action === "remove") {
+          removeSavedRoom(room);
+          renderSavedRooms();
+        }
+      });
+
+      // Buka kunci audio pada interaksi sentuhan/klik pertama
+      const primeAudio = () => {
+        unlockAudio();
+        document.removeEventListener("pointerdown", primeAudio);
+      };
+      document.addEventListener("pointerdown", primeAudio);
+
+      // Smart Polling: jeda saat tab tidak aktif
       document.addEventListener("visibilitychange", () => {
         if (!state.roomHash) return;
         if (document.hidden) {
           stopPolling();
         } else {
-          fetchMessages();
+          fetchMessages(false);
           startPolling();
         }
       });
+
+      // 4. Tentukan ruangan awal dari link (?room=...) atau ruangan terakhir
+      const urlRoom = new URLSearchParams(window.location.search).get("room");
+      const lastRoom = localStorage.getItem("aurum_last_room");
+      const initialRoom = (urlRoom && urlRoom.trim()) || (lastRoom && lastRoom.trim()) || DEFAULT_ROOM;
+
+      await enterRoom(initialRoom);
     })();
 
     // =========================================================================
-    // KRIPTOGRAFI AES-256-GCM + SHA-256 (NATIVE WEB CRYPTO API)
+    // KRIPTOGRAFI OTOMATIS BERBASIS KODE RUANGAN (TANPA PIN)
     // =========================================================================
     function bytesToBase64(bytes) {
       let binary = "";
@@ -887,24 +1003,35 @@ https://script.google.com/macros/s/AKfycbzvVnz8A4V1fZrMQXLHRx1xvW0VEb_6Wvs2lgkNv
       return bytes;
     }
 
-    async function deriveRoomSecurity(roomName, pin) {
-      const enc = new TextEncoder();
+    function fallbackHash(str) {
+      let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+      for (let i = 0; i < str.length; i++) {
+        const ch = str.charCodeAt(i);
+        h1 = Math.imul(h1 ^ ch, 2654435761);
+        h2 = Math.imul(h2 ^ ch, 1597334677);
+      }
+      h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+      h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+      return "fb_" + (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16);
+    }
+
+    async function deriveRoomSecurity(roomName) {
       const normRoom = roomName.trim().toLowerCase();
 
-      // 1. RoomHash untuk identifikasi di Google Sheets (PIN & nama ruang tetap rahasia)
-      const hashBuf = await crypto.subtle.digest(
-        "SHA-256",
-        enc.encode(`aurum-v1::${normRoom}::${pin}`)
-      );
+      if (!state.useWebCrypto) {
+        return { roomHash: fallbackHash("aurum-v2::" + normRoom), cryptoKey: null };
+      }
+
+      const enc = new TextEncoder();
+      const hashBuf = await crypto.subtle.digest("SHA-256", enc.encode(`aurum-v2::${normRoom}`));
       const hashHex = Array.from(new Uint8Array(hashBuf))
         .map(b => b.toString(16).padStart(2, "0"))
         .join("")
         .slice(0, 32);
 
-      // 2. Kunci AES-256-GCM dari PIN menggunakan PBKDF2
       const baseKey = await crypto.subtle.importKey(
         "raw",
-        enc.encode(pin),
+        enc.encode(`aurum-secret-key::${normRoom}`),
         "PBKDF2",
         false,
         ["deriveKey"]
@@ -913,8 +1040,8 @@ https://script.google.com/macros/s/AKfycbzvVnz8A4V1fZrMQXLHRx1xvW0VEb_6Wvs2lgkNv
       const aesKey = await crypto.subtle.deriveKey(
         {
           name: "PBKDF2",
-          salt: enc.encode(`aurum-salt::${normRoom}`),
-          iterations: 100000,
+          salt: enc.encode(`aurum-salt-v2::${normRoom}`),
+          iterations: 60000,
           hash: "SHA-256"
         },
         baseKey,
@@ -926,91 +1053,120 @@ https://script.google.com/macros/s/AKfycbzvVnz8A4V1fZrMQXLHRx1xvW0VEb_6Wvs2lgkNv
       return { roomHash: hashHex, cryptoKey: aesKey };
     }
 
-    async function encryptData(obj, key) {
-      const iv = crypto.getRandomValues(new Uint8Array(12));
-      const plainBytes = new TextEncoder().encode(JSON.stringify(obj));
-      const cipherBuf = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, plainBytes);
-      return `${bytesToBase64(iv)}.${bytesToBase64(new Uint8Array(cipherBuf))}`;
+    async function encryptData(obj) {
+      const jsonStr = JSON.stringify(obj);
+      if (state.useWebCrypto && state.cryptoKey) {
+        const iv = crypto.getRandomValues(new Uint8Array(12));
+        const plainBytes = new TextEncoder().encode(jsonStr);
+        const cipherBuf = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, state.cryptoKey, plainBytes);
+        return `v2.${bytesToBase64(iv)}.${bytesToBase64(new Uint8Array(cipherBuf))}`;
+      }
+      // Fallback jika dibuka dari file lokal non-HTTPS
+      return `b64.${btoa(unescape(encodeURIComponent(jsonStr)))}`;
     }
 
-    async function decryptData(payloadStr, key) {
-      const parts = payloadStr.split(".");
-      if (parts.length !== 2) return null;
-      const iv = base64ToBytes(parts[0]);
-      const cipher = base64ToBytes(parts[1]);
-      const plainBuf = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, key, cipher);
-      return JSON.parse(new TextDecoder().decode(plainBuf));
+    async function decryptData(payloadStr) {
+      if (payloadStr.startsWith("v2.") && state.useWebCrypto && state.cryptoKey) {
+        const parts = payloadStr.split(".");
+        if (parts.length !== 3) return null;
+        const iv = base64ToBytes(parts[1]);
+        const cipher = base64ToBytes(parts[2]);
+        const plainBuf = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, state.cryptoKey, cipher);
+        return JSON.parse(new TextDecoder().decode(plainBuf));
+      }
+      if (payloadStr.startsWith("b64.")) {
+        const raw = payloadStr.slice(4);
+        return JSON.parse(decodeURIComponent(escape(atob(raw))));
+      }
+      return null;
     }
 
     // =========================================================================
-    // MASUK & KELUAR RUANG PRIVAT
+    // MANAJEMEN RUANG OBROLAN
     // =========================================================================
-    async function handleJoin(e) {
-      e.preventDefault();
-      if (!window.crypto || !window.crypto.subtle) {
-        showToast("Jalankan via HTTPS (GitHub Pages) untuk enkripsi AES-256.");
-        return;
-      }
-      if (!SCRIPT_URL || SCRIPT_URL.includes("PASTE_URL_WEB_APP")) {
-        showToast("Isi dulu SCRIPT_URL di dalam index.html.");
-        return;
-      }
-
-      const name = $("inputName").value.trim();
-      const room = $("inputRoom").value.trim();
-      const pin = $("inputPin").value;
-
-      if (!name || !room || !pin) return;
-
-      const btn = $("enterBtn");
-      btn.disabled = true;
-      btn.textContent = "Menyiapkan Kunci Enkripsi...";
-
+    function getSavedRooms() {
       try {
-        unlockAudio();
-        const { roomHash, cryptoKey } = await deriveRoomSecurity(room, pin);
-
-        state.name = name;
-        state.roomDisplay = room;
-        state.roomHash = roomHash;
-        state.cryptoKey = cryptoKey;
-        state.messages.clear();
-        state.initialLoaded = false;
-
-        localStorage.setItem("aurum_last_name", name);
-        $("inputPin").value = "";
-
-        $("headerRoomName").textContent = room;
-        $("roomAvatar").textContent = room.charAt(0).toUpperCase();
-        $("lockScreen").classList.add("hidden");
-        $("chatScreen").classList.remove("hidden");
-
-        await fetchMessages(true);
-        startPolling();
-        $("msgInput").focus();
-      } catch (err) {
-        showToast("Gagal membuka ruangan: " + err.message);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Buka Ruang Privat";
+        const list = JSON.parse(localStorage.getItem("aurum_saved_rooms") || "[]");
+        return Array.isArray(list) ? list : [];
+      } catch {
+        return [];
       }
     }
 
-    function lockVault() {
+    function saveRoomToLocal(roomName) {
+      const rooms = getSavedRooms().filter(r => r.toLowerCase() !== roomName.toLowerCase());
+      rooms.unshift(roomName);
+      localStorage.setItem("aurum_saved_rooms", JSON.stringify(rooms.slice(0, 15)));
+      localStorage.setItem("aurum_last_room", roomName);
+    }
+
+    function removeSavedRoom(roomName) {
+      const rooms = getSavedRooms().filter(r => r.toLowerCase() !== roomName.toLowerCase());
+      localStorage.setItem("aurum_saved_rooms", JSON.stringify(rooms));
+    }
+
+    async function enterRoom(roomName) {
       stopPolling();
-      state.roomHash = "";
-      state.cryptoKey = null;
+      const cleanName = roomName.trim() || DEFAULT_ROOM;
+      state.roomDisplay = cleanName;
       state.messages.clear();
       state.initialLoaded = false;
-      $("chatFeed").innerHTML = "";
-      $("msgInput").value = "";
-      $("chatScreen").classList.add("hidden");
-      $("lockScreen").classList.remove("hidden");
-      showToast("Ruangan dikunci & memori dibersihkan");
+
+      saveRoomToLocal(cleanName);
+
+      // Sinkronkan URL browser agar mudah disalin atau di-refresh
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set("room", cleanName);
+        window.history.replaceState({}, "", url.toString());
+      } catch (_) {}
+
+      $("headerRoomName").textContent = cleanName;
+      $("roomAvatar").textContent = cleanName.charAt(0).toUpperCase();
+      $("statusText").textContent = "Menyiapkan ruangan...";
+      $("chatFeed").innerHTML = `<div class="empty-state">Memuat obrolan ruang <strong>${escapeHtml(cleanName)}</strong>...</div>`;
+
+      const { roomHash, cryptoKey } = await deriveRoomSecurity(cleanName);
+      state.roomHash = roomHash;
+      state.cryptoKey = cryptoKey;
+
+      await fetchMessages(true);
+      startPolling();
+    }
+
+    function generateSecretRoomCode() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      const pick = n => Array.from({ length: n }, () => chars[Math.floor(Math.random() * chars.length)]).join("");
+      $("newRoomInput").value = `VIP-${pick(4)}-${pick(4)}`;
+      $("newRoomInput").focus();
+    }
+
+    function renderSavedRooms() {
+      const listEl = $("savedRoomsList");
+      const rooms = getSavedRooms();
+      if (!rooms.some(r => r.toLowerCase() === DEFAULT_ROOM.toLowerCase())) {
+        rooms.push(DEFAULT_ROOM);
+      }
+
+      listEl.innerHTML = rooms.map(room => {
+        const isCurrent = room.toLowerCase() === state.roomDisplay.toLowerCase();
+        const safeAttr = escapeHtml(room);
+        return `
+          <div class="room-item ${isCurrent ? "active" : ""}">
+            <button type="button" class="room-item-btn" data-action="switch" data-room="${safeAttr}">
+              <span>${safeAttr}</span>
+              ${isCurrent ? `<span class="active-pill">Aktif</span>` : ""}
+            </button>
+            <div class="room-item-actions">
+              <button type="button" class="mini-btn" title="Bagikan Link WA" data-action="share" data-room="${safeAttr}">↗</button>
+              ${!isCurrent ? `<button type="button" class="mini-btn del" title="Hapus dari daftar HP ini" data-action="remove" data-room="${safeAttr}">✕</button>` : ""}
+            </div>
+          </div>`;
+      }).join("");
     }
 
     // =========================================================================
-    // KOMUNIKASI GOOGLE APPS SCRIPT (CORS-FREE)
+    // KOMUNIKASI GOOGLE APPS SCRIPT
     // =========================================================================
     function startPolling() {
       stopPolling();
@@ -1026,12 +1182,19 @@ https://script.google.com/macros/s/AKfycbzvVnz8A4V1fZrMQXLHRx1xvW0VEb_6Wvs2lgkNv
 
     async function fetchMessages(forceScroll = false) {
       if (state.isFetching || !state.roomHash) return;
+      if (!SCRIPT_URL || SCRIPT_URL.includes("PASTE_URL_WEB_APP")) {
+        $("statusText").textContent = "Menunggu URL GAS";
+        return;
+      }
+
       state.isFetching = true;
+      const activeHash = state.roomHash;
 
       try {
-        const res = await fetch(`${SCRIPT_URL}?room=${encodeURIComponent(state.roomHash)}&_t=${Date.now()}`);
+        const res = await fetch(`${SCRIPT_URL}?room=${encodeURIComponent(activeHash)}&_t=${Date.now()}`);
         const json = await res.json();
-        if (json.status !== "ok") throw new Error(json.message || "Gagal mengambil data");
+        if (activeHash !== state.roomHash) return; // Sudah pindah ruangan
+        if (json.status !== "ok") throw new Error(json.message);
 
         let hasNewIncoming = false;
         let changed = false;
@@ -1043,7 +1206,7 @@ https://script.google.com/macros/s/AKfycbzvVnz8A4V1fZrMQXLHRx1xvW0VEb_6Wvs2lgkNv
 
           if (!existing || existing.pending) {
             try {
-              const decoded = await decryptData(item.payload, state.cryptoKey);
+              const decoded = await decryptData(item.payload);
               if (decoded && typeof decoded.text === "string") {
                 if (!existing && state.initialLoaded && decoded.sender !== state.name) {
                   hasNewIncoming = true;
@@ -1057,13 +1220,10 @@ https://script.google.com/macros/s/AKfycbzvVnz8A4V1fZrMQXLHRx1xvW0VEb_6Wvs2lgkNv
                 });
                 changed = true;
               }
-            } catch (_) {
-              // Abaikan pesan yang gagal didekripsi
-            }
+            } catch (_) {}
           }
         }
 
-        // Hapus pesan lokal jika ruangan baru saja disapu bersih oleh lawan bicara
         for (const [id, msg] of state.messages.entries()) {
           if (!msg.pending && !serverIds.has(id)) {
             state.messages.delete(id);
@@ -1077,7 +1237,7 @@ https://script.google.com/macros/s/AKfycbzvVnz8A4V1fZrMQXLHRx1xvW0VEb_6Wvs2lgkNv
 
         if (hasNewIncoming) playChime();
         state.initialLoaded = true;
-        $("statusText").textContent = "AES-256 Aktif • Terhubung";
+        $("statusText").textContent = state.useWebCrypto ? "Privat AES-256 • Online" : "Mode Lokal • Online";
       } catch (err) {
         $("statusText").textContent = "Menghubungkan ulang...";
       } finally {
@@ -1088,12 +1248,17 @@ https://script.google.com/macros/s/AKfycbzvVnz8A4V1fZrMQXLHRx1xvW0VEb_6Wvs2lgkNv
     async function sendMessage() {
       const input = $("msgInput");
       const text = input.value.trim();
-      if (!text || !state.cryptoKey) return;
+      if (!text || !state.roomHash) return;
+
+      if (!SCRIPT_URL || SCRIPT_URL.includes("PASTE_URL_WEB_APP")) {
+        showToast("Isi dulu SCRIPT_URL di dalam index.html.");
+        return;
+      }
 
       const msgId = `m_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
       const ts = Date.now();
+      const targetHash = state.roomHash;
 
-      // Optimistic UI: tampil langsung di layar
       state.messages.set(msgId, {
         id: msgId,
         ts,
@@ -1107,7 +1272,7 @@ https://script.google.com/macros/s/AKfycbzvVnz8A4V1fZrMQXLHRx1xvW0VEb_6Wvs2lgkNv
       renderMessages(true);
 
       try {
-        const encryptedPayload = await encryptData({ sender: state.name, text }, state.cryptoKey);
+        const encryptedPayload = await encryptData({ sender: state.name, text });
         const res = await fetch(SCRIPT_URL, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -1115,7 +1280,7 @@ https://script.google.com/macros/s/AKfycbzvVnz8A4V1fZrMQXLHRx1xvW0VEb_6Wvs2lgkNv
             action: "send",
             id: msgId,
             ts,
-            room: state.roomHash,
+            room: targetHash,
             payload: encryptedPayload
           })
         });
@@ -1136,7 +1301,7 @@ https://script.google.com/macros/s/AKfycbzvVnz8A4V1fZrMQXLHRx1xvW0VEb_6Wvs2lgkNv
     }
 
     async function confirmClearRoom() {
-      if (!confirm("Hapus seluruh riwayat pesan di ruangan ini secara permanen dari Spreadsheet?")) return;
+      if (!confirm(`Hapus seluruh riwayat pesan di ruang "${state.roomDisplay}" dari Spreadsheet?`)) return;
       showToast("Membersihkan ruangan...");
 
       try {
@@ -1157,10 +1322,10 @@ https://script.google.com/macros/s/AKfycbzvVnz8A4V1fZrMQXLHRx1xvW0VEb_6Wvs2lgkNv
     }
 
     // =========================================================================
-    // RENDER TAMPILAN CHAT
+    // RENDER PESAN
     // =========================================================================
     function escapeHtml(str) {
-      return str
+      return String(str)
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
@@ -1189,7 +1354,7 @@ https://script.google.com/macros/s/AKfycbzvVnz8A4V1fZrMQXLHRx1xvW0VEb_6Wvs2lgkNv
 
       const sorted = Array.from(state.messages.values()).sort((a, b) => a.ts - b.ts);
       if (sorted.length === 0) {
-        feed.innerHTML = `<div class="empty-state">Ruangan masih sunyi.<br>Kirim pesan pertama — semua obrolan di sini terenkripsi ujung-ke-ujung.</div>`;
+        feed.innerHTML = `<div class="empty-state">Ruang <strong>${escapeHtml(state.roomDisplay)}</strong> siap dipakai.<br><br>Kirim pesan pertama atau bagikan link ruang ini lewat ikon share di pojok kanan atas.</div>`;
         return;
       }
 
@@ -1228,13 +1393,27 @@ https://script.google.com/macros/s/AKfycbzvVnz8A4V1fZrMQXLHRx1xvW0VEb_6Wvs2lgkNv
     }
 
     // =========================================================================
-    // FITUR TAMBAHAN: SHARE WA, AUDIO NOTIFIKASI, MODAL & TOAST
+    // SHARE LINK, AUDIO & MODAL
     // =========================================================================
-    function shareViaWA() {
+    function buildRoomUrl(roomName = state.roomDisplay) {
       const baseUrl = window.location.origin + window.location.pathname;
-      const inviteUrl = `${baseUrl}?room=${encodeURIComponent(state.roomDisplay)}`;
-      const text = `Yuk ngobrol di ruang privat Aurum Privé:\n\n🔗 ${inviteUrl}\n🔑 Kode Ruangan: ${state.roomDisplay}\n\n(PIN Rahasia saya kirim terpisah ya)`;
+      return `${baseUrl}?room=${encodeURIComponent(roomName)}`;
+    }
+
+    function shareViaWA(roomName = state.roomDisplay) {
+      const inviteUrl = buildRoomUrl(roomName);
+      const text = `Yuk ngobrol di ruang privat *${roomName}*:\n\n🔗 ${inviteUrl}\n\nLangsung klik link di atas untuk masuk tanpa PIN.`;
       window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
+    }
+
+    async function copyRoomLink() {
+      const link = buildRoomUrl(state.roomDisplay);
+      try {
+        await navigator.clipboard.writeText(link);
+        showToast("Link ruang disalin ke clipboard");
+      } catch {
+        prompt("Salin link ruangan ini:", link);
+      }
     }
 
     function unlockAudio() {
@@ -1271,6 +1450,20 @@ https://script.google.com/macros/s/AKfycbzvVnz8A4V1fZrMQXLHRx1xvW0VEb_6Wvs2lgkNv
       $("soundIconOff").classList.toggle("hidden", state.soundEnabled);
       showToast(state.soundEnabled ? "Suara notifikasi aktif" : "Suara notifikasi senyap");
     }
+
+    function openRoomModal() {
+      $("newRoomInput").value = "";
+      renderSavedRooms();
+      $("roomModal").classList.remove("hidden");
+    }
+    function closeRoomModal() { $("roomModal").classList.add("hidden"); }
+
+    function openNameModal() {
+      $("nameInput").value = state.name;
+      $("nameModal").classList.remove("hidden");
+      setTimeout(() => $("nameInput").focus(), 60);
+    }
+    function closeNameModal() { $("nameModal").classList.add("hidden"); }
 
     function openReadme() { $("readmeModal").classList.remove("hidden"); }
     function closeReadme() { $("readmeModal").classList.add("hidden"); }
