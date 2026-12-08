@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>AURUM PRIVÉ — Ruang Obrolan Privat</title>
+  <title>AURUM PRIVÉ — Ruang Obrolan</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -63,7 +63,7 @@
       height: 100dvh;
       max-width: 860px;
       margin: 0 auto;
-      background: rgba(10, 13, 19, 0.8);
+      background: rgba(10, 13, 19, 0.82);
       border-left: 1px solid rgba(212, 175, 55, 0.12);
       border-right: 1px solid rgba(212, 175, 55, 0.12);
       position: relative;
@@ -175,6 +175,7 @@
     .btn-room-pill {
       display: inline-flex;
       align-items: center;
+      gap: 5px;
       height: 34px;
       padding: 0 10px;
       border-radius: 10px;
@@ -186,6 +187,14 @@
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
+    }
+
+    .room-count-badge {
+      background: rgba(212, 175, 55, 0.28);
+      color: var(--gold-3);
+      border-radius: 999px;
+      padding: 1px 6px;
+      font-size: 0.66rem;
     }
 
     .icon-btn {
@@ -241,16 +250,8 @@
       font-size: 0.74rem;
     }
 
-    .identity-chip strong {
-      color: var(--gold-3);
-      font-weight: 700;
-    }
-
-    .identity-edit-tag {
-      color: var(--gold-2);
-      font-size: 0.69rem;
-      text-decoration: underline;
-    }
+    .identity-chip strong { color: var(--gold-3); font-weight: 700; }
+    .identity-edit-tag { color: var(--gold-2); font-size: 0.69rem; text-decoration: underline; }
 
     .dev-badge {
       display: inline-flex;
@@ -537,11 +538,7 @@
       color: #fecaca;
     }
 
-    .btn-row {
-      display: flex;
-      gap: 8px;
-      margin-top: 12px;
-    }
+    .btn-row { display: flex; gap: 8px; margin-top: 12px; }
 
     .btn-gold {
       flex: 1;
@@ -578,6 +575,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
     }
 
     .room-list {
@@ -693,7 +691,7 @@
     #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     @media (max-width: 480px) {
-      .room-name { max-width: 112px; font-size: 0.88rem; }
+      .room-name { max-width: 108px; font-size: 0.88rem; }
       .btn-room-pill { padding: 0 8px; font-size: 0.7rem; }
       .icon-btn { width: 31px; height: 31px; }
     }
@@ -706,7 +704,7 @@
   <!-- ==================== CHAT SHELL ==================== -->
   <main id="chatScreen">
     <header class="chat-header">
-      <button type="button" class="room-trigger" onclick="openRoomModal()" title="Ganti atau Buat Ruang">
+      <button type="button" class="room-trigger" onclick="openRoomModal()" title="Pilih atau Buat Ruang">
         <div class="room-avatar" id="roomAvatar">L</div>
         <div class="room-text">
           <div class="room-name-row">
@@ -723,7 +721,10 @@
       </button>
 
       <div class="header-actions">
-        <button type="button" class="btn-room-pill" onclick="openRoomModal()">+ Ruang</button>
+        <button type="button" class="btn-room-pill" onclick="openRoomModal()">
+          <span>+ Ruang</span>
+          <span class="room-count-badge" id="roomCountBadge">1</span>
+        </button>
 
         <button type="button" class="icon-btn" title="Bagikan Link ke WhatsApp" onclick="shareViaWA()">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -762,7 +763,7 @@
           </svg>
         </button>
 
-        <button type="button" class="icon-btn danger" title="Sapu Bersih Obrolan" onclick="confirmClearRoom()">
+        <button type="button" class="icon-btn danger" title="Sapu Bersih Isi Obrolan" onclick="confirmClearRoom()">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <polyline points="3 6 5 6 21 6"></polyline>
             <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
@@ -806,30 +807,33 @@
     </footer>
   </main>
 
-  <!-- ==================== MODAL BUAT / PILIH RUANG ==================== -->
+  <!-- ==================== MODAL DAFTAR & BUAT RUANG ==================== -->
   <div id="roomModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeRoomModal()">
     <div class="modal-box">
       <div class="modal-header">
-        <div class="modal-title">RUANG OBROLAN PRIVAT</div>
+        <div class="modal-title">DAFTAR RUANG OBROLAN</div>
         <button type="button" class="icon-btn" onclick="closeRoomModal()">✕</button>
       </div>
 
       <form onsubmit="event.preventDefault(); submitNewRoom();" autocomplete="off">
-        <label class="field-label" for="newRoomInput">Buat atau Masuk ke Ruang Baru</label>
-        <input id="newRoomInput" class="modal-input" type="text" maxlength="36" placeholder="Ketik nama ruang atau klik Acak Kode..." />
+        <label class="field-label" for="newRoomInput">Buat Ruang Obrolan Baru</label>
+        <input id="newRoomInput" class="modal-input" type="text" maxlength="36" placeholder="Misal: Ruang VIP, Ngopi Santai..." />
 
         <div class="btn-row">
-          <button type="button" class="btn-outline" onclick="generateSecretRoomCode()">🎲 Acak Kode Privat</button>
-          <button type="button" class="btn-gold" onclick="submitNewRoom()">Masuk Ruang</button>
+          <button type="button" class="btn-outline" onclick="generateRandomRoomName()">🎲 Acak Nama</button>
+          <button type="button" id="createRoomBtn" class="btn-gold" onclick="submitNewRoom()">Buat &amp; Masuk</button>
         </div>
       </form>
 
       <div class="section-divider">
-        <span>Ruang Tersimpan di HP Ini</span>
-        <button type="button" class="mini-btn" style="width:auto;padding:0 9px;font-size:0.7rem;" onclick="copyRoomLink()">Salin Link Aktif</button>
+        <span>Semua Ruang Aktif (Tersinkron)</span>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="mini-btn" style="width:auto;padding:0 8px;font-size:0.68rem;" onclick="fetchMessages(false)">↻ Segarkan</button>
+          <button type="button" class="mini-btn" style="width:auto;padding:0 8px;font-size:0.68rem;" onclick="copyRoomLink()">Salin Link</button>
+        </div>
       </div>
 
-      <div id="savedRoomsList" class="room-list"></div>
+      <div id="serverRoomsList" class="room-list"></div>
     </div>
   </div>
 
@@ -862,7 +866,7 @@
       <label class="field-label" for="gasUrlInput">URL Web App Google Apps Script</label>
       <input id="gasUrlInput" class="modal-input" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
       <p class="helper-text">
-        Pastikan URL berasal dari menu <strong>Terapkan &gt; Aplikasi Web</strong> (berakhiran <code>/exec</code>) dan akses disetel ke <strong>Siapa saja (Anyone)</strong>.
+        Tempel URL dari <strong>Terapkan &gt; Aplikasi Web</strong> (akhiran <code>/exec</code>) dengan akses <strong>Siapa saja (Anyone)</strong>.
       </p>
 
       <div id="testResultBox" class="test-box hidden"></div>
@@ -882,14 +886,19 @@
         <button type="button" class="icon-btn" onclick="closeReadme()">✕</button>
       </div>
       <div class="modal-body">
-        <p><strong>Aurum Privé</strong> adalah aplikasi obrolan privat satu file berbasis Google Sheets tanpa layar login atau PIN.</p>
+        <p><strong>Aurum Privé</strong> adalah ruang obrolan satu file berbasis Google Sheets dengan daftar ruang terbuka yang tersinkron otomatis ke semua perangkat.</p>
 
         <h4>Cara Pakai</h4>
         <ul>
-          <li><strong>Ganti Nama:</strong> Klik tombol <strong>Ubah</strong> di samping nama Anda pada bilah atas.</li>
-          <li><strong>Buat Ruang Privat:</strong> Klik <strong>+ Ruang</strong> lalu ketik nama ruang atau tekan <strong>Acak Kode Privat</strong> agar mustahil ditebak orang lain.</li>
-          <li><strong>Undang via WhatsApp:</strong> Klik ikon <strong>Bagikan</strong>. Penerima yang mengklik link otomatis masuk ke ruang yang sama.</li>
-          <li><strong>Cek Koneksi:</strong> Klik ikon <strong>Gerigi (⚙️)</strong> untuk menempel atau mengetes URL Web App Google Apps Script.</li>
+          <li><strong>Langsung Ngobrol:</strong> Begitu link dibuka, Anda langsung masuk tanpa login atau PIN.</li>
+          <li><strong>Daftar Ruang Terbuka:</strong> Klik <strong>+ Ruang</strong> untuk melihat semua ruang yang tersedia atau membuat ruang baru. Ruang yang dibuat di HP otomatis muncul di laptop dan perangkat lainnya.</li>
+          <li><strong>Ganti Nama:</strong> Klik tombol <strong>Ubah</strong> di samping nama tampilan Anda.</li>
+          <li><strong>Hapus Ruang:</strong> Tekan ikon <strong>✕</strong> di daftar ruang untuk menghapus ruang beserta seluruh isinya secara permanen dari Spreadsheet.</li>
+        </ul>
+
+        <h4>Privasi Pesan</h4>
+        <ul>
+          <li>Seluruh isi pesan tetap dienkripsi otomatis dengan <strong>AES-256-GCM</strong> sebelum masuk ke tab <code>ChatLog</code> di Google Sheets.</li>
         </ul>
 
         <h4>Lisensi MIT</h4>
@@ -908,14 +917,14 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
   <script>
     // =========================================================================
-    // TEMPEL URL WEB APP GAS DI SINI (ATAU BISA LEWAT IKON GERIGI DI APLIKASI)
+    // TEMPEL URL WEB APP GAS DI SINI AGAR SEMUA HP & LAPTOP OTOMATIS TERHUBUNG
     // =========================================================================
     const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzvVnz8A4V1fZrMQXLHRx1xvW0VEb_6Wvs2lgkNvE5CE7W380hcW8P8bkDbsQvm6uPN/exec";
     const DEFAULT_ROOM = "Lounge Utama";
     const POLL_INTERVAL_MS = 3500;
 
     // =========================================================================
-    // PENYIMPANAN LOKAL ANTI-CRASH (AMAN DI SEMUA BROWSER / WEBVIEW)
+    // PENYIMPANAN LOKAL ANTI-CRASH
     // =========================================================================
     const memStore = {};
     function safeGet(key) {
@@ -938,7 +947,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
         return "URL Web App GAS belum diisi. Klik Atur Server (⚙️) untuk menempel URL.";
       }
       if (url.indexOf("docs.google.com/spreadsheets") !== -1) {
-        return "Salah link: yang ditempel adalah link Spreadsheet, bukan link Web App Apps Script.";
+        return "Salah link: tempel link Web App Apps Script (/exec), bukan link Spreadsheet.";
       }
       if (url.indexOf("script.google.com") === -1) {
         return "URL tidak valid. Harus diawali https://script.google.com/macros/s/...";
@@ -959,6 +968,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       cryptoKey: null,
       useWebCrypto: Boolean(window.crypto && window.crypto.subtle),
       messages: new Map(),
+      serverRooms: [], // [{ hash, name, lastActive }]
       pollTimer: null,
       isFetching: false,
       initialLoaded: false,
@@ -986,7 +996,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     // INISIALISASI LANGSUNG MASUK RUANG
     // =========================================================================
     async function initApp() {
-      // 1. Nama Pengguna
       let savedName = safeGet("aurum_user_name");
       if (!savedName) {
         savedName = "Tamu-" + Math.floor(100 + Math.random() * 900);
@@ -995,7 +1004,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       state.name = savedName;
       $("displayMyName").textContent = savedName;
 
-      // 2. Listener input pesan
       const msgInput = $("msgInput");
       msgInput.addEventListener("input", () => {
         msgInput.style.height = "auto";
@@ -1009,21 +1017,21 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
         }
       });
 
-      $("savedRoomsList").addEventListener("click", async (e) => {
+      $("serverRoomsList").addEventListener("click", async (e) => {
         const btn = e.target.closest("[data-action]");
         if (!btn) return;
         const action = btn.getAttribute("data-action");
-        const room = btn.getAttribute("data-room");
-        if (!room) return;
+        const roomName = btn.getAttribute("data-room");
+        const roomHash = btn.getAttribute("data-hash");
+        if (!roomName) return;
 
         if (action === "switch") {
           closeRoomModal();
-          await enterRoom(room);
+          await enterRoom(roomName);
         } else if (action === "share") {
-          shareViaWA(room);
-        } else if (action === "remove") {
-          removeSavedRoom(room);
-          renderSavedRooms();
+          shareViaWA(roomName);
+        } else if (action === "delete") {
+          await deleteRoomGlobal(roomName, roomHash);
         }
       });
 
@@ -1043,7 +1051,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
         }
       });
 
-      // 3. Masuk ke ruangan awal
       let urlRoom = "";
       try {
         urlRoom = new URLSearchParams(window.location.search).get("room") || "";
@@ -1152,7 +1159,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     }
 
     // =========================================================================
-    // MANAJEMEN NAMA & RUANG
+    // MANAJEMEN NAMA & RUANG GLOBAL
     // =========================================================================
     function openNameModal() {
       const input = $("nameInput");
@@ -1164,9 +1171,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       }, 60);
     }
 
-    function closeNameModal() {
-      $("nameModal").classList.add("hidden");
-    }
+    function closeNameModal() { $("nameModal").classList.add("hidden"); }
 
     function saveUserName() {
       const nextName = $("nameInput").value.trim();
@@ -1183,37 +1188,161 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       showToast("Nama diubah menjadi " + nextName);
     }
 
-    function getSavedRooms() {
-      try {
-        const list = JSON.parse(safeGet("aurum_saved_rooms") || "[]");
-        return Array.isArray(list) ? list : [];
-      } catch (_) {
-        return [];
+    function getMergedRooms() {
+      const map = new Map();
+      // Pastikan Lounge Utama selalu tersedia di daftar
+      map.set(DEFAULT_ROOM.toLowerCase(), {
+        name: DEFAULT_ROOM,
+        hash: "",
+        lastActive: 0,
+        isDefault: true
+      });
+
+      for (const r of state.serverRooms) {
+        if (!r || !r.name) continue;
+        const key = r.name.trim().toLowerCase();
+        map.set(key, {
+          name: r.name.trim(),
+          hash: r.hash || "",
+          lastActive: r.lastActive || 0,
+          isDefault: key === DEFAULT_ROOM.toLowerCase()
+        });
       }
+
+      // Pastikan ruang yang sedang dibuka tampil juga
+      const curKey = state.roomDisplay.trim().toLowerCase();
+      if (!map.has(curKey)) {
+        map.set(curKey, {
+          name: state.roomDisplay,
+          hash: state.roomHash,
+          lastActive: Date.now(),
+          isDefault: curKey === DEFAULT_ROOM.toLowerCase()
+        });
+      }
+
+      const list = Array.from(map.values());
+      list.sort((a, b) => {
+        if (a.isDefault) return -1;
+        if (b.isDefault) return 1;
+        return (b.lastActive || 0) - (a.lastActive || 0);
+      });
+      return list;
     }
 
-    function saveRoomToLocal(roomName) {
-      const rooms = getSavedRooms().filter(r => r.toLowerCase() !== roomName.toLowerCase());
-      rooms.unshift(roomName);
-      safeSet("aurum_saved_rooms", JSON.stringify(rooms.slice(0, 15)));
-      safeSet("aurum_last_room", roomName);
+    function updateRoomCountBadge() {
+      const merged = getMergedRooms();
+      $("roomCountBadge").textContent = String(merged.length);
     }
 
-    function removeSavedRoom(roomName) {
-      const rooms = getSavedRooms().filter(r => r.toLowerCase() !== roomName.toLowerCase());
-      safeSet("aurum_saved_rooms", JSON.stringify(rooms));
+    function renderRoomsList() {
+      const listEl = $("serverRoomsList");
+      const rooms = getMergedRooms();
+      updateRoomCountBadge();
+
+      listEl.innerHTML = rooms.map(r => {
+        const isCurrent = r.name.toLowerCase() === state.roomDisplay.toLowerCase();
+        const safeName = escapeHtml(r.name);
+        const safeHash = escapeHtml(r.hash || "");
+        return (
+          '<div class="room-item ' + (isCurrent ? "active" : "") + '">' +
+            '<button type="button" class="room-item-btn" data-action="switch" data-room="' + safeName + '">' +
+              "<span>" + safeName + "</span>" +
+              (isCurrent ? '<span class="active-pill">Aktif</span>' : "") +
+            "</button>" +
+            '<div class="room-item-actions">' +
+              '<button type="button" class="mini-btn" title="Bagikan Link WA" data-action="share" data-room="' + safeName + '">↗</button>' +
+              (!r.isDefault ? '<button type="button" class="mini-btn del" title="Hapus ruang dari semua perangkat" data-action="delete" data-room="' + safeName + '" data-hash="' + safeHash + '">✕</button>' : "") +
+            "</div>" +
+          "</div>"
+        );
+      }).join("");
     }
 
     async function submitNewRoom() {
       const raw = $("newRoomInput").value.trim();
       if (!raw) {
-        showToast("Ketik nama ruang atau klik Acak Kode");
+        showToast("Ketik nama ruang dulu");
         $("newRoomInput").focus();
         return;
       }
-      closeRoomModal();
-      await enterRoom(raw);
-      showToast("Masuk ke ruang: " + raw);
+
+      const btn = $("createRoomBtn");
+      btn.disabled = true;
+      btn.textContent = "Membuat...";
+
+      try {
+        const sec = await deriveRoomSecurity(raw);
+        const scriptUrl = getScriptUrl();
+
+        if (!validateGasUrl(scriptUrl)) {
+          const res = await fetch(scriptUrl, {
+            method: "POST",
+            redirect: "follow",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              action: "create_room",
+              room: sec.roomHash,
+              roomName: raw,
+              ts: Date.now()
+            })
+          });
+          const json = await res.json();
+          if (json.status === "ok" && Array.isArray(json.rooms)) {
+            state.serverRooms = json.rooms;
+          }
+        }
+
+        closeRoomModal();
+        await enterRoom(raw);
+        showToast("Ruang '" + raw + "' siap & muncul di semua perangkat");
+      } catch (_) {
+        closeRoomModal();
+        await enterRoom(raw);
+        showToast("Masuk ke ruang: " + raw);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Buat & Masuk";
+      }
+    }
+
+    async function deleteRoomGlobal(roomName, existingHash) {
+      if (!confirm('Hapus ruang "' + roomName + '" beserta semua isinya dari semua perangkat?')) return;
+      const scriptUrl = getScriptUrl();
+      if (validateGasUrl(scriptUrl)) {
+        openSettingsModal();
+        return;
+      }
+
+      showToast("Menghapus ruang...");
+      try {
+        let targetHash = existingHash;
+        if (!targetHash) {
+          const sec = await deriveRoomSecurity(roomName);
+          targetHash = sec.roomHash;
+        }
+
+        const res = await fetch(scriptUrl, {
+          method: "POST",
+          redirect: "follow",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "delete_room", room: targetHash })
+        });
+        const json = await res.json();
+        if (json.status !== "ok") throw new Error(json.message);
+
+        if (Array.isArray(json.rooms)) {
+          state.serverRooms = json.rooms;
+        }
+        renderRoomsList();
+
+        if (state.roomDisplay.toLowerCase() === roomName.toLowerCase()) {
+          closeRoomModal();
+          await enterRoom(DEFAULT_ROOM);
+        }
+        showToast("Ruang '" + roomName + "' berhasil dihapus");
+      } catch (_) {
+        showToast("Gagal menghapus ruang. Pastikan Code.gs sudah diperbarui.");
+      }
     }
 
     async function enterRoom(roomName) {
@@ -1223,7 +1352,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       state.messages.clear();
       state.initialLoaded = false;
 
-      saveRoomToLocal(cleanName);
+      safeSet("aurum_last_room", cleanName);
 
       try {
         const url = new URL(window.location.href);
@@ -1240,40 +1369,16 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       state.roomHash = sec.roomHash;
       state.cryptoKey = sec.cryptoKey;
 
+      updateRoomCountBadge();
       await fetchMessages(true);
       startPolling();
     }
 
-    function generateSecretRoomCode() {
+    function generateRandomRoomName() {
       const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
       const pick = n => Array.from({ length: n }, () => chars[Math.floor(Math.random() * chars.length)]).join("");
-      $("newRoomInput").value = "VIP-" + pick(4) + "-" + pick(4);
+      $("newRoomInput").value = "VIP-" + pick(4);
       $("newRoomInput").focus();
-    }
-
-    function renderSavedRooms() {
-      const listEl = $("savedRoomsList");
-      const rooms = getSavedRooms();
-      if (!rooms.some(r => r.toLowerCase() === DEFAULT_ROOM.toLowerCase())) {
-        rooms.push(DEFAULT_ROOM);
-      }
-
-      listEl.innerHTML = rooms.map(room => {
-        const isCurrent = room.toLowerCase() === state.roomDisplay.toLowerCase();
-        const safeAttr = escapeHtml(room);
-        return (
-          '<div class="room-item ' + (isCurrent ? "active" : "") + '">' +
-            '<button type="button" class="room-item-btn" data-action="switch" data-room="' + safeAttr + '">' +
-              "<span>" + safeAttr + "</span>" +
-              (isCurrent ? '<span class="active-pill">Aktif</span>' : "") +
-            "</button>" +
-            '<div class="room-item-actions">' +
-              '<button type="button" class="mini-btn" title="Bagikan Link WA" data-action="share" data-room="' + safeAttr + '">↗</button>' +
-              (!isCurrent ? '<button type="button" class="mini-btn del" title="Hapus dari daftar" data-action="remove" data-room="' + safeAttr + '">✕</button>' : "") +
-            "</div>" +
-          "</div>"
-        );
-      }).join("");
     }
 
     // =========================================================================
@@ -1286,9 +1391,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       $("settingsModal").classList.remove("hidden");
     }
 
-    function closeSettingsModal() {
-      $("settingsModal").classList.add("hidden");
-    }
+    function closeSettingsModal() { $("settingsModal").classList.add("hidden"); }
 
     async function testGasConnection() {
       const url = $("gasUrlInput").value.trim();
@@ -1303,7 +1406,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
         return false;
       }
 
-      box.textContent = "Sedang mengetes koneksi ke Google Apps Script...";
+      box.textContent = "Mengetes koneksi ke Google Apps Script...";
       try {
         const res = await fetch(url + "?room=_ping&_t=" + Date.now(), { redirect: "follow" });
         const rawText = await res.text();
@@ -1311,17 +1414,20 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
         try {
           json = JSON.parse(rawText);
         } catch (_) {
-          throw new Error("Server membalas halaman HTML (bukan JSON). Pastikan di Apps Script menu Terapkan > Kelola deployment > Akses disetel ke 'Siapa saja (Anyone)'.");
+          throw new Error("Akses Web App GAS belum disetel ke 'Siapa saja (Anyone)'.");
         }
         if (json.status === "ok") {
+          const hasRoomsFeature = Array.isArray(json.rooms);
           box.className = "test-box ok";
-          box.textContent = "✔ Koneksi sukses! Server Google Sheets siap dipakai.";
+          box.textContent = hasRoomsFeature
+            ? "✔ Koneksi sukses & sinkronisasi ruang aktif! (" + json.rooms.length + " ruang di server)"
+            : "✔ Terhubung, tapi Code.gs masih versi lama. Perbarui Code.gs & deploy Versi baru agar daftar ruang tersinkron.";
           return true;
         }
         throw new Error(json.message || "Respon server tidak sesuai.");
       } catch (err) {
         box.className = "test-box err";
-        box.textContent = "✖ Gagal terhubung: " + (err.message || "Cek izin 'Siapa saja (Anyone)' di deployment GAS atau koneksi internet.");
+        box.textContent = "✖ Gagal terhubung: " + (err.message || "Cek izin akses GAS atau internet.");
         return false;
       }
     }
@@ -1389,6 +1495,15 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
         if (json.status !== "ok") throw new Error(json.message || "Respon GAS error");
 
+        // Sinkronisasi daftar ruang global dari server
+        if (Array.isArray(json.rooms)) {
+          state.serverRooms = json.rooms;
+          updateRoomCountBadge();
+          if (!$("roomModal").classList.contains("hidden")) {
+            renderRoomsList();
+          }
+        }
+
         let hasNewIncoming = false;
         let changed = false;
         const serverIds = new Set();
@@ -1438,7 +1553,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       } catch (err) {
         const detail = err && err.message && err.message.indexOf("Siapa saja") !== -1
           ? err.message
-          : "Gagal terhubung ke GAS. Pastikan URL berakhiran /exec & akses disetel ke 'Siapa saja (Anyone)'.";
+          : "Gagal terhubung ke GAS. Pastikan URL akhiran /exec & akses 'Siapa saja (Anyone)'.";
         setConnectionStatus("error", "Gagal terhubung", detail);
       } finally {
         state.isFetching = false;
@@ -1461,6 +1576,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       const msgId = "m_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
       const ts = Date.now();
       const targetHash = state.roomHash;
+      const targetName = state.roomDisplay;
 
       state.messages.set(msgId, {
         id: msgId,
@@ -1485,6 +1601,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
             id: msgId,
             ts: ts,
             room: targetHash,
+            roomName: targetName,
             payload: encryptedPayload
           })
         });
@@ -1511,7 +1628,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
         openSettingsModal();
         return;
       }
-      if (!confirm('Hapus seluruh riwayat pesan di ruang "' + state.roomDisplay + '" dari Spreadsheet?')) return;
+      if (!confirm('Sapu bersih semua pesan di ruang "' + state.roomDisplay + '"?')) return;
       showToast("Membersihkan ruangan...");
 
       try {
@@ -1565,7 +1682,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
       const sorted = Array.from(state.messages.values()).sort((a, b) => a.ts - b.ts);
       if (sorted.length === 0) {
-        feed.innerHTML = '<div class="empty-state">Ruang <strong>' + escapeHtml(state.roomDisplay) + "</strong> siap dipakai.<br><br>Kirim pesan pertama atau bagikan link ruangan lewat ikon share di pojok atas.</div>";
+        feed.innerHTML = '<div class="empty-state">Ruang <strong>' + escapeHtml(state.roomDisplay) + "</strong> siap dipakai.<br><br>Kirim pesan pertama atau pindah ruangan lewat tombol <strong>+ Ruang</strong> di atas.</div>";
         return;
       }
 
@@ -1612,7 +1729,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     function shareViaWA(roomName) {
       const r = roomName || state.roomDisplay;
       const inviteUrl = buildRoomUrl(r);
-      const text = "Yuk ngobrol di ruang privat *" + r + "*:\n\n🔗 " + inviteUrl + "\n\nLangsung klik link di atas untuk masuk.";
+      const text = "Yuk ngobrol di ruang *" + r + "*:\n\n🔗 " + inviteUrl + "\n\nLangsung klik link di atas untuk masuk.";
       window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
     }
 
@@ -1663,8 +1780,9 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
     function openRoomModal() {
       $("newRoomInput").value = "";
-      renderSavedRooms();
+      renderRoomsList();
       $("roomModal").classList.remove("hidden");
+      fetchMessages(false);
     }
     function closeRoomModal() { $("roomModal").classList.add("hidden"); }
     function openReadme() { $("readmeModal").classList.remove("hidden"); }
@@ -1679,7 +1797,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       toastTimer = setTimeout(() => t.classList.remove("show"), 2800);
     }
 
-    // Jalankan setelah DOM siap
     if (document.readyState === "loading") {
       document.addEventListener("DOMContentLoaded", initApp);
     } else {
