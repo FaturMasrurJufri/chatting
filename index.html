@@ -1,0 +1,2747 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>AURUM PRIVÉ — Ruang Obrolan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-obsidian: #07090d;
+      --bg-surface: #10141c;
+      --bg-elevated: #171c26;
+      --bg-glass: rgba(13, 17, 24, 0.94);
+      --gold-1: #9f7a24;
+      --gold-2: #d4af37;
+      --gold-3: #f5df98;
+      --emerald-glow: rgba(16, 185, 129, 0.14);
+      --gold-glow: rgba(212, 175, 55, 0.14);
+      --border-subtle: rgba(212, 175, 55, 0.22);
+      --border-strong: rgba(212, 175, 55, 0.48);
+      --text-main: #f4f1ea;
+      --text-muted: #98a0b3;
+      --danger: #e05252;
+      --warn: #eab308;
+      --green-live: #22c55e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      background-color: var(--bg-obsidian);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow: hidden;
+    }
+
+    body {
+      background-image:
+        radial-gradient(circle at 12% 10%, var(--gold-glow), transparent 42%),
+        radial-gradient(circle at 88% 90%, var(--emerald-glow), transparent 45%);
+    }
+
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.28); border-radius: 10px; }
+
+    .hidden { display: none !important; }
+
+    /* ==================== MAIN CHAT SHELL ==================== */
+    #chatScreen {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      height: 100dvh;
+      max-width: 860px;
+      margin: 0 auto;
+      background: rgba(10, 13, 19, 0.85);
+      border-left: 1px solid rgba(212, 175, 55, 0.12);
+      border-right: 1px solid rgba(212, 175, 55, 0.12);
+      position: relative;
+    }
+
+    /* ==================== BARIS 1: HEADER SUPER RAMPING ==================== */
+    .chat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 10px;
+      background: var(--bg-glass);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      z-index: 30;
+      gap: 8px;
+      position: relative;
+    }
+
+    .brand-block {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: 0.86rem;
+      letter-spacing: 0.07em;
+      color: var(--gold-3);
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--warn);
+      box-shadow: 0 0 8px var(--warn);
+      flex-shrink: 0;
+    }
+
+    .status-dot.online {
+      background: var(--green-live);
+      box-shadow: 0 0 8px var(--green-live);
+      animation: pulseGreen 1.8s infinite;
+    }
+
+    .status-dot.error {
+      background: var(--danger);
+      box-shadow: 0 0 8px var(--danger);
+    }
+
+    @keyframes pulseGreen {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.5; }
+    }
+
+    .brand-sub {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dev-inline {
+      color: #86efac;
+      opacity: 0.92;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .identity-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      height: 32px;
+      max-width: 132px;
+      padding: 0 9px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.09);
+      border: 1px solid rgba(212, 175, 55, 0.34);
+      color: var(--gold-3);
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .identity-chip strong {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-weight: 700;
+    }
+
+    .identity-pen {
+      font-size: 0.68rem;
+      opacity: 0.85;
+      flex-shrink: 0;
+    }
+
+    .desktop-only-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .mobile-menu-wrap {
+      display: none;
+      position: relative;
+    }
+
+    .icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .icon-btn:hover, .icon-btn.active {
+      border-color: var(--border-strong);
+      color: var(--gold-3);
+      background: rgba(212, 175, 55, 0.14);
+    }
+
+    .icon-btn.danger:hover {
+      border-color: rgba(224, 82, 82, 0.55);
+      color: #fca5a5;
+      background: rgba(224, 82, 82, 0.12);
+    }
+
+    /* Menu Titik Tiga Melayang (Portrait HP) */
+    .more-dropdown {
+      position: absolute;
+      top: calc(100% + 7px);
+      right: 0;
+      width: 220px;
+      background: rgba(14, 18, 27, 0.98);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 6px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(18px);
+      z-index: 75;
+      animation: msgIn 0.14s ease-out;
+    }
+
+    .dropdown-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 10px;
+      border: none;
+      background: transparent;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 500;
+      border-radius: 9px;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .dropdown-item:hover, .dropdown-item:active {
+      background: rgba(212, 175, 55, 0.14);
+      color: var(--gold-3);
+    }
+
+    .dropdown-item.danger { color: #fca5a5; }
+    .dropdown-item.danger:hover, .dropdown-item.danger:active { background: rgba(224, 82, 82, 0.16); color: #fecaca; }
+
+    .dropdown-sep {
+      height: 1px;
+      background: rgba(255, 255, 255, 0.08);
+      margin: 4px 6px;
+    }
+
+    /* ==================== BARIS 2: DERETAN NAMA RUANG (1-KLIK PINDAH) ==================== */
+    .room-tabs-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      background: rgba(9, 12, 18, 0.94);
+      border-bottom: 1px solid var(--border-subtle);
+      z-index: 20;
+    }
+
+    .room-tabs-scroll {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 1px 0;
+    }
+
+    .room-tabs-scroll::-webkit-scrollbar { display: none; }
+
+    .room-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.04);
+      color: #c2c8d6;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.16s;
+    }
+
+    .room-tab:hover {
+      border-color: rgba(212, 175, 55, 0.35);
+      color: var(--gold-3);
+    }
+
+    .room-tab.active {
+      background: linear-gradient(135deg, rgba(245, 223, 152, 0.24), rgba(159, 122, 36, 0.18));
+      border-color: var(--gold-2);
+      color: var(--gold-3);
+      font-weight: 700;
+      box-shadow: 0 0 14px rgba(212, 175, 55, 0.22);
+    }
+
+    .room-tab-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold-3);
+      flex-shrink: 0;
+    }
+
+    .room-add-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: linear-gradient(135deg, var(--gold-3) 0%, var(--gold-2) 55%, var(--gold-1) 100%);
+      color: #141006;
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 2px 10px rgba(212, 175, 55, 0.22);
+    }
+
+    .room-add-btn:active { transform: scale(0.95); }
+
+    .diag-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(224, 82, 82, 0.14);
+      border-bottom: 1px solid rgba(224, 82, 82, 0.42);
+      color: #fecaca;
+      font-size: 0.72rem;
+      padding: 6px 10px;
+      line-height: 1.38;
+    }
+
+    .diag-btn {
+      background: rgba(224, 82, 82, 0.28);
+      border: 1px solid rgba(252, 165, 165, 0.5);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+
+    /* ==================== MESSAGE FEED ==================== */
+    .chat-feed {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 11px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      scroll-behavior: smooth;
+    }
+
+    .empty-state {
+      margin: auto;
+      text-align: center;
+      max-width: 310px;
+      padding: 20px 16px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px dashed var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      line-height: 1.55;
+    }
+
+    .empty-state strong { color: var(--gold-3); }
+
+    .date-divider {
+      align-self: center;
+      font-size: 0.67rem;
+      color: var(--gold-3);
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      padding: 3px 11px;
+      border-radius: 999px;
+      margin: 5px 0 2px;
+    }
+
+    .msg-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      max-width: 88%;
+      animation: msgIn 0.2s ease-out;
+    }
+
+    @keyframes msgIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .msg-row.mine { align-self: flex-end; flex-direction: row-reverse; }
+    .msg-row.theirs { align-self: flex-start; flex-direction: row; }
+
+    .msg-row.highlight .msg-bubble,
+    .msg-row.highlight .sticker-card {
+      box-shadow: 0 0 0 2px var(--gold-3), 0 0 22px rgba(212, 175, 55, 0.45) !important;
+      transition: box-shadow 0.3s;
+    }
+
+    .msg-reply-trigger {
+      width: 27px;
+      height: 27px;
+      border-radius: 50%;
+      border: 1px solid rgba(212, 175, 55, 0.18);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      opacity: 0.68;
+      margin-bottom: 2px;
+    }
+
+    .msg-reply-trigger:hover, .msg-reply-trigger:active {
+      opacity: 1;
+      color: var(--gold-3);
+      border-color: var(--border-strong);
+      background: rgba(212, 175, 55, 0.14);
+    }
+
+    .msg-bubble {
+      padding: 8px 12px 7px;
+      border-radius: 16px;
+      line-height: 1.46;
+      font-size: 0.9rem;
+      word-break: break-word;
+      white-space: pre-wrap;
+      min-width: 82px;
+    }
+
+    .msg-row.mine .msg-bubble {
+      background: linear-gradient(135deg, #2d230e 0%, #1d170b 100%);
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      border-bottom-right-radius: 5px;
+      color: #fdf8eb;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
+    }
+
+    .msg-row.theirs .msg-bubble {
+      background: var(--bg-elevated);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom-left-radius: 5px;
+      color: var(--text-main);
+    }
+
+    .msg-sender {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--gold-2);
+      margin-bottom: 3px;
+    }
+
+    .quoted-box {
+      background: rgba(0, 0, 0, 0.32);
+      border-left: 3px solid var(--gold-2);
+      border-radius: 8px;
+      padding: 5px 8px;
+      margin-bottom: 6px;
+      cursor: pointer;
+    }
+
+    .quoted-box:hover { background: rgba(212, 175, 55, 0.12); }
+
+    .quoted-sender { font-size: 0.68rem; font-weight: 700; color: var(--gold-3); margin-bottom: 1px; }
+
+    .quoted-text {
+      font-size: 0.75rem;
+      color: #c6cbd6;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 210px;
+    }
+
+    .msg-photo-wrap {
+      margin: 2px 0 6px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      background: #06080c;
+      max-width: 250px;
+      cursor: zoom-in;
+    }
+
+    .msg-photo {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 280px;
+      object-fit: cover;
+    }
+
+    .msg-bubble.sticker-mode {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 2px 0 !important;
+    }
+
+    .sticker-card {
+      width: 152px;
+      padding: 12px 10px 10px;
+      border-radius: 18px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .sticker-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.16), transparent 60%);
+      pointer-events: none;
+    }
+
+    .stk-gold { background: linear-gradient(145deg, #3c2c0a, #1b1406); border-color: rgba(245, 223, 152, 0.55); }
+    .stk-emerald { background: linear-gradient(145deg, #0b3b2c, #071e17); border-color: rgba(52, 211, 153, 0.48); }
+    .stk-crimson { background: linear-gradient(145deg, #4a121b, #20090d); border-color: rgba(248, 113, 113, 0.48); }
+    .stk-coffee { background: linear-gradient(145deg, #3f2714, #1c1209); border-color: rgba(251, 191, 36, 0.45); }
+    .stk-indigo { background: linear-gradient(145deg, #172554, #0c142c); border-color: rgba(129, 140, 248, 0.48); }
+    .stk-violet { background: linear-gradient(145deg, #3b1754, #1b0b28); border-color: rgba(192, 132, 252, 0.48); }
+
+    .sticker-emoji {
+      font-size: 2.45rem;
+      line-height: 1.1;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.4));
+    }
+
+    .sticker-label {
+      margin-top: 6px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--gold-3);
+      text-transform: uppercase;
+    }
+
+    .sticker-sub { margin-top: 2px; font-size: 0.65rem; color: rgba(244, 241, 234, 0.78); }
+
+    .msg-meta {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 5px;
+      margin-top: 4px;
+      font-size: 0.65rem;
+      color: rgba(244, 241, 234, 0.55);
+    }
+
+    .msg-status-ok { color: var(--gold-3); }
+
+    /* ==================== REPLY & PHOTO PREVIEW STRIPS ==================== */
+    .preview-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 11px;
+      background: rgba(16, 20, 28, 0.96);
+      border-top: 1px solid var(--border-subtle);
+      animation: msgIn 0.14s ease-out;
+    }
+
+    .reply-strip-info {
+      flex: 1;
+      min-width: 0;
+      border-left: 3px solid var(--gold-2);
+      padding-left: 8px;
+    }
+
+    .reply-strip-title { font-size: 0.71rem; font-weight: 700; color: var(--gold-3); }
+    .reply-strip-text { font-size: 0.76rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .photo-strip-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .photo-strip-thumb { width: 42px; height: 42px; border-radius: 9px; object-fit: cover; border: 1px solid var(--border-strong); flex-shrink: 0; }
+    .photo-strip-meta { font-size: 0.74rem; color: var(--gold-3); font-weight: 600; }
+    .photo-strip-sub { font-size: 0.68rem; color: var(--text-muted); }
+
+    /* ==================== EMOJI & STICKER DRAWER ==================== */
+    .picker-drawer {
+      background: rgba(11, 15, 22, 0.98);
+      border-top: 1px solid var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      height: 255px;
+      max-height: 42vh;
+      animation: msgIn 0.15s ease-out;
+    }
+
+    .picker-top-tabs {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      gap: 8px;
+    }
+
+    .picker-mode-btns { display: flex; gap: 6px; }
+
+    .picker-mode-btn {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .picker-mode-btn.active {
+      background: linear-gradient(135deg, rgba(245, 223, 152, 0.22), rgba(159, 122, 36, 0.16));
+      border-color: var(--border-strong);
+      color: var(--gold-3);
+    }
+
+    .picker-cats {
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+      padding: 6px 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      scrollbar-width: none;
+    }
+    .picker-cats::-webkit-scrollbar { display: none; }
+
+    .cat-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.71rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .cat-pill.active {
+      background: rgba(212, 175, 55, 0.18);
+      border-color: var(--border-strong);
+      color: var(--gold-3);
+    }
+
+    .picker-body { flex: 1; overflow-y: auto; padding: 8px 10px; }
+
+    .emoji-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+      gap: 4px;
+    }
+
+    .emoji-btn {
+      height: 36px;
+      border: none;
+      background: transparent;
+      border-radius: 10px;
+      font-size: 1.38rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .emoji-btn:hover { background: rgba(212, 175, 55, 0.15); }
+    .emoji-btn:active { transform: scale(0.9); }
+
+    .sticker-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(102px, 1fr));
+      gap: 7px;
+    }
+
+    .sticker-pick-btn {
+      padding: 9px 7px;
+      border-radius: 13px;
+      text-align: center;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-family: inherit;
+    }
+
+    .sticker-pick-btn:active { transform: scale(0.95); }
+    .sticker-pick-btn .sticker-emoji { font-size: 1.7rem; }
+    .sticker-pick-btn .sticker-label { font-size: 0.64rem; margin-top: 4px; }
+    .sticker-pick-btn .sticker-sub { font-size: 0.58rem; }
+
+    /* ==================== COMPOSER ==================== */
+    .chat-composer {
+      padding: 8px 9px 10px;
+      background: var(--bg-glass);
+      backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    .comp-tool-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(212, 175, 55, 0.24);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--gold-3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .comp-tool-btn:hover, .comp-tool-btn.active {
+      background: rgba(212, 175, 55, 0.18);
+      border-color: var(--gold-2);
+    }
+
+    #msgInput {
+      flex: 1;
+      min-width: 0;
+      resize: none;
+      max-height: 110px;
+      min-height: 38px;
+      background: rgba(7, 9, 13, 0.92);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 19px;
+      padding: 8px 13px;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.92rem;
+      line-height: 1.38;
+      outline: none;
+    }
+
+    #msgInput:focus { border-color: var(--gold-2); }
+
+    .send-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, var(--gold-3), var(--gold-2), var(--gold-1));
+      color: #141006;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 4px 16px rgba(212, 175, 55, 0.3);
+    }
+
+    .send-btn:active { transform: scale(0.93); }
+
+    /* ==================== MODALS & LIGHTBOX ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 5, 8, 0.84);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 80;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 450px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: #10141c;
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .modal-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.98rem;
+      color: var(--gold-3);
+      letter-spacing: 0.08em;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold-3);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .modal-input {
+      width: 100%;
+      background: rgba(7, 9, 13, 0.92);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      color: var(--text-main);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 0.94rem;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .modal-input:focus {
+      border-color: var(--gold-2);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.14);
+    }
+
+    .helper-text { font-size: 0.74rem; color: var(--text-muted); margin-top: 8px; line-height: 1.5; }
+
+    .test-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.76rem;
+      line-height: 1.48;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .test-box.ok { border-color: rgba(34, 197, 94, 0.45); background: rgba(34, 197, 94, 0.1); color: #bbf7d0; }
+    .test-box.err { border-color: rgba(224, 82, 82, 0.45); background: rgba(224, 82, 82, 0.1); color: #fecaca; }
+
+    .btn-row { display: flex; gap: 8px; margin-top: 12px; }
+
+    .btn-gold {
+      flex: 1;
+      padding: 11px 14px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold-3) 0%, var(--gold-2) 52%, var(--gold-1) 100%);
+      color: #141006;
+      font-weight: 700;
+      font-size: 0.85rem;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .btn-outline {
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: rgba(212, 175, 55, 0.08);
+      color: var(--gold-3);
+      font-weight: 600;
+      font-size: 0.82rem;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .section-divider {
+      margin: 18px 0 10px;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .room-list { display: flex; flex-direction: column; gap: 8px; }
+
+    .room-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      gap: 8px;
+    }
+
+    .room-item.active { border-color: var(--border-strong); background: rgba(212, 175, 55, 0.1); }
+
+    .room-item-btn {
+      flex: 1;
+      text-align: left;
+      background: none;
+      border: none;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .room-item-btn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .active-pill {
+      font-size: 0.65rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.18);
+      color: #86efac;
+      flex-shrink: 0;
+    }
+
+    .room-item-actions { display: flex; gap: 5px; flex-shrink: 0; }
+
+    .mini-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+    }
+
+    .mini-btn:hover { color: var(--gold-3); border-color: var(--border-strong); }
+    .mini-btn.del:hover { color: #fca5a5; border-color: rgba(224, 82, 82, 0.5); }
+
+    .modal-body { font-size: 0.83rem; line-height: 1.62; color: #d5d9e3; }
+    .modal-body h4 { color: var(--gold-2); margin: 14px 0 6px; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .modal-body ul { padding-left: 18px; margin-bottom: 10px; }
+
+    .license-box {
+      margin-top: 10px;
+      padding: 12px;
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      font-size: 0.71rem;
+      color: var(--text-muted);
+      white-space: pre-wrap;
+      line-height: 1.5;
+    }
+
+    /* Lightbox Foto */
+    .lightbox-box {
+      max-width: 94vw;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 75vh;
+      border-radius: 14px;
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
+    }
+
+    .lightbox-bar { display: flex; align-items: center; gap: 10px; }
+
+    #toast {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      background: rgba(18, 23, 33, 0.96);
+      border: 1px solid var(--border-strong);
+      color: var(--gold-3);
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s;
+      z-index: 99;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ==================== RESPONSIVE HP PORTRAIT (ANTI-TUMPUK) ==================== */
+    @media (max-width: 640px) {
+      .desktop-only-actions { display: none; }
+      .mobile-menu-wrap { display: block; }
+      .identity-chip { max-width: 112px; padding: 0 8px; font-size: 0.7rem; }
+      .brand-title { font-size: 0.82rem; }
+      .msg-row { max-width: 91%; }
+      .msg-photo-wrap { max-width: 225px; }
+      .sticker-card { width: 144px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="toast"></div>
+  <input type="file" id="photoInput" accept="image/*" class="hidden" />
+
+  <!-- ==================== CHAT SHELL ==================== -->
+  <main id="chatScreen">
+
+    <!-- BARIS 1: HEADER TIPIS -->
+    <header class="chat-header">
+      <div class="brand-block">
+        <div class="brand-top">
+          <span class="status-dot" id="statusDot"></span>
+          <span class="brand-title">AURUM PRIVÉ</span>
+        </div>
+        <div class="brand-sub">
+          <span id="statusText">Menghubungkan...</span>
+          <span>•</span>
+          <span class="dev-inline">developer : fatur62</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="identity-chip" onclick="openNameModal()" title="Ubah Nama Tampilan">
+          <strong id="displayMyName">Tamu</strong>
+          <span class="identity-pen">✎</span>
+        </button>
+
+        <!-- Tombol Lengkap (Muncul di Laptop & HP Landscape) -->
+        <div class="desktop-only-actions">
+          <button type="button" class="icon-btn" title="Bagikan Link ke WhatsApp" onclick="shareViaWA()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="18" cy="5" r="3"></circle>
+              <circle cx="6" cy="12" r="3"></circle>
+              <circle cx="18" cy="19" r="3"></circle>
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+            </svg>
+          </button>
+
+          <button type="button" class="icon-btn" title="Pengaturan Server GAS" onclick="openSettingsModal()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+
+          <button type="button" class="icon-btn" title="Suara Notifikasi" onclick="toggleSound()">
+            <svg id="soundIconOn" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            </svg>
+            <svg id="soundIconOff" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+          </button>
+
+          <button type="button" class="icon-btn" title="Baca Saya" onclick="openReadme()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+          </button>
+
+          <button type="button" class="icon-btn danger" title="Sapu Bersih Isi Obrolan" onclick="confirmClearRoom()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="3 6 5 6 21 6"></polyline>
+              <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+              <path d="M10 11v6"></path>
+              <path d="M14 11v6"></path>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Menu Titik Tiga (Muncul Otomatis di HP Portrait) -->
+        <div class="mobile-menu-wrap" id="mobileMenuWrap">
+          <button type="button" class="icon-btn" id="moreMenuBtn" title="Menu Lainnya" onclick="toggleMoreMenu(event)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="12" cy="5" r="2"></circle>
+              <circle cx="12" cy="12" r="2"></circle>
+              <circle cx="12" cy="19" r="2"></circle>
+            </svg>
+          </button>
+
+          <div id="moreDropdown" class="more-dropdown hidden">
+            <button type="button" class="dropdown-item" onclick="closeMoreMenu(); shareViaWA();">
+              <span>↗</span><span>Bagikan Link ke WhatsApp</span>
+            </button>
+            <button type="button" class="dropdown-item" onclick="closeMoreMenu(); copyRoomLink();">
+              <span>🔗</span><span>Salin Link Ruang Aktif</span>
+            </button>
+            <button type="button" class="dropdown-item" onclick="closeMoreMenu(); toggleSound();">
+              <span id="menuSoundIcon">🔊</span><span id="menuSoundText">Suara Notifikasi: Aktif</span>
+            </button>
+            <button type="button" class="dropdown-item" onclick="closeMoreMenu(); openSettingsModal();">
+              <span>⚙️</span><span>Pengaturan Server GAS</span>
+            </button>
+            <button type="button" class="dropdown-item" onclick="closeMoreMenu(); openReadme();">
+              <span>ℹ️</span><span>Baca Saya &amp; Lisensi</span>
+            </button>
+            <div class="dropdown-sep"></div>
+            <button type="button" class="dropdown-item danger" onclick="closeMoreMenu(); confirmClearRoom();">
+              <span>🗑️</span><span>Sapu Bersih Isi Ruang Ini</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- BARIS 2: DERETAN NAMA RUANG OBROLAN (LANGSUNG KLIK UNTUK MASUK) -->
+    <nav class="room-tabs-bar" aria-label="Pilih Ruang Obrolan">
+      <div class="room-tabs-scroll" id="roomTabsScroll">
+        <button type="button" class="room-tab active">Lounge Utama</button>
+      </div>
+      <button type="button" class="room-add-btn" onclick="openRoomModal()" title="Buat atau Kelola Ruang">+ Ruang</button>
+    </nav>
+
+    <div id="diagBanner" class="diag-banner hidden">
+      <span id="diagText">Koneksi server belum tersambung.</span>
+      <button type="button" class="diag-btn" onclick="openSettingsModal()">Atur Server</button>
+    </div>
+
+    <!-- AREA OBROLAN -->
+    <section class="chat-feed" id="chatFeed">
+      <div class="empty-state">Membuka ruang obrolan...</div>
+    </section>
+
+    <!-- Preview Balas Pesan -->
+    <div id="replyStrip" class="preview-strip hidden">
+      <div class="reply-strip-info">
+        <div class="reply-strip-title" id="replyStripSender">Membalas...</div>
+        <div class="reply-strip-text" id="replyStripText"></div>
+      </div>
+      <button type="button" class="mini-btn" onclick="cancelReply()" aria-label="Batal balas">✕</button>
+    </div>
+
+    <!-- Preview Foto Terkompresi -->
+    <div id="photoStrip" class="preview-strip hidden">
+      <div class="photo-strip-left">
+        <img id="photoStripThumb" class="photo-strip-thumb" alt="Pratinjau foto" />
+        <div>
+          <div class="photo-strip-meta">Foto siap dikirim</div>
+          <div class="photo-strip-sub" id="photoStripInfo">Terkompresi ringan</div>
+        </div>
+      </div>
+      <button type="button" class="mini-btn" onclick="cancelPendingPhoto()" aria-label="Hapus foto">✕</button>
+    </div>
+
+    <!-- Laci Emoji & Stiker -->
+    <div id="pickerDrawer" class="picker-drawer hidden">
+      <div class="picker-top-tabs">
+        <div class="picker-mode-btns">
+          <button type="button" id="tabEmojiBtn" class="picker-mode-btn active" onclick="switchPickerTab('emoji')">😊 Emoji Lengkap</button>
+          <button type="button" id="tabStickerBtn" class="picker-mode-btn" onclick="switchPickerTab('sticker')">✨ Stiker Mewah</button>
+        </div>
+        <button type="button" class="mini-btn" onclick="closePicker()" aria-label="Tutup panel">✕</button>
+      </div>
+      <div id="pickerCats" class="picker-cats"></div>
+      <div id="pickerBody" class="picker-body"></div>
+    </div>
+
+    <!-- Composer -->
+    <footer class="chat-composer">
+      <button type="button" id="emojiToggleBtn" class="comp-tool-btn" title="Emoji & Stiker" onclick="togglePicker()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+          <line x1="9" y1="9" x2="9.01" y2="9"></line>
+          <line x1="15" y1="9" x2="15.01" y2="9"></line>
+        </svg>
+      </button>
+
+      <button type="button" class="comp-tool-btn" title="Kirim Foto Terkompresi" onclick="triggerPhotoPick()">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+          <circle cx="8.5" cy="8.5" r="1.5"></circle>
+          <polyline points="21 15 16 10 5 21"></polyline>
+        </svg>
+      </button>
+
+      <textarea id="msgInput" rows="1" placeholder="Tulis pesan..." maxlength="1200"></textarea>
+
+      <button type="button" id="sendBtn" class="send-btn" title="Kirim Pesan" onclick="sendMessage()">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="22" y1="2" x2="11" y2="13"></line>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+        </svg>
+      </button>
+    </footer>
+  </main>
+
+  <!-- ==================== MODAL LIGHTBOX FOTO ==================== -->
+  <div id="lightboxModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeLightbox()">
+    <div class="lightbox-box">
+      <img id="lightboxImg" class="lightbox-img" alt="Foto diperbesar" />
+      <div class="lightbox-bar">
+        <a id="lightboxDownload" class="btn-outline" download="aurum-foto.jpg" style="text-decoration:none;">⬇ Simpan Foto</a>
+        <button type="button" class="btn-gold" style="padding:10px 22px;" onclick="closeLightbox()">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL KELOLA & BUAT RUANG ==================== -->
+  <div id="roomModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeRoomModal()">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title">KELOLA RUANG OBROLAN</div>
+        <button type="button" class="icon-btn" onclick="closeRoomModal()">✕</button>
+      </div>
+
+      <form onsubmit="event.preventDefault(); submitNewRoom();" autocomplete="off">
+        <label class="field-label" for="newRoomInput">Buat Ruang Obrolan Baru</label>
+        <input id="newRoomInput" class="modal-input" type="text" maxlength="36" placeholder="Misal: Ruang VIP, Ngopi Santai..." />
+
+        <div class="btn-row">
+          <button type="button" class="btn-outline" onclick="generateRandomRoomName()">🎲 Acak Nama</button>
+          <button type="button" id="createRoomBtn" class="btn-gold" onclick="submitNewRoom()">Buat &amp; Masuk</button>
+        </div>
+      </form>
+
+      <div class="section-divider">
+        <span>Semua Ruang Aktif</span>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="mini-btn" style="width:auto;padding:0 8px;font-size:0.68rem;" onclick="fetchMessages(false)">↻ Segarkan</button>
+          <button type="button" class="mini-btn" style="width:auto;padding:0 8px;font-size:0.68rem;" onclick="copyRoomLink()">Salin Link</button>
+        </div>
+      </div>
+
+      <div id="serverRoomsList" class="room-list"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL UBAH NAMA ==================== -->
+  <div id="nameModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeNameModal()">
+    <div class="modal-box" style="max-width: 380px;">
+      <div class="modal-header">
+        <div class="modal-title">UBAH NAMA TAMPILAN</div>
+        <button type="button" class="icon-btn" onclick="closeNameModal()">✕</button>
+      </div>
+      <form onsubmit="event.preventDefault(); saveUserName();" autocomplete="off">
+        <label class="field-label" for="nameInput">Nama Anda di Obrolan</label>
+        <input id="nameInput" class="modal-input" type="text" maxlength="28" placeholder="Misal: Pak Fatchur" />
+        <div class="btn-row">
+          <button type="button" class="btn-outline" onclick="closeNameModal()">Batal</button>
+          <button type="button" class="btn-gold" onclick="saveUserName()">Simpan Nama</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL PENGATURAN SERVER GAS ==================== -->
+  <div id="settingsModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeSettingsModal()">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title">PENGATURAN SERVER GAS</div>
+        <button type="button" class="icon-btn" onclick="closeSettingsModal()">✕</button>
+      </div>
+
+      <label class="field-label" for="gasUrlInput">URL Web App Google Apps Script</label>
+      <input id="gasUrlInput" class="modal-input" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+      <p class="helper-text">
+        Tempel URL dari <strong>Terapkan &gt; Aplikasi Web</strong> (akhiran <code>/exec</code>) dengan akses <strong>Siapa saja (Anyone)</strong>.
+      </p>
+
+      <div id="testResultBox" class="test-box hidden"></div>
+
+      <div class="btn-row">
+        <button type="button" class="btn-outline" onclick="testGasConnection()">Tes Koneksi</button>
+        <button type="button" class="btn-gold" onclick="saveGasUrl()">Simpan &amp; Hubungkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL BACA SAYA ==================== -->
+  <div id="readmeModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeReadme()">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title">BACA SAYA • AURUM PRIVÉ</div>
+        <button type="button" class="icon-btn" onclick="closeReadme()">✕</button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Aurum Privé</strong> adalah ruang obrolan satu file berbasis Google Sheets yang super ringan, rapi di layar HP <em>portrait</em> maupun laptop.</p>
+
+        <h4>Cara Pakai</h4>
+        <ul>
+          <li><strong>Pindah Ruang 1 Klik:</strong> Ketuk langsung nama ruang yang berjejer di bagian atas layar untuk berpindah obrolan.</li>
+          <li><strong>Buat &amp; Hapus Ruang:</strong> Ketuk tombol emas <strong>+ Ruang</strong> di sebelah kanan deretan nama ruang.</li>
+          <li><strong>Kirim Foto Ringan:</strong> Ketuk ikon <strong>Gambar</strong> di kolom tulis pesan; foto otomatis dikompresi di bawah 18 KB.</li>
+          <li><strong>Balas Pesan &amp; Stiker:</strong> Ketuk panah <strong>↩</strong> di sebelah pesan untuk membalas, atau ikon <strong>😊</strong> untuk 350+ emoji dan 30 stiker mewah.</li>
+        </ul>
+
+        <h4>Lisensi MIT</h4>
+        <div class="license-box">MIT License
+
+Copyright (c) 2026 fatur62
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // TEMPEL URL WEB APP GAS DI SINI AGAR SEMUA HP & LAPTOP OTOMATIS TERHUBUNG
+    // =========================================================================
+    const DEFAULT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzvVnz8A4V1fZrMQXLHRx1xvW0VEb_6Wvs2lgkNvE5CE7W380hcW8P8bkDbsQvm6uPN/exec";
+    const DEFAULT_ROOM = "Lounge Utama";
+    const POLL_INTERVAL_MS = 3500;
+    const MAX_IMG_CHARS = 26000;
+
+    // =========================================================================
+    // KATALOG 350+ EMOJI LENGKAP (TANPA ASET LUAR)
+    // =========================================================================
+    const EMOJI_CATS = [
+      { id: "recent", icon: "🕒", label: "Sering" },
+      { id: "faces", icon: "😀", label: "Wajah", items: "😀 😃 😄 😁 😆 😅 😂 🤣 😊 😇 🙂 🙃 😉 😌 😍 🥰 😘 😗 😙 😚 😋 😛 😝 😜 🤪 🤨 🧐 🤓 😎 🤩 🥳 😏 😒 😞 😔 😟 😕 🙁 ☹️ 😣 😖 😫 😩 🥺 😢 😭 😤 😠 😡 🤬 🤯 😳 🥵 🥶 😱 😨 😰 😥 😓 🤗 🤔 🤭 🤫 🤥 😶 😐 😑 😬 🙄 😯 😦 😧 😮 😲 🥱 😴 🤤 😪 😵 🤐 🥴 🤢 🤮 🤧 😷 🤒 🤕 🤑 🤠 😈 👿 👹 👺 🤡 💩 👻 💀 👽 🤖" },
+      { id: "gestures", icon: "👍", label: "Gestur", items: "👋 🤚 🖐️ ✋ 🖖 👌 🤌 🤏 ✌️ 🤞 🤟 🤘 🤙 👈 👉 👆 🖕 👇 ☝️ 👍 👎 ✊ 👊 🤛 🤜 👏 🙌 👐 🤲 🤝 🙏 ✍️ 💅 🤳 💪 🦾 🦵 🦶 👂 👃 🧠 👀 👁️ 👅 👄 💋 🗣️ 👤 👥 🫂 🫡 🫶 🫰 🫵 🫱 🫲" },
+      { id: "hearts", icon: "❤️", label: "Hati", items: "❤️ 🧡 💛 💚 💙 💜 🖤 🤍 🤎 💔 ❣️ 💕 💞 💓 💗 💖 💘 💝 💟 ❤️‍🔥 ❤️‍🩹 💌 💢 💥 💫 💦 💨 🕳️ 💣 💬 👁️‍🗨️ 🗨️ 🗯️ 💭 💤 ✨ ⭐ 🌟 💫 ⚡ 🔥 ☀️ 🌈 💎 👑 🏆 🥇 🎖️ 🎯 💯" },
+      { id: "food", icon: "☕", label: "Ngopi", items: "☕ 🍵 🧋 🧃 🥤 🍺 🍻 🥂 🍷 🥃 🍸 🍹 🧊 🥐 🥖 🥨 🥯 🥞 🧇 🧀 🍖 🍗 🥩 🥓 🍔 🍟 🍕 🌭 🥪 🌮 🌯 🥗 🥘 🍝 🍜 🍲 🍛 🍣 🍱 🥟 🍤 🍙 🍚 🍘 🍥 🍢 🍡 🍧 🍨 🍦 🥧 🧁 🍰 🎂 🍮 🍭 🍬 🍫 🍿 🍩 🍪 🌰 🥜 🍯 🍎 🍊 🍌 🍉 🍇 🍓 🥭 🍍 🥥 🥑" },
+      { id: "activity", icon: "🎵", label: "Hobi", items: "🎵 🎶 🎙️ 🎚️ 🎛️ 🎤 🎧 📻 🎷 🪗 🎸 🎹 🎺 🎻 🪕 🥁 🪘 🎬 🎨 🎭 🎪 🎟️ 🎫 🎮 🕹️ 🎲 🧩 ♟️ 🎳 ⚽ 🏀 🏈 ⚾ 🥎 🎾 🏐 🏉 🥏 🎱 🪀 🏓 🏸 🏒 🥊 🥋 🎽 🛹 🛼 🚴 🏊 🏃 🧘 🏕️ 🏖️ 🏜️ 🏝️ ⛰️ 🌋" },
+      { id: "nature", icon: "🌿", label: "Alam", items: "🌿 🌱 🪴 🌲 🌳 🌴 🌵 🌾 ☘️ 🍀 🍁 🍂 🍃 🌺 🌻 🌹 🥀 🌷 🌼 🌸 💐 🍄 🐚 🪨 🌍 🌎 🌏 🌕 🌖 🌗 🌘 🌑 🌒 🌓 🌔 🌙 🌚 🌛 🌜 ☀️ 🌤️ ⛅ 🌥️ ☁️ 🌦️ 🌧️ ⛈️ 🌩️ 🌨️ ❄️ 🌬️ 💨 🌪️ 🌫️ 🌊 💧 🐶 🐱 🐭 🐹 🐰 🦊 🐻 🐼 🐨 🐯 🦁 🐮 🐷 🐸 🐵 🐔 🐧 🐦 🦅 🦉 🦋 🐝 🐞 🐢 🐬 🐳 🦈" },
+      { id: "objects", icon: "🎉", label: "Objek", items: "🎉 🎊 🎈 🎁 🎀 🪅 🪩 🧧 ✉️ 📩 📨 📧 📦 📫 📮 📝 ✏️ ✒️ 🖊️ 📌 📍 📎 📏 📐 ✂️ 🔒 🔓 🔑 🗝️ 🔨 🪓 ⛏️ 🔧 🪛 🔩 ⚙️ 🧰 🧲 💡 🔦 🕯️ 🪔 📱 📲 💻 ⌨️ 🖥️ 🖨️ 🖱️ 💾 💿 📀 📷 📸 📹 🎥 📺 🧭 ⏰ ⏱️ ⏲️ 🕰️ ⏳ ⌛ 📡 🔋 🔌 💰 💵 💴 💶 💷 💳 🚗 🚕 🚙 🚌 🚎 🏎️ 🚓 🚑 🚒 🚐 🛻 🚚 🛵 🏍️ 🚲 ✈️ 🚀 🛸 ⛵ 🚤 🚂 🏠 🏡 🕌 ⛪ 🏛️" },
+      { id: "symbols", icon: "✅", label: "Simbol", items: "✅ ☑️ ✔️ ❌ ❎ ➕ ➖ ➗ ✖️ ♾️ 💲 💱 ™️ ©️ ®️ 〰️ ➰ ➿ 🔚 🔙 🔛 🔝 🔜 ‼️ ⁉️ ❓ ❔ ❕ ❗ ⚠️ 🚸 ⛔ 🚫 🚳 🚭 🚯 🚱 🚷 📵 🔞 ☢️ ☣️ ⬆️ ↗️ ➡️ ↘️ ⬇️ ↙️ ⬅️ ↖️ ↕️ ↔️ ↩️ ↪️ ⤴️ ⤵️ 🔃 🔄 🔙 🆕 🆓 🆙 🆗 🆒 🆘 🆚 🔴 🟠 🟡 🟢 🔵 🟣 ⚫ ⚪ 🟤 🔺 🔻 🔸 🔹 🔶 🔷" }
+    ];
+
+    // =========================================================================
+    // KATALOG 30 STIKER MEWAH SUPER RINGAN
+    // =========================================================================
+    const STICKERS = [
+      { id: "pagi", cat: "Sapaan", emoji: "☀️", label: "SELAMAT PAGI", sub: "Semangat hari ini!", theme: "stk-gold" },
+      { id: "salam", cat: "Sapaan", emoji: "🕌", label: "ASSALAMUALAIKUM", sub: "Salam sejahtera", theme: "stk-emerald" },
+      { id: "wsalam", cat: "Sapaan", emoji: "🤲", label: "WA'ALAIKUMSALAM", sub: "Warahmatullah", theme: "stk-emerald" },
+      { id: "monggo", cat: "Sapaan", emoji: "🙏", label: "MONGGO BRO", sub: "Silakan merapat", theme: "stk-gold" },
+      { id: "maturnuwun", cat: "Sapaan", emoji: "✨", label: "MATUR NUWUN", sub: "Terima kasih banyak", theme: "stk-gold" },
+      { id: "hadir", cat: "Sapaan", emoji: "🙋", label: "HADIR BOS!", sub: "Siap menyimak", theme: "stk-indigo" },
+
+      { id: "mantap", cat: "Reaksi", emoji: "🔥", label: "MANTAP JIWA!", sub: "Keren poll bro", theme: "stk-crimson" },
+      { id: "siap86", cat: "Reaksi", emoji: "🫡", label: "SIAP 86!", sub: "Langsung laksanakan", theme: "stk-emerald" },
+      { id: "setuju", cat: "Reaksi", emoji: "👍", label: "SETUJU BANGET", sub: "Sepakat seratus %", theme: "stk-gold" },
+      { id: "ngakak", cat: "Reaksi", emoji: "🤣", label: "NGAKAK POLL", sub: "Sumpah kocak banget", theme: "stk-violet" },
+      { id: "salut", cat: "Reaksi", emoji: "👏", label: "SALUT BRO!", sub: "Jempol dua buatmu", theme: "stk-gold" },
+      { id: "top", cat: "Reaksi", emoji: "🏆", label: "TOP MARKOTOP", sub: "Gak ada lawan!", theme: "stk-gold" },
+
+      { id: "ngopi", cat: "Nongkrong", emoji: "☕", label: "NGOPI DULU", sub: "Biar adem & fokus", theme: "stk-coffee" },
+      { id: "otw", cat: "Nongkrong", emoji: "🛵", label: "OTW MELUNCUR", sub: "Tunggu bentar ya", theme: "stk-indigo" },
+      { id: "gas", cat: "Nongkrong", emoji: "🚀", label: "GASKEUN!", sub: "Jangan kasih kendor", theme: "stk-crimson" },
+      { id: "santuy", cat: "Nongkrong", emoji: "😎", label: "SANTUY AJA", sub: "Kalem, aman terkendali", theme: "stk-indigo" },
+      { id: "makan", cat: "Nongkrong", emoji: "🍜", label: "MAKAN DULU", sub: "Isi bensin dulu bro", theme: "stk-coffee" },
+      { id: "begadang", cat: "Nongkrong", emoji: "🌙", label: "TIM BEGADANG", sub: "Mata masih melek", theme: "stk-violet" },
+
+      { id: "alhamdulillah", cat: "Semangat", emoji: "🌿", label: "ALHAMDULILLAH", sub: "Penuh rasa syukur", theme: "stk-emerald" },
+      { id: "semangat", cat: "Semangat", emoji: "💪", label: "SEMANGAT!", sub: "Pasti bisa bro", theme: "stk-crimson" },
+      { id: "sehat", cat: "Semangat", emoji: "💚", label: "SEHAT SELALU", sub: "Panjang umur & berkah", theme: "stk-emerald" },
+      { id: "aamiin", cat: "Semangat", emoji: "🤲", label: "AAMIIN YRA", sub: "Semoga terkabul", theme: "stk-gold" },
+      { id: "sukses", cat: "Semangat", emoji: "👑", label: "SUKSES TERUS", sub: "Makin jaya & lancar", theme: "stk-gold" },
+      { id: "sabar", cat: "Semangat", emoji: "🧘", label: "SABAR DULU", sub: "Tarik napas pelan", theme: "stk-indigo" },
+
+      { id: "loading", cat: "Kocak", emoji: "🌀", label: "OTAK LOADING", sub: "Bentar masih mikir", theme: "stk-violet" },
+      { id: "wadidaw", cat: "Kocak", emoji: "😱", label: "WADIDAW!", sub: "Seriusan nih bro?!", theme: "stk-crimson" },
+      { id: "waduh", cat: "Kocak", emoji: "😅", label: "WADUH BRO", sub: "Agak lain ini sih", theme: "stk-coffee" },
+      { id: "hmm", cat: "Kocak", emoji: "🤔", label: "HMMM...", sub: "Menarik buat dibahas", theme: "stk-indigo" },
+      { id: "tidur", cat: "Kocak", emoji: "😴", label: "PAMIT TIDUR", sub: "Lanjut besok lagi ya", theme: "stk-violet" },
+      { id: "bye", cat: "Kocak", emoji: "👋", label: "SAMPAI JUMPA", sub: "Hati-hati di jalan!", theme: "stk-gold" }
+    ];
+
+    const STICKER_MAP = {};
+    STICKERS.forEach(s => { STICKER_MAP[s.id] = s; });
+
+    // =========================================================================
+    // PENYIMPANAN LOKAL ANTI-CRASH
+    // =========================================================================
+    const memStore = {};
+    function safeGet(key) {
+      try { return window.localStorage.getItem(key); }
+      catch (_) { return memStore[key] || null; }
+    }
+    function safeSet(key, val) {
+      memStore[key] = String(val);
+      try { window.localStorage.setItem(key, String(val)); } catch (_) {}
+    }
+
+    function getScriptUrl() {
+      const custom = (safeGet("aurum_script_url") || "").trim();
+      return custom || (DEFAULT_SCRIPT_URL || "").trim();
+    }
+
+    function validateGasUrl(url) {
+      if (!url || url.indexOf("PASTE_URL_WEB_APP") !== -1) {
+        return "URL Web App GAS belum diisi. Buka menu ⚙️ untuk menempel URL.";
+      }
+      if (url.indexOf("docs.google.com/spreadsheets") !== -1) {
+        return "Salah link: tempel link Web App Apps Script (/exec), bukan link Spreadsheet.";
+      }
+      if (url.indexOf("script.google.com") === -1) {
+        return "URL tidak valid. Harus diawali https://script.google.com/macros/s/...";
+      }
+      if (url.slice(-4) === "/dev") {
+        return "Gunakan URL akhiran /exec (dari Deploy > Aplikasi Web), bukan /dev.";
+      }
+      return "";
+    }
+
+    // =========================================================================
+    // STATE APLIKASI
+    // =========================================================================
+    const state = {
+      name: "",
+      roomDisplay: DEFAULT_ROOM,
+      roomHash: "",
+      cryptoKey: null,
+      useWebCrypto: Boolean(window.crypto && window.crypto.subtle),
+      messages: new Map(),
+      renderedIds: new Set(),
+      lastRenderedDay: "",
+      serverRooms: [],
+      replyTo: null,
+      pendingPhoto: null,
+      pickerOpen: false,
+      pickerTab: "emoji",
+      emojiCat: "faces",
+      stickerCat: "Semua",
+      recentEmojis: [],
+      pollTimer: null,
+      isFetching: false,
+      initialLoaded: false,
+      soundEnabled: true,
+      audioCtx: null
+    };
+
+    const $ = id => document.getElementById(id);
+
+    function setConnectionStatus(mode, text, diagMsg) {
+      const dot = $("statusDot");
+      dot.className = "status-dot" + (mode ? " " + mode : "");
+      $("statusText").textContent = text;
+
+      const banner = $("diagBanner");
+      if (diagMsg) {
+        $("diagText").textContent = diagMsg;
+        banner.classList.remove("hidden");
+      } else {
+        banner.classList.add("hidden");
+      }
+    }
+
+    // =========================================================================
+    // MENU TITIK TIGA (PORTRAIT HP)
+    // =========================================================================
+    function toggleMoreMenu(e) {
+      if (e) e.stopPropagation();
+      const dd = $("moreDropdown");
+      const open = dd.classList.contains("hidden");
+      dd.classList.toggle("hidden", !open);
+      $("moreMenuBtn").classList.toggle("active", open);
+    }
+
+    function closeMoreMenu() {
+      $("moreDropdown").classList.add("hidden");
+      $("moreMenuBtn").classList.remove("active");
+    }
+
+    // =========================================================================
+    // INISIALISASI
+    // =========================================================================
+    async function initApp() {
+      let savedName = safeGet("aurum_user_name");
+      if (!savedName) {
+        savedName = "Tamu-" + Math.floor(100 + Math.random() * 900);
+        safeSet("aurum_user_name", savedName);
+      }
+      state.name = savedName;
+      $("displayMyName").textContent = savedName;
+
+      try {
+        const rec = JSON.parse(safeGet("aurum_recent_emojis") || "[]");
+        if (Array.isArray(rec)) state.recentEmojis = rec;
+      } catch (_) {}
+
+      const msgInput = $("msgInput");
+      msgInput.addEventListener("input", () => {
+        msgInput.style.height = "auto";
+        msgInput.style.height = Math.min(msgInput.scrollHeight, 110) + "px";
+      });
+
+      msgInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && !e.shiftKey && window.innerWidth > 768) {
+          e.preventDefault();
+          sendMessage();
+        }
+      });
+
+      $("photoInput").addEventListener("change", handlePhotoSelected);
+
+      // Tutup menu titik tiga jika sentuh di luar menu
+      document.addEventListener("click", (e) => {
+        const wrap = $("mobileMenuWrap");
+        if (wrap && !wrap.contains(e.target)) closeMoreMenu();
+      });
+
+      // Klik langsung pada tab deretan ruang di bagian atas
+      $("roomTabsScroll").addEventListener("click", async (e) => {
+        const tab = e.target.closest("[data-tab-room]");
+        if (!tab) return;
+        const roomName = tab.getAttribute("data-tab-room");
+        if (!roomName) return;
+        if (roomName.toLowerCase() === state.roomDisplay.toLowerCase()) return;
+        await enterRoom(roomName);
+      });
+
+      // Event delegation feed chat (balas, lompat kutipan, perbesar foto)
+      $("chatFeed").addEventListener("click", (e) => {
+        const replyBtn = e.target.closest("[data-reply-id]");
+        if (replyBtn) {
+          startReply(replyBtn.getAttribute("data-reply-id"));
+          return;
+        }
+        const quoteBox = e.target.closest("[data-jump-id]");
+        if (quoteBox) {
+          jumpToMessage(quoteBox.getAttribute("data-jump-id"));
+          return;
+        }
+        const photoEl = e.target.closest("[data-photo-id]");
+        if (photoEl) {
+          const m = state.messages.get(photoEl.getAttribute("data-photo-id"));
+          if (m && m.img) openLightbox(m.img);
+        }
+      });
+
+      // Event delegation daftar ruang dalam modal kelola
+      $("serverRoomsList").addEventListener("click", async (e) => {
+        const btn = e.target.closest("[data-action]");
+        if (!btn) return;
+        const action = btn.getAttribute("data-action");
+        const roomName = btn.getAttribute("data-room");
+        const roomHash = btn.getAttribute("data-hash");
+        if (!roomName) return;
+
+        if (action === "switch") {
+          closeRoomModal();
+          await enterRoom(roomName);
+        } else if (action === "share") {
+          shareViaWA(roomName);
+        } else if (action === "delete") {
+          await deleteRoomGlobal(roomName, roomHash);
+        }
+      });
+
+      // Event delegation laci emoji & stiker
+      $("pickerBody").addEventListener("click", (e) => {
+        const emBtn = e.target.closest("[data-emoji]");
+        if (emBtn) {
+          insertEmojiAtCursor(emBtn.getAttribute("data-emoji"));
+          return;
+        }
+        const stkBtn = e.target.closest("[data-sticker]");
+        if (stkBtn) {
+          sendSticker(stkBtn.getAttribute("data-sticker"));
+        }
+      });
+
+      const primeAudio = () => {
+        unlockAudio();
+        document.removeEventListener("pointerdown", primeAudio);
+      };
+      document.addEventListener("pointerdown", primeAudio);
+
+      document.addEventListener("visibilitychange", () => {
+        if (!state.roomHash) return;
+        if (document.hidden) {
+          stopPolling();
+        } else {
+          fetchMessages(false);
+          startPolling();
+        }
+      });
+
+      let urlRoom = "";
+      try { urlRoom = new URLSearchParams(window.location.search).get("room") || ""; } catch (_) {}
+      const lastRoom = safeGet("aurum_last_room") || "";
+      const initialRoom = urlRoom.trim() || lastRoom.trim() || DEFAULT_ROOM;
+
+      await enterRoom(initialRoom);
+    }
+
+    // =========================================================================
+    // KRIPTOGRAFI AES-256-GCM OTOMATIS
+    // =========================================================================
+    function bytesToBase64(bytes) {
+      let binary = "";
+      const chunk = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunk) {
+        binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+      }
+      return btoa(binary);
+    }
+
+    function base64ToBytes(b64) {
+      const binary = atob(b64);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      return bytes;
+    }
+
+    function fallbackHash(str) {
+      let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+      for (let i = 0; i < str.length; i++) {
+        const ch = str.charCodeAt(i);
+        h1 = Math.imul(h1 ^ ch, 2654435761);
+        h2 = Math.imul(h2 ^ ch, 1597334677);
+      }
+      h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+      h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+      return "fb_" + (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16);
+    }
+
+    async function deriveRoomSecurity(roomName) {
+      const normRoom = roomName.trim().toLowerCase();
+      if (!state.useWebCrypto) {
+        return { roomHash: fallbackHash("aurum-v2::" + normRoom), cryptoKey: null };
+      }
+      try {
+        const enc = new TextEncoder();
+        const hashBuf = await crypto.subtle.digest("SHA-256", enc.encode("aurum-v2::" + normRoom));
+        const hashHex = Array.from(new Uint8Array(hashBuf))
+          .map(b => b.toString(16).padStart(2, "0"))
+          .join("")
+          .slice(0, 32);
+
+        const baseKey = await crypto.subtle.importKey(
+          "raw",
+          enc.encode("aurum-secret-key::" + normRoom),
+          "PBKDF2",
+          false,
+          ["deriveKey"]
+        );
+
+        const aesKey = await crypto.subtle.deriveKey(
+          {
+            name: "PBKDF2",
+            salt: enc.encode("aurum-salt-v2::" + normRoom),
+            iterations: 60000,
+            hash: "SHA-256"
+          },
+          baseKey,
+          { name: "AES-GCM", length: 256 },
+          false,
+          ["encrypt", "decrypt"]
+        );
+
+        return { roomHash: hashHex, cryptoKey: aesKey };
+      } catch (_) {
+        state.useWebCrypto = false;
+        return { roomHash: fallbackHash("aurum-v2::" + normRoom), cryptoKey: null };
+      }
+    }
+
+    async function encryptData(obj) {
+      const jsonStr = JSON.stringify(obj);
+      if (state.useWebCrypto && state.cryptoKey) {
+        const iv = crypto.getRandomValues(new Uint8Array(12));
+        const plainBytes = new TextEncoder().encode(jsonStr);
+        const cipherBuf = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, state.cryptoKey, plainBytes);
+        return "v2." + bytesToBase64(iv) + "." + bytesToBase64(new Uint8Array(cipherBuf));
+      }
+      return "b64." + btoa(unescape(encodeURIComponent(jsonStr)));
+    }
+
+    async function decryptData(payloadStr) {
+      if (payloadStr.startsWith("v2.") && state.useWebCrypto && state.cryptoKey) {
+        const parts = payloadStr.split(".");
+        if (parts.length !== 3) return null;
+        const iv = base64ToBytes(parts[1]);
+        const cipher = base64ToBytes(parts[2]);
+        const plainBuf = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, state.cryptoKey, cipher);
+        return JSON.parse(new TextDecoder().decode(plainBuf));
+      }
+      if (payloadStr.startsWith("b64.")) {
+        return JSON.parse(decodeURIComponent(escape(atob(payloadStr.slice(4)))));
+      }
+      return null;
+    }
+
+    // =========================================================================
+    // KOMPRESI FOTO OTOMATIS (HTML5 CANVAS)
+    // =========================================================================
+    function triggerPhotoPick() {
+      closePicker();
+      $("photoInput").value = "";
+      $("photoInput").click();
+    }
+
+    async function handlePhotoSelected(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      if (!file.type.startsWith("image/")) {
+        showToast("Pilih file gambar/foto");
+        return;
+      }
+
+      showToast("Mengompresi foto agar super ringan...");
+      try {
+        const result = await compressImageToSheetsSafe(file);
+        state.pendingPhoto = result;
+        $("photoStripThumb").src = result.dataUrl;
+        $("photoStripInfo").textContent = result.kb + " KB • " + result.w + "×" + result.h + " px (Terkompresi)";
+        $("photoStrip").classList.remove("hidden");
+        $("msgInput").focus();
+      } catch (err) {
+        showToast("Gagal memproses foto: " + (err.message || "coba gambar lain"));
+      }
+    }
+
+    function compressImageToSheetsSafe(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("File tidak terbaca"));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error("Format gambar tidak didukung"));
+          img.onload = () => {
+            const sizes = [560, 460, 380, 300];
+            const qualities = [0.72, 0.58, 0.45, 0.34, 0.25];
+            const canvas = document.createElement("canvas");
+            const ctx = canvas.getContext("2d");
+
+            let bestUrl = "";
+            let bestW = img.width;
+            let bestH = img.height;
+
+            for (let s = 0; s < sizes.length; s++) {
+              const maxSide = sizes[s];
+              let w = img.width;
+              let h = img.height;
+              if (w > maxSide || h > maxSide) {
+                if (w >= h) {
+                  h = Math.round((h * maxSide) / w);
+                  w = maxSide;
+                } else {
+                  w = Math.round((w * maxSide) / h);
+                  h = maxSide;
+                }
+              }
+
+              canvas.width = w;
+              canvas.height = h;
+              ctx.fillStyle = "#0b0f17";
+              ctx.fillRect(0, 0, w, h);
+              ctx.drawImage(img, 0, 0, w, h);
+
+              for (let q = 0; q < qualities.length; q++) {
+                const url = canvas.toDataURL("image/jpeg", qualities[q]);
+                bestUrl = url;
+                bestW = w;
+                bestH = h;
+                if (url.length <= MAX_IMG_CHARS) {
+                  const kb = Math.max(1, Math.round((url.length * 0.75) / 1024));
+                  resolve({ dataUrl: url, kb: kb, w: w, h: h });
+                  return;
+                }
+              }
+            }
+
+            if (bestUrl.length <= 32000) {
+              const kb = Math.max(1, Math.round((bestUrl.length * 0.75) / 1024));
+              resolve({ dataUrl: bestUrl, kb: kb, w: bestW, h: bestH });
+            } else {
+              reject(new Error("Foto terlalu kompleks untuk dikompresi"));
+            }
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function cancelPendingPhoto() {
+      state.pendingPhoto = null;
+      $("photoStrip").classList.add("hidden");
+      $("photoStripThumb").src = "";
+    }
+
+    function openLightbox(dataUrl) {
+      $("lightboxImg").src = dataUrl;
+      $("lightboxDownload").href = dataUrl;
+      $("lightboxModal").classList.remove("hidden");
+    }
+
+    function closeLightbox() {
+      $("lightboxModal").classList.add("hidden");
+      $("lightboxImg").src = "";
+    }
+
+    // =========================================================================
+    // BALAS PESAN (REPLY)
+    // =========================================================================
+    function makeSnippet(msg) {
+      if (msg.sticker) {
+        const s = STICKER_MAP[msg.sticker];
+        return s ? (s.emoji + " Stiker: " + s.label) : "✨ Stiker";
+      }
+      if (msg.img) {
+        return msg.text ? ("📷 " + msg.text.slice(0, 60)) : "📷 Foto";
+      }
+      return (msg.text || "").replace(/\s+/g, " ").slice(0, 75);
+    }
+
+    function startReply(msgId) {
+      const msg = state.messages.get(msgId);
+      if (!msg) return;
+      state.replyTo = { id: msg.id, sender: msg.sender, snippet: makeSnippet(msg) };
+      $("replyStripSender").textContent = "Membalas " + msg.sender;
+      $("replyStripText").textContent = state.replyTo.snippet;
+      $("replyStrip").classList.remove("hidden");
+      $("msgInput").focus();
+    }
+
+    function cancelReply() {
+      state.replyTo = null;
+      $("replyStrip").classList.add("hidden");
+    }
+
+    function findMessageRow(msgId) {
+      const rows = $("chatFeed").querySelectorAll("[data-msg-id]");
+      for (let i = 0; i < rows.length; i++) {
+        if (rows[i].getAttribute("data-msg-id") === msgId) return rows[i];
+      }
+      return null;
+    }
+
+    function jumpToMessage(msgId) {
+      const el = findMessageRow(msgId);
+      if (!el) {
+        showToast("Pesan asli sudah di luar riwayat terbaru");
+        return;
+      }
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+      el.classList.add("highlight");
+      setTimeout(() => el.classList.remove("highlight"), 1400);
+    }
+
+    // =========================================================================
+    // LACI EMOJI & STIKER
+    // =========================================================================
+    function togglePicker() {
+      state.pickerOpen = !state.pickerOpen;
+      $("pickerDrawer").classList.toggle("hidden", !state.pickerOpen);
+      $("emojiToggleBtn").classList.toggle("active", state.pickerOpen);
+      if (state.pickerOpen) renderPicker();
+    }
+
+    function closePicker() {
+      state.pickerOpen = false;
+      $("pickerDrawer").classList.add("hidden");
+      $("emojiToggleBtn").classList.remove("active");
+    }
+
+    function switchPickerTab(tab) {
+      state.pickerTab = tab;
+      $("tabEmojiBtn").classList.toggle("active", tab === "emoji");
+      $("tabStickerBtn").classList.toggle("active", tab === "sticker");
+      renderPicker();
+    }
+
+    function selectEmojiCat(catId) { state.emojiCat = catId; renderPicker(); }
+    function selectStickerCat(cat) { state.stickerCat = cat; renderPicker(); }
+
+    function renderPicker() {
+      const catsEl = $("pickerCats");
+      const bodyEl = $("pickerBody");
+
+      if (state.pickerTab === "emoji") {
+        catsEl.innerHTML = EMOJI_CATS.map(c =>
+          '<button type="button" class="cat-pill ' + (state.emojiCat === c.id ? "active" : "") + '" onclick="selectEmojiCat(\'' + c.id + '\')">' +
+            c.icon + " " + c.label +
+          "</button>"
+        ).join("");
+
+        let list = [];
+        if (state.emojiCat === "recent") {
+          list = state.recentEmojis.length > 0
+            ? state.recentEmojis
+            : ["😀", "😂", "🤣", "😊", "🙏", "👍", "🔥", "☕", "❤️", "😎", "🎉", "💪"];
+        } else {
+          const found = EMOJI_CATS.find(c => c.id === state.emojiCat);
+          list = found ? found.items.trim().split(/\s+/) : [];
+        }
+
+        bodyEl.innerHTML = '<div class="emoji-grid">' + list.map(em =>
+          '<button type="button" class="emoji-btn" data-emoji="' + em + '">' + em + "</button>"
+        ).join("") + "</div>";
+      } else {
+        const sCats = ["Semua", "Sapaan", "Reaksi", "Nongkrong", "Semangat", "Kocak"];
+        catsEl.innerHTML = sCats.map(c =>
+          '<button type="button" class="cat-pill ' + (state.stickerCat === c ? "active" : "") + '" onclick="selectStickerCat(\'' + c + '\')">' +
+            c +
+          "</button>"
+        ).join("");
+
+        const filtered = state.stickerCat === "Semua"
+          ? STICKERS
+          : STICKERS.filter(s => s.cat === state.stickerCat);
+
+        bodyEl.innerHTML = '<div class="sticker-grid">' + filtered.map(s =>
+          '<button type="button" class="sticker-pick-btn ' + s.theme + '" data-sticker="' + s.id + '">' +
+            '<div class="sticker-emoji">' + s.emoji + "</div>" +
+            '<div class="sticker-label">' + escapeHtml(s.label) + "</div>" +
+            '<div class="sticker-sub">' + escapeHtml(s.sub) + "</div>" +
+          "</button>"
+        ).join("") + "</div>";
+      }
+    }
+
+    function insertEmojiAtCursor(emoji) {
+      const input = $("msgInput");
+      const start = input.selectionStart || input.value.length;
+      const end = input.selectionEnd || input.value.length;
+      input.value = input.value.slice(0, start) + emoji + input.value.slice(end);
+      const nextPos = start + emoji.length;
+      input.setSelectionRange(nextPos, nextPos);
+      input.dispatchEvent(new Event("input"));
+
+      state.recentEmojis = [emoji].concat(state.recentEmojis.filter(x => x !== emoji)).slice(0, 24);
+      safeSet("aurum_recent_emojis", JSON.stringify(state.recentEmojis));
+    }
+
+    async function sendSticker(stickerId) {
+      if (!STICKER_MAP[stickerId]) return;
+      closePicker();
+      await dispatchMessage({ text: "", img: "", sticker: stickerId });
+    }
+
+    // =========================================================================
+    // MANAJEMEN NAMA & TAB RUANG GLOBAL
+    // =========================================================================
+    function openNameModal() {
+      const input = $("nameInput");
+      input.value = state.name;
+      $("nameModal").classList.remove("hidden");
+      setTimeout(() => { input.focus(); input.select(); }, 60);
+    }
+    function closeNameModal() { $("nameModal").classList.add("hidden"); }
+
+    function saveUserName() {
+      const nextName = $("nameInput").value.trim();
+      if (!nextName) {
+        showToast("Nama tidak boleh kosong");
+        $("nameInput").focus();
+        return;
+      }
+      state.name = nextName;
+      safeSet("aurum_user_name", nextName);
+      $("displayMyName").textContent = nextName;
+      closeNameModal();
+      renderMessages(false, true);
+      showToast("Nama diubah menjadi " + nextName);
+    }
+
+    function getMergedRooms() {
+      const map = new Map();
+      map.set(DEFAULT_ROOM.toLowerCase(), {
+        name: DEFAULT_ROOM,
+        hash: "",
+        lastActive: 0,
+        isDefault: true
+      });
+
+      for (const r of state.serverRooms) {
+        if (!r || !r.name) continue;
+        const key = r.name.trim().toLowerCase();
+        map.set(key, {
+          name: r.name.trim(),
+          hash: r.hash || "",
+          lastActive: r.lastActive || 0,
+          isDefault: key === DEFAULT_ROOM.toLowerCase()
+        });
+      }
+
+      const curKey = state.roomDisplay.trim().toLowerCase();
+      if (!map.has(curKey)) {
+        map.set(curKey, {
+          name: state.roomDisplay,
+          hash: state.roomHash,
+          lastActive: Date.now(),
+          isDefault: curKey === DEFAULT_ROOM.toLowerCase()
+        });
+      }
+
+      const list = Array.from(map.values());
+      list.sort((a, b) => {
+        if (a.isDefault) return -1;
+        if (b.isDefault) return 1;
+        return (b.lastActive || 0) - (a.lastActive || 0);
+      });
+      return list;
+    }
+
+    function renderRoomTabs(scrollActiveIntoView) {
+      const bar = $("roomTabsScroll");
+      const rooms = getMergedRooms();
+
+      bar.innerHTML = rooms.map(r => {
+        const isCurrent = r.name.toLowerCase() === state.roomDisplay.toLowerCase();
+        const safeName = escapeHtml(r.name);
+        return (
+          '<button type="button" class="room-tab ' + (isCurrent ? "active" : "") + '" data-tab-room="' + safeName + '">' +
+            (isCurrent ? '<span class="room-tab-dot"></span>' : "") +
+            "<span>" + safeName + "</span>" +
+          "</button>"
+        );
+      }).join("");
+
+      if (scrollActiveIntoView) {
+        const activeEl = bar.querySelector(".room-tab.active");
+        if (activeEl && activeEl.scrollIntoView) {
+          activeEl.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        }
+      }
+    }
+
+    function renderRoomsList() {
+      const listEl = $("serverRoomsList");
+      const rooms = getMergedRooms();
+
+      listEl.innerHTML = rooms.map(r => {
+        const isCurrent = r.name.toLowerCase() === state.roomDisplay.toLowerCase();
+        const safeName = escapeHtml(r.name);
+        const safeHash = escapeHtml(r.hash || "");
+        return (
+          '<div class="room-item ' + (isCurrent ? "active" : "") + '">' +
+            '<button type="button" class="room-item-btn" data-action="switch" data-room="' + safeName + '">' +
+              "<span>" + safeName + "</span>" +
+              (isCurrent ? '<span class="active-pill">Aktif</span>' : "") +
+            "</button>" +
+            '<div class="room-item-actions">' +
+              '<button type="button" class="mini-btn" title="Bagikan Link WA" data-action="share" data-room="' + safeName + '">↗</button>' +
+              (!r.isDefault ? '<button type="button" class="mini-btn del" title="Hapus ruang dari semua perangkat" data-action="delete" data-room="' + safeName + '" data-hash="' + safeHash + '">✕</button>' : "") +
+            "</div>" +
+          "</div>"
+        );
+      }).join("");
+    }
+
+    async function submitNewRoom() {
+      const raw = $("newRoomInput").value.trim();
+      if (!raw) {
+        showToast("Ketik nama ruang dulu");
+        $("newRoomInput").focus();
+        return;
+      }
+
+      const btn = $("createRoomBtn");
+      btn.disabled = true;
+      btn.textContent = "Membuat...";
+
+      try {
+        const sec = await deriveRoomSecurity(raw);
+        const scriptUrl = getScriptUrl();
+
+        if (!validateGasUrl(scriptUrl)) {
+          const res = await fetch(scriptUrl, {
+            method: "POST",
+            redirect: "follow",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              action: "create_room",
+              room: sec.roomHash,
+              roomName: raw,
+              ts: Date.now()
+            })
+          });
+          const json = await res.json();
+          if (json.status === "ok" && Array.isArray(json.rooms)) {
+            state.serverRooms = json.rooms;
+          }
+        }
+
+        closeRoomModal();
+        await enterRoom(raw);
+        showToast("Ruang '" + raw + "' siap & tampil di atas");
+      } catch (_) {
+        closeRoomModal();
+        await enterRoom(raw);
+        showToast("Masuk ke ruang: " + raw);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Buat & Masuk";
+      }
+    }
+
+    async function deleteRoomGlobal(roomName, existingHash) {
+      if (!confirm('Hapus ruang "' + roomName + '" beserta semua isinya dari semua perangkat?')) return;
+      const scriptUrl = getScriptUrl();
+      if (validateGasUrl(scriptUrl)) { openSettingsModal(); return; }
+
+      showToast("Menghapus ruang...");
+      try {
+        let targetHash = existingHash;
+        if (!targetHash) {
+          const sec = await deriveRoomSecurity(roomName);
+          targetHash = sec.roomHash;
+        }
+        const res = await fetch(scriptUrl, {
+          method: "POST",
+          redirect: "follow",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "delete_room", room: targetHash })
+        });
+        const json = await res.json();
+        if (json.status !== "ok") throw new Error(json.message);
+
+        if (Array.isArray(json.rooms)) state.serverRooms = json.rooms;
+        renderRoomTabs(false);
+        renderRoomsList();
+
+        if (state.roomDisplay.toLowerCase() === roomName.toLowerCase()) {
+          closeRoomModal();
+          await enterRoom(DEFAULT_ROOM);
+        }
+        showToast("Ruang '" + roomName + "' berhasil dihapus");
+      } catch (_) {
+        showToast("Gagal menghapus ruang.");
+      }
+    }
+
+    async function enterRoom(roomName) {
+      stopPolling();
+      cancelReply();
+      cancelPendingPhoto();
+      closePicker();
+
+      const cleanName = (roomName || "").trim() || DEFAULT_ROOM;
+      state.roomDisplay = cleanName;
+      state.messages.clear();
+      state.renderedIds.clear();
+      state.lastRenderedDay = "";
+      state.initialLoaded = false;
+
+      safeSet("aurum_last_room", cleanName);
+
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set("room", cleanName);
+        window.history.replaceState({}, "", url.toString());
+      } catch (_) {}
+
+      renderRoomTabs(true);
+      setConnectionStatus("", "Menghubungkan...", "");
+      $("chatFeed").innerHTML = '<div class="empty-state">Memuat obrolan ruang <strong>' + escapeHtml(cleanName) + "</strong>...</div>";
+
+      const sec = await deriveRoomSecurity(cleanName);
+      state.roomHash = sec.roomHash;
+      state.cryptoKey = sec.cryptoKey;
+
+      await fetchMessages(true);
+      startPolling();
+    }
+
+    function generateRandomRoomName() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      const pick = n => Array.from({ length: n }, () => chars[Math.floor(Math.random() * chars.length)]).join("");
+      $("newRoomInput").value = "VIP-" + pick(4);
+      $("newRoomInput").focus();
+    }
+
+    // =========================================================================
+    // PENGATURAN & TES KONEKSI SERVER GAS
+    // =========================================================================
+    function openSettingsModal() {
+      const cur = getScriptUrl();
+      $("gasUrlInput").value = cur.indexOf("PASTE_URL_WEB_APP") !== -1 ? "" : cur;
+      $("testResultBox").classList.add("hidden");
+      $("settingsModal").classList.remove("hidden");
+    }
+    function closeSettingsModal() { $("settingsModal").classList.add("hidden"); }
+
+    async function testGasConnection() {
+      const url = $("gasUrlInput").value.trim();
+      const box = $("testResultBox");
+      box.className = "test-box";
+      box.classList.remove("hidden");
+
+      const urlErr = validateGasUrl(url);
+      if (urlErr) {
+        box.className = "test-box err";
+        box.textContent = "✖ " + urlErr;
+        return false;
+      }
+
+      box.textContent = "Mengetes koneksi ke Google Apps Script...";
+      try {
+        const res = await fetch(url + "?room=_ping&_t=" + Date.now(), { redirect: "follow" });
+        const rawText = await res.text();
+        let json;
+        try { json = JSON.parse(rawText); }
+        catch (_) { throw new Error("Akses Web App GAS belum disetel ke 'Siapa saja (Anyone)'."); }
+
+        if (json.status === "ok") {
+          box.className = "test-box ok";
+          box.textContent = Array.isArray(json.rooms)
+            ? "✔ Koneksi sukses & daftar ruang aktif! (" + json.rooms.length + " ruang di server)"
+            : "✔ Terhubung! (Pastikan Code.gs sudah versi terbaru untuk sinkronisasi ruang)";
+          return true;
+        }
+        throw new Error(json.message || "Respon server tidak sesuai.");
+      } catch (err) {
+        box.className = "test-box err";
+        box.textContent = "✖ Gagal terhubung: " + (err.message || "Cek izin akses GAS atau internet.");
+        return false;
+      }
+    }
+
+    async function saveGasUrl() {
+      const url = $("gasUrlInput").value.trim();
+      const urlErr = validateGasUrl(url);
+      if (urlErr) {
+        const box = $("testResultBox");
+        box.className = "test-box err";
+        box.classList.remove("hidden");
+        box.textContent = "✖ " + urlErr;
+        return;
+      }
+      safeSet("aurum_script_url", url);
+      closeSettingsModal();
+      showToast("URL Server disimpan, menghubungkan...");
+      await fetchMessages(true);
+    }
+
+    // =========================================================================
+    // KOMUNIKASI GOOGLE APPS SCRIPT
+    // =========================================================================
+    function startPolling() {
+      stopPolling();
+      state.pollTimer = setInterval(() => fetchMessages(false), POLL_INTERVAL_MS);
+    }
+
+    function stopPolling() {
+      if (state.pollTimer) {
+        clearInterval(state.pollTimer);
+        state.pollTimer = null;
+      }
+    }
+
+    async function fetchMessages(forceScroll) {
+      if (state.isFetching || !state.roomHash) return;
+
+      const scriptUrl = getScriptUrl();
+      const urlErr = validateGasUrl(scriptUrl);
+      if (urlErr) {
+        setConnectionStatus("error", "Server belum diatur", urlErr);
+        if (!state.initialLoaded) {
+          $("chatFeed").innerHTML = '<div class="empty-state">Server belum terhubung.<br><br>Ketuk tombol <strong>Atur Server</strong> di atas untuk menempel URL Web App Google Apps Script.</div>';
+        }
+        return;
+      }
+
+      state.isFetching = true;
+      const activeHash = state.roomHash;
+
+      try {
+        const res = await fetch(scriptUrl + "?room=" + encodeURIComponent(activeHash) + "&_t=" + Date.now(), {
+          redirect: "follow"
+        });
+        const rawText = await res.text();
+        if (activeHash !== state.roomHash) return;
+
+        let json;
+        try { json = JSON.parse(rawText); }
+        catch (_) { throw new Error("Akses Web App GAS belum disetel ke 'Siapa saja (Anyone)'."); }
+
+        if (json.status !== "ok") throw new Error(json.message || "Respon GAS error");
+
+        if (Array.isArray(json.rooms)) {
+          const prevSig = state.serverRooms.map(r => r.name).join("|");
+          const nextSig = json.rooms.map(r => r.name).join("|");
+          state.serverRooms = json.rooms;
+          if (prevSig !== nextSig || !state.initialLoaded) {
+            renderRoomTabs(false);
+          }
+          if (!$("roomModal").classList.contains("hidden")) renderRoomsList();
+        }
+
+        let hasNewIncoming = false;
+        let changed = false;
+        let deletedAny = false;
+        const serverIds = new Set();
+
+        for (const item of json.messages) {
+          serverIds.add(item.id);
+          const existing = state.messages.get(item.id);
+
+          if (!existing || existing.pending) {
+            try {
+              const decoded = await decryptData(item.payload);
+              if (decoded && (typeof decoded.text === "string" || decoded.img || decoded.sticker)) {
+                if (!existing && state.initialLoaded && decoded.sender !== state.name) {
+                  hasNewIncoming = true;
+                }
+                state.messages.set(item.id, {
+                  id: item.id,
+                  ts: item.ts,
+                  sender: decoded.sender || "Anonim",
+                  text: decoded.text || "",
+                  img: decoded.img || "",
+                  sticker: decoded.sticker || "",
+                  reply: decoded.reply || null,
+                  pending: false
+                });
+                changed = true;
+              }
+            } catch (_) {}
+          }
+        }
+
+        for (const [id, msg] of state.messages.entries()) {
+          if (!msg.pending && !serverIds.has(id)) {
+            state.messages.delete(id);
+            changed = true;
+            deletedAny = true;
+          }
+        }
+
+        if (!state.initialLoaded || changed) {
+          renderMessages(Boolean(forceScroll) || hasNewIncoming, !state.initialLoaded || deletedAny);
+        }
+
+        if (hasNewIncoming) playChime();
+        state.initialLoaded = true;
+        setConnectionStatus("online", state.useWebCrypto ? "Terhubung • AES-256" : "Terhubung", "");
+      } catch (err) {
+        const detail = err && err.message && err.message.indexOf("Siapa saja") !== -1
+          ? err.message
+          : "Gagal terhubung ke GAS. Pastikan URL akhiran /exec & akses 'Siapa saja (Anyone)'.";
+        setConnectionStatus("error", "Gagal terhubung", detail);
+      } finally {
+        state.isFetching = false;
+      }
+    }
+
+    async function sendMessage() {
+      const input = $("msgInput");
+      const text = input.value.trim();
+      const img = state.pendingPhoto ? state.pendingPhoto.dataUrl : "";
+      if (!text && !img) return;
+
+      input.value = "";
+      input.style.height = "auto";
+      cancelPendingPhoto();
+      closePicker();
+
+      await dispatchMessage({ text: text, img: img, sticker: "" });
+    }
+
+    async function dispatchMessage(opts) {
+      if (!state.roomHash) return;
+      const scriptUrl = getScriptUrl();
+      if (validateGasUrl(scriptUrl)) {
+        showToast("Atur URL Server GAS dulu di menu ⚙️");
+        openSettingsModal();
+        return;
+      }
+
+      const msgId = "m_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const ts = Date.now();
+      const targetHash = state.roomHash;
+      const targetName = state.roomDisplay;
+      const replyObj = state.replyTo ? { ...state.replyTo } : null;
+      cancelReply();
+
+      const msgObj = {
+        id: msgId,
+        ts: ts,
+        sender: state.name,
+        text: opts.text || "",
+        img: opts.img || "",
+        sticker: opts.sticker || "",
+        reply: replyObj,
+        pending: true
+      };
+
+      state.messages.set(msgId, msgObj);
+      renderMessages(true, false);
+
+      try {
+        const payloadObj = { sender: state.name };
+        if (msgObj.text) payloadObj.text = msgObj.text;
+        if (msgObj.img) payloadObj.img = msgObj.img;
+        if (msgObj.sticker) payloadObj.sticker = msgObj.sticker;
+        if (msgObj.reply) payloadObj.reply = msgObj.reply;
+
+        const encryptedPayload = await encryptData(payloadObj);
+        if (encryptedPayload.length > 48500) {
+          throw new Error("Ukuran pesan melebihi batas sel Spreadsheet");
+        }
+
+        const res = await fetch(scriptUrl, {
+          method: "POST",
+          redirect: "follow",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "send",
+            id: msgId,
+            ts: ts,
+            room: targetHash,
+            roomName: targetName,
+            payload: encryptedPayload
+          })
+        });
+
+        const json = await res.json();
+        if (json.status !== "ok") throw new Error(json.message);
+
+        const saved = state.messages.get(msgId);
+        if (saved) {
+          saved.pending = false;
+          renderMessages(false, false);
+        }
+        setConnectionStatus("online", state.useWebCrypto ? "Terhubung • AES-256" : "Terhubung", "");
+      } catch (err) {
+        state.messages.delete(msgId);
+        renderMessages(false, true);
+        showToast("Gagal mengirim: " + (err.message || "cek koneksi server"));
+      }
+    }
+
+    async function confirmClearRoom() {
+      const scriptUrl = getScriptUrl();
+      if (validateGasUrl(scriptUrl)) { openSettingsModal(); return; }
+      if (!confirm('Sapu bersih semua pesan di ruang "' + state.roomDisplay + '"?')) return;
+      showToast("Membersihkan ruangan...");
+
+      try {
+        const res = await fetch(scriptUrl, {
+          method: "POST",
+          redirect: "follow",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "clear", room: state.roomHash })
+        });
+        const json = await res.json();
+        if (json.status !== "ok") throw new Error(json.message);
+
+        state.messages.clear();
+        renderMessages(true, true);
+        showToast("Riwayat ruangan bersih");
+      } catch (_) {
+        showToast("Gagal membersihkan ruangan");
+      }
+    }
+
+    // =========================================================================
+    // SMART DOM RENDER (RINGAN & ANTI-KEDIP FOTO)
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function formatTime(ts) {
+      return new Date(ts).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+    }
+
+    function formatDayLabel(ts) {
+      const d = new Date(ts);
+      const today = new Date();
+      const yesterday = new Date();
+      yesterday.setDate(today.getDate() - 1);
+
+      if (d.toDateString() === today.toDateString()) return "Hari Ini";
+      if (d.toDateString() === yesterday.toDateString()) return "Kemarin";
+      return d.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+    }
+
+    function buildMessageHtml(msg) {
+      const isMine = msg.sender === state.name;
+      const isSticker = Boolean(msg.sticker && STICKER_MAP[msg.sticker]);
+      const statusHtml = isMine
+        ? '<span class="msg-status-el">' + (msg.pending ? "⏳" : '<span class="msg-status-ok">✓✓</span>') + "</span>"
+        : "";
+
+      let quoteHtml = "";
+      if (msg.reply && msg.reply.sender) {
+        quoteHtml =
+          '<div class="quoted-box" data-jump-id="' + escapeHtml(msg.reply.id || "") + '">' +
+            '<div class="quoted-sender">' + escapeHtml(msg.reply.sender) + "</div>" +
+            '<div class="quoted-text">' + escapeHtml(msg.reply.snippet || "") + "</div>" +
+          "</div>";
+      }
+
+      let contentHtml = "";
+      if (isSticker) {
+        const s = STICKER_MAP[msg.sticker];
+        contentHtml =
+          '<div class="sticker-card ' + s.theme + '">' +
+            '<div class="sticker-emoji">' + s.emoji + "</div>" +
+            '<div class="sticker-label">' + escapeHtml(s.label) + "</div>" +
+            '<div class="sticker-sub">' + escapeHtml(s.sub) + "</div>" +
+          "</div>";
+      } else {
+        if (msg.img) {
+          contentHtml +=
+            '<div class="msg-photo-wrap" data-photo-id="' + escapeHtml(msg.id) + '">' +
+              '<img class="msg-photo" src="' + msg.img + '" loading="lazy" alt="Foto kiriman" />' +
+            "</div>";
+        }
+        if (msg.text) {
+          contentHtml += "<div>" + escapeHtml(msg.text) + "</div>";
+        }
+      }
+
+      const replyBtnHtml =
+        '<button type="button" class="msg-reply-trigger" title="Balas pesan" data-reply-id="' + escapeHtml(msg.id) + '">' +
+          '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+            '<polyline points="9 14 4 9 9 4"></polyline>' +
+            '<path d="M20 20v-7a4 4 0 0 0-4-4H4"></path>' +
+          "</svg>" +
+        "</button>";
+
+      return (
+        '<div class="msg-row ' + (isMine ? "mine" : "theirs") + '" data-msg-id="' + escapeHtml(msg.id) + '">' +
+          '<div class="msg-bubble ' + (isSticker ? "sticker-mode" : "") + '">' +
+            (!isMine ? '<div class="msg-sender">' + escapeHtml(msg.sender) + "</div>" : "") +
+            quoteHtml +
+            contentHtml +
+            '<div class="msg-meta"><span>' + formatTime(msg.ts) + "</span>" + statusHtml + "</div>" +
+          "</div>" +
+          replyBtnHtml +
+        "</div>"
+      );
+    }
+
+    function renderMessages(scrollBottom, forceRebuild) {
+      const feed = $("chatFeed");
+      const nearBottom = feed.scrollHeight - feed.scrollTop - feed.clientHeight < 130;
+      const sorted = Array.from(state.messages.values()).sort((a, b) => a.ts - b.ts);
+
+      if (sorted.length === 0) {
+        state.renderedIds.clear();
+        state.lastRenderedDay = "";
+        feed.innerHTML = '<div class="empty-state">Ruang <strong>' + escapeHtml(state.roomDisplay) + "</strong> siap dipakai.<br><br>Kirim pesan, foto ringan, atau stiker mewah lewat tombol di bawah.</div>";
+        return;
+      }
+
+      if (forceRebuild || state.renderedIds.size === 0) {
+        let html = "";
+        let lastDay = "";
+        state.renderedIds.clear();
+
+        for (const msg of sorted) {
+          const day = formatDayLabel(msg.ts);
+          if (day !== lastDay) {
+            html += '<div class="date-divider">' + day + "</div>";
+            lastDay = day;
+          }
+          html += buildMessageHtml(msg);
+          state.renderedIds.add(msg.id);
+        }
+
+        state.lastRenderedDay = lastDay;
+        feed.innerHTML = html;
+      } else {
+        for (const msg of sorted) {
+          if (state.renderedIds.has(msg.id)) {
+            if (msg.sender === state.name) {
+              const row = findMessageRow(msg.id);
+              if (row) {
+                const statusEl = row.querySelector(".msg-status-el");
+                if (statusEl) {
+                  statusEl.innerHTML = msg.pending ? "⏳" : '<span class="msg-status-ok">✓✓</span>';
+                }
+              }
+            }
+          } else {
+            const day = formatDayLabel(msg.ts);
+            if (day !== state.lastRenderedDay) {
+              feed.insertAdjacentHTML("beforeend", '<div class="date-divider">' + day + "</div>");
+              state.lastRenderedDay = day;
+            }
+            feed.insertAdjacentHTML("beforeend", buildMessageHtml(msg));
+            state.renderedIds.add(msg.id);
+          }
+        }
+      }
+
+      if (scrollBottom || nearBottom) {
+        feed.scrollTop = feed.scrollHeight;
+      }
+    }
+
+    // =========================================================================
+    // SHARE LINK, AUDIO & MODAL
+    // =========================================================================
+    function buildRoomUrl(roomName) {
+      const r = roomName || state.roomDisplay;
+      return window.location.origin + window.location.pathname + "?room=" + encodeURIComponent(r);
+    }
+
+    function shareViaWA(roomName) {
+      const r = roomName || state.roomDisplay;
+      const text = "Yuk ngobrol di ruang *" + r + "*:\n\n🔗 " + buildRoomUrl(r) + "\n\nLangsung klik link di atas untuk masuk.";
+      window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
+    }
+
+    async function copyRoomLink() {
+      const link = buildRoomUrl(state.roomDisplay);
+      try {
+        await navigator.clipboard.writeText(link);
+        showToast("Link ruang disalin");
+      } catch (_) {
+        prompt("Salin link ruangan ini:", link);
+      }
+    }
+
+    function unlockAudio() {
+      if (!state.audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) state.audioCtx = new Ctx();
+      }
+      if (state.audioCtx && state.audioCtx.state === "suspended") {
+        state.audioCtx.resume();
+      }
+    }
+
+    function playChime() {
+      if (!state.soundEnabled || !state.audioCtx) return;
+      try {
+        const now = state.audioCtx.currentTime;
+        const osc = state.audioCtx.createOscillator();
+        const gain = state.audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(660, now);
+        osc.frequency.exponentialRampToValueAtTime(880, now + 0.12);
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+        osc.connect(gain);
+        gain.connect(state.audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.3);
+      } catch (_) {}
+    }
+
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      $("soundIconOn").classList.toggle("hidden", !state.soundEnabled);
+      $("soundIconOff").classList.toggle("hidden", state.soundEnabled);
+      $("menuSoundIcon").textContent = state.soundEnabled ? "🔊" : "🔇";
+      $("menuSoundText").textContent = state.soundEnabled ? "Suara Notifikasi: Aktif" : "Suara Notifikasi: Senyap";
+      showToast(state.soundEnabled ? "Suara notifikasi aktif" : "Suara notifikasi senyap");
+    }
+
+    function openRoomModal() {
+      $("newRoomInput").value = "";
+      renderRoomsList();
+      $("roomModal").classList.remove("hidden");
+      fetchMessages(false);
+    }
+    function closeRoomModal() { $("roomModal").classList.add("hidden"); }
+    function openReadme() { $("readmeModal").classList.remove("hidden"); }
+    function closeReadme() { $("readmeModal").classList.add("hidden"); }
+
+    let toastTimer;
+    function showToast(msg) {
+      const t = $("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
