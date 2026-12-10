@@ -213,7 +213,7 @@
       position: absolute;
       top: calc(100% + 7px);
       right: 0;
-      width: 225px;
+      width: 230px;
       background: rgba(14, 18, 27, 0.98);
       border: 1px solid var(--border-strong);
       border-radius: 14px;
@@ -246,7 +246,7 @@
     .dropdown-item.danger:hover, .dropdown-item.danger:active { background: rgba(224, 82, 82, 0.16); color: #fecaca; }
     .dropdown-sep { height: 1px; background: rgba(255, 255, 255, 0.08); margin: 4px 6px; }
 
-    /* ==================== BARIS 2: DERETAN NAMA RUANG (1-KLIK PINDAH) ==================== */
+    /* ==================== BARIS 2: DERETAN NAMA RUANG ==================== */
     .room-tabs-bar {
       display: flex;
       align-items: center;
@@ -343,6 +343,67 @@
 
     .room-add-btn:active { transform: scale(0.95); }
 
+    /* ==================== BAR MODE PILIH & HAPUS BANYAK ==================== */
+    .select-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      background: linear-gradient(135deg, rgba(64, 18, 22, 0.96), rgba(28, 12, 16, 0.96));
+      border-bottom: 1px solid rgba(248, 113, 113, 0.45);
+      z-index: 25;
+      animation: msgIn 0.14s ease-out;
+    }
+
+    .select-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .select-count {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #fecaca;
+      white-space: nowrap;
+    }
+
+    .select-bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .sel-btn {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .sel-btn:hover { border-color: var(--gold-3); color: var(--gold-3); }
+
+    .sel-btn.del-go {
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      border-color: rgba(252, 165, 165, 0.65);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .sel-btn.del-go:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
     .diag-banner {
       display: flex;
       align-items: center;
@@ -429,8 +490,9 @@
       display: flex;
       align-items: flex-end;
       gap: 6px;
-      max-width: 88%;
+      max-width: 89%;
       animation: msgIn 0.2s ease-out;
+      transition: opacity 0.18s;
     }
 
     @keyframes msgIn {
@@ -441,6 +503,40 @@
     .msg-row.mine { align-self: flex-end; flex-direction: row-reverse; }
     .msg-row.theirs { align-self: flex-start; flex-direction: row; }
 
+    /* Mode Pilih Banyak */
+    .msg-select-box {
+      display: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid rgba(248, 113, 113, 0.65);
+      background: rgba(15, 18, 26, 0.85);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      align-self: center;
+      cursor: pointer;
+    }
+
+    #chatScreen.select-mode .msg-select-box { display: flex; }
+    #chatScreen.select-mode .msg-side-actions { display: none !important; }
+    #chatScreen.select-mode .msg-row.mine { cursor: pointer; }
+    #chatScreen.select-mode .msg-row.theirs { opacity: 0.48; pointer-events: none; }
+
+    .msg-row.selected .msg-select-box {
+      background: #ef4444;
+      border-color: #fca5a5;
+      box-shadow: 0 0 12px rgba(239, 68, 68, 0.55);
+    }
+
+    .msg-row.selected .msg-bubble,
+    .msg-row.selected .sticker-card {
+      box-shadow: 0 0 0 2px #f87171, 0 0 18px rgba(239, 68, 68, 0.35) !important;
+    }
+
     .msg-row.highlight .msg-bubble,
     .msg-row.highlight .sticker-card {
       box-shadow: 0 0 0 2px var(--gold-3), 0 0 22px rgba(212, 175, 55, 0.45) !important;
@@ -449,15 +545,16 @@
 
     .msg-side-actions {
       display: flex;
-      flex-direction: column;
-      gap: 4px;
+      flex-direction: row;
+      align-items: center;
+      gap: 3px;
       flex-shrink: 0;
-      margin-bottom: 2px;
+      margin-bottom: 3px;
     }
 
     .msg-action-btn {
-      width: 26px;
-      height: 26px;
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
       border: 1px solid rgba(212, 175, 55, 0.18);
       background: rgba(255, 255, 255, 0.03);
@@ -466,7 +563,7 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      opacity: 0.7;
+      opacity: 0.72;
     }
 
     .msg-action-btn:hover, .msg-action-btn:active {
@@ -474,6 +571,12 @@
       color: var(--gold-3);
       border-color: var(--border-strong);
       background: rgba(212, 175, 55, 0.14);
+    }
+
+    .msg-action-btn.del:hover, .msg-action-btn.del:active {
+      color: #fca5a5;
+      border-color: rgba(248, 113, 113, 0.55);
+      background: rgba(224, 82, 82, 0.16);
     }
 
     .msg-bubble {
@@ -503,7 +606,6 @@
 
     .msg-sender { font-size: 0.72rem; font-weight: 700; color: var(--gold-2); margin-bottom: 3px; }
 
-    /* Tautan aktif dalam obrolan */
     .chat-link {
       color: #6ee7b7;
       text-decoration: underline;
@@ -1080,8 +1182,8 @@
       .mobile-menu-wrap { display: block; }
       .identity-chip { max-width: 112px; padding: 0 8px; font-size: 0.7rem; }
       .brand-title { font-size: 0.82rem; }
-      .msg-row { max-width: 92%; }
-      .msg-photo-wrap { max-width: 225px; }
+      .msg-row { max-width: 94%; }
+      .msg-photo-wrap { max-width: 220px; }
       .sticker-card { width: 144px; }
     }
   </style>
@@ -1123,6 +1225,13 @@
               <circle cx="18" cy="19" r="3"></circle>
               <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
               <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+            </svg>
+          </button>
+
+          <button type="button" class="icon-btn" id="desktopSelectBtn" title="Pilih & Hapus Beberapa Pesan" onclick="toggleSelectMode()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 11 12 14 22 4"></polyline>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
             </svg>
           </button>
 
@@ -1183,6 +1292,9 @@
             <button type="button" class="dropdown-item" onclick="closeMoreMenu(); openStickerMaker();">
               <span>✨</span><span>Buat Stiker Mewah Sendiri</span>
             </button>
+            <button type="button" class="dropdown-item" onclick="closeMoreMenu(); toggleSelectMode();">
+              <span>☑️</span><span>Pilih &amp; Hapus Beberapa Pesan</span>
+            </button>
             <button type="button" class="dropdown-item" onclick="closeMoreMenu(); toggleSound();">
               <span id="menuSoundIcon">🔊</span><span id="menuSoundText">Suara Notifikasi: Aktif</span>
             </button>
@@ -1208,6 +1320,18 @@
       </div>
       <button type="button" class="room-add-btn" onclick="openRoomModal()" title="Buat Ruang Terbuka atau Rahasia">+ Ruang</button>
     </nav>
+
+    <!-- BAR MODE PILIH & HAPUS BEBERAPA PESAN -->
+    <div id="selectBar" class="select-bar hidden">
+      <div class="select-bar-left">
+        <span class="select-count" id="selectCountText">0 pesan dipilih</span>
+      </div>
+      <div class="select-bar-actions">
+        <button type="button" class="sel-btn" id="selectAllBtn" onclick="selectAllMine()">Pilih Semua</button>
+        <button type="button" class="sel-btn del-go" id="selectDeleteBtn" onclick="deleteSelectedMessages()" disabled>🗑️ Hapus</button>
+        <button type="button" class="sel-btn" onclick="toggleSelectMode(false)">Batal</button>
+      </div>
+    </div>
 
     <div id="diagBanner" class="diag-banner hidden">
       <span id="diagText">Koneksi server belum tersambung.</span>
@@ -1306,7 +1430,6 @@
         <button type="button" class="icon-btn" onclick="closeStickerMaker()">✕</button>
       </div>
 
-      <!-- Pratinjau Langsung -->
       <div class="maker-preview-stage">
         <div id="makerPreviewCard" class="sticker-card stk-gold">
           <div id="makerPrevEmoji" class="sticker-emoji">☕</div>
@@ -1461,14 +1584,15 @@
         <button type="button" class="icon-btn" onclick="closeReadme()">✕</button>
       </div>
       <div class="modal-body">
-        <p><strong>Aurum Privé</strong> adalah aplikasi obrolan satu file berbasis Google Sheets dengan enkripsi AES-256, <em>cache</em> muat instan, mode ruang terbuka &amp; rahasia, edit pesan, tautan klik langsung, serta pembuat stiker mewah.</p>
+        <p><strong>Aurum Privé</strong> adalah aplikasi obrolan satu file berbasis Google Sheets dengan enkripsi AES-256, <em>cache</em> muat instan, ruang terbuka &amp; rahasia, edit pesan, hapus satuan/pilihan, tautan klik langsung, dan pembuat stiker mewah.</p>
 
         <h4>Fitur Utama</h4>
         <ul>
-          <li><strong>Muat Instan + 60 Pesan Terakhir:</strong> Riwayat terbaru tampil seketika dari cache HP sambil menyinkronkan pesan baru di latar belakang.</li>
+          <li><strong>Hapus 1 atau Banyak Pesan:</strong> Ketuk ikon tempat sampah <strong>🗑️</strong> di samping pesan Anda untuk hapus satuan, atau pilih menu <strong>☑️ Pilih &amp; Hapus Beberapa Pesan</strong> untuk mencentang beberapa pesan sekaligus.</li>
           <li><strong>Edit Pesan Terkirim:</strong> Ketuk ikon pensil <strong>✎</strong> di samping pesan Anda untuk memperbaiki teks yang sudah terkirim.</li>
-          <li><strong>Link Otomatis Aktif:</strong> Semua URL (<code>https://...</code> atau <code>www....</code>) di dalam chat bisa langsung diklik.</li>
-          <li><strong>Buat Stiker Sendiri:</strong> Buka ikon <strong>😊 &gt; ✨ Stiker Mewah &gt; + Buat</strong> untuk membuat stiker kartu mewah dengan kata-kata sendiri.</li>
+          <li><strong>Muat Instan + 60 Pesan Terakhir:</strong> Riwayat tampil seketika dari cache perangkat sambil menyinkronkan pesan terbaru di latar belakang.</li>
+          <li><strong>Link Otomatis Aktif:</strong> Semua tautan (<code>https://...</code> atau <code>www....</code>) di dalam obrolan bisa langsung diketuk.</li>
+          <li><strong>Buat Stiker Sendiri:</strong> Buka ikon <strong>😊 &gt; ✨ Stiker Mewah &gt; + Buat</strong> untuk meracik stiker kartu mewah dengan kalimat sendiri.</li>
           <li><strong>🔒 Ruang Rahasia Berdua:</strong> Ketuk <strong>+ Ruang &gt; 🔒 Ruang Rahasia</strong> lalu bagikan link-nya via WhatsApp ke 1 orang tujuan.</li>
         </ul>
 
@@ -1582,7 +1706,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       try {
         window.localStorage.setItem(key, JSON.stringify(arr));
       } catch (_) {
-        // Jika kuota HP penuh karena banyak foto, simpan versi tanpa foto lama
         try {
           const lighter = arr.map((m, idx) => (idx < arr.length - 6 ? { ...m, img: "" } : m));
           window.localStorage.setItem(key, JSON.stringify(lighter));
@@ -1648,6 +1771,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       createMode: "open",
       replyTo: null,
       editingMsgId: null,
+      selectMode: false,
+      selectedIds: new Set(),
       pendingPhoto: null,
       pickerOpen: false,
       pickerTab: "emoji",
@@ -1752,7 +1877,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       loadSecretRooms();
       loadCustomStickers();
 
-      // Muat daftar ruang terbuka dari cache agar tab langsung muncul
       try {
         const cachedRooms = JSON.parse(safeGet("aurum_cached_rooms") || "[]");
         if (Array.isArray(cachedRooms)) state.serverRooms = cachedRooms;
@@ -1771,7 +1895,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
         if (Array.isArray(rec)) state.recentEmojis = rec;
       } catch (_) {}
 
-      // Render quick emojis untuk Pembuat Stiker
       $("makerQuickEmojis").innerHTML = MAKER_QUICK_EMOJIS.map(em =>
         '<button type="button" class="q-em-btn" data-q-em="' + em + '">' + em + "</button>"
       ).join("");
@@ -1802,8 +1925,9 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
         if (e.key === "Enter" && !e.shiftKey && window.innerWidth > 768) {
           e.preventDefault();
           sendMessage();
-        } else if (e.key === "Escape" && state.editingMsgId) {
-          cancelEdit();
+        } else if (e.key === "Escape") {
+          if (state.editingMsgId) cancelEdit();
+          if (state.selectMode) toggleSelectMode(false);
         }
       });
 
@@ -1824,8 +1948,18 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
         await enterRoom(roomName, roomKey);
       });
 
-      // Delegasi aksi pada gelembung obrolan (Edit, Balas, Lompat Kutipan, Lightbox Foto)
+      // Delegasi aksi obrolan (Mode Pilih, Hapus Satuan, Edit, Balas, Lompat, Lightbox)
       $("chatFeed").addEventListener("click", (e) => {
+        if (state.selectMode) {
+          const mineRow = e.target.closest(".msg-row.mine[data-msg-id]");
+          if (mineRow) {
+            e.preventDefault();
+            toggleMsgSelection(mineRow.getAttribute("data-msg-id"));
+          }
+          return;
+        }
+        const delBtn = e.target.closest("[data-del-id]");
+        if (delBtn) { deleteSingleMessage(delBtn.getAttribute("data-del-id")); return; }
         const editBtn = e.target.closest("[data-edit-id]");
         if (editBtn) { startEdit(editBtn.getAttribute("data-edit-id")); return; }
         const replyBtn = e.target.closest("[data-reply-id]");
@@ -1862,7 +1996,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       $("serverRoomsList").addEventListener("click", handleRoomListClick);
       $("secretRoomsList").addEventListener("click", handleRoomListClick);
 
-      // Laci emoji & stiker (termasuk stiker buatan sendiri)
       $("pickerBody").addEventListener("click", (e) => {
         const delCustom = e.target.closest("[data-del-custom]");
         if (delCustom) {
@@ -2008,10 +2141,171 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     }
 
     // =========================================================================
+    // HAPUS SATUAN & MODE PILIH BANYAK PESAN
+    // =========================================================================
+    function getMyDeletableIds() {
+      const ids = [];
+      for (const m of state.messages.values()) {
+        if (m.sender === state.name && !m.pending) ids.push(m.id);
+      }
+      return ids;
+    }
+
+    function updateSelectBarUI() {
+      const count = state.selectedIds.size;
+      const totalMine = getMyDeletableIds().length;
+      $("selectCountText").textContent = count + " pesan dipilih";
+      $("selectDeleteBtn").disabled = count === 0;
+      $("selectDeleteBtn").textContent = count > 0 ? ("🗑️ Hapus (" + count + ")") : "🗑️ Hapus";
+      $("selectAllBtn").textContent = (totalMine > 0 && count === totalMine) ? "Batal Semua" : "Pilih Semua";
+    }
+
+    function toggleSelectMode(forceVal) {
+      const next = typeof forceVal === "boolean" ? forceVal : !state.selectMode;
+
+      if (next) {
+        if (getMyDeletableIds().length === 0) {
+          showToast("Belum ada pesan milik Anda di ruang ini");
+          return;
+        }
+        cancelEdit();
+        cancelReply();
+        closePicker();
+      }
+
+      state.selectMode = next;
+      state.selectedIds.clear();
+
+      $("chatScreen").classList.toggle("select-mode", next);
+      $("selectBar").classList.toggle("hidden", !next);
+      const dBtn = $("desktopSelectBtn");
+      if (dBtn) dBtn.classList.toggle("active", next);
+
+      const rows = $("chatFeed").querySelectorAll(".msg-row.mine");
+      rows.forEach(row => {
+        row.classList.remove("selected");
+        const box = row.querySelector(".msg-select-box");
+        if (box) box.textContent = "";
+      });
+
+      updateSelectBarUI();
+      if (next) showToast("Ketuk pesan Anda untuk mencentang");
+    }
+
+    function toggleMsgSelection(msgId) {
+      const msg = state.messages.get(msgId);
+      if (!msg || msg.sender !== state.name || msg.pending) return;
+
+      const row = findMessageRow(msgId);
+      if (state.selectedIds.has(msgId)) {
+        state.selectedIds.delete(msgId);
+        if (row) {
+          row.classList.remove("selected");
+          const box = row.querySelector(".msg-select-box");
+          if (box) box.textContent = "";
+        }
+      } else {
+        state.selectedIds.add(msgId);
+        if (row) {
+          row.classList.add("selected");
+          const box = row.querySelector(".msg-select-box");
+          if (box) box.textContent = "✓";
+        }
+      }
+      updateSelectBarUI();
+    }
+
+    function selectAllMine() {
+      const mineIds = getMyDeletableIds();
+      const allSelected = mineIds.length > 0 && state.selectedIds.size === mineIds.length;
+
+      state.selectedIds.clear();
+      if (!allSelected) {
+        mineIds.forEach(id => state.selectedIds.add(id));
+      }
+
+      const rows = $("chatFeed").querySelectorAll(".msg-row.mine[data-msg-id]");
+      rows.forEach(row => {
+        const id = row.getAttribute("data-msg-id");
+        const isSel = state.selectedIds.has(id);
+        row.classList.toggle("selected", isSel);
+        const box = row.querySelector(".msg-select-box");
+        if (box) box.textContent = isSel ? "✓" : "";
+      });
+
+      updateSelectBarUI();
+    }
+
+    async function deleteSingleMessage(msgId) {
+      const msg = state.messages.get(msgId);
+      if (!msg || msg.sender !== state.name) return;
+      if (msg.pending) { showToast("Tunggu pesan selesai terkirim dulu"); return; }
+      if (!confirm("Hapus pesan ini untuk semua orang di ruangan ini?")) return;
+      await performDeleteMessages([msgId]);
+    }
+
+    async function deleteSelectedMessages() {
+      const ids = Array.from(state.selectedIds);
+      if (ids.length === 0) return;
+      if (!confirm("Hapus " + ids.length + " pesan terpilih secara permanen dari semua perangkat?")) return;
+      toggleSelectMode(false);
+      await performDeleteMessages(ids);
+    }
+
+    async function performDeleteMessages(ids) {
+      if (!ids || ids.length === 0) return;
+      const scriptUrl = getScriptUrl();
+      if (validateGasUrl(scriptUrl)) { openSettingsModal(); return; }
+
+      if (state.editingMsgId && ids.includes(state.editingMsgId)) cancelEdit();
+      if (state.replyTo && ids.includes(state.replyTo.id)) cancelReply();
+
+      const targetHash = state.roomHash;
+      const backup = [];
+      for (const id of ids) {
+        const existing = state.messages.get(id);
+        if (existing) {
+          backup.push(existing);
+          state.messages.delete(id);
+        }
+      }
+
+      renderMessages(false, true);
+      showToast("Menghapus " + ids.length + " pesan...");
+
+      try {
+        const res = await fetch(scriptUrl, {
+          method: "POST",
+          redirect: "follow",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "delete_messages",
+            room: targetHash,
+            ids: ids
+          })
+        });
+
+        const json = await res.json();
+        if (json.status !== "ok") throw new Error(json.message || "Gagal menghapus pesan");
+
+        saveRoomCache(targetHash);
+        showToast(ids.length === 1 ? "Pesan dihapus" : (ids.length + " pesan dihapus"));
+      } catch (err) {
+        // Kembalikan tampilan jika server gagal menghapus
+        for (const item of backup) {
+          state.messages.set(item.id, item);
+        }
+        renderMessages(false, true);
+        showToast("Gagal hapus: " + (err.message || "pastikan Code.gs v4 sudah di-deploy"));
+      }
+    }
+
+    // =========================================================================
     // PEMBUAT STIKER MEWAH CUSTOM
     // =========================================================================
     function openStickerMaker() {
       closePicker();
+      if (state.selectMode) toggleSelectMode(false);
       $("makerEmojiInput").value = "☕";
       $("makerLabelInput").value = "";
       $("makerSubInput").value = "";
@@ -2087,6 +2381,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     async function sendCustomSticker(cs) {
       closePicker();
       if (state.editingMsgId) cancelEdit();
+      if (state.selectMode) toggleSelectMode(false);
       await dispatchMessage({
         text: "",
         img: "",
@@ -2100,6 +2395,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     // =========================================================================
     function triggerPhotoPick() {
       if (state.editingMsgId) cancelEdit();
+      if (state.selectMode) toggleSelectMode(false);
       closePicker();
       $("photoInput").value = "";
       $("photoInput").click();
@@ -2230,6 +2526,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     function startEdit(msgId) {
       const msg = state.messages.get(msgId);
       if (!msg || msg.sender !== state.name || msg.sticker || msg.customSticker) return;
+      if (msg.pending) { showToast("Tunggu pesan selesai terkirim dulu"); return; }
       cancelReply();
       cancelPendingPhoto();
       closePicker();
@@ -2287,7 +2584,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
       cancelEdit();
 
-      // Update tampilan langsung (optimistic UI)
       msg.text = newText;
       msg.edited = true;
       msg.pending = true;
@@ -2343,9 +2639,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
     function updateMessageRowInPlace(msg) {
       const row = findMessageRow(msg.id);
-      if (row) {
-        row.outerHTML = buildMessageHtml(msg);
-      }
+      if (row) row.outerHTML = buildMessageHtml(msg);
     }
 
     function jumpToMessage(msgId) {
@@ -2360,6 +2654,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     // LACI EMOJI & STIKER
     // =========================================================================
     function togglePicker() {
+      if (state.selectMode) toggleSelectMode(false);
       state.pickerOpen = !state.pickerOpen;
       $("pickerDrawer").classList.toggle("hidden", !state.pickerOpen);
       $("emojiToggleBtn").classList.toggle("active", state.pickerOpen);
@@ -2473,6 +2768,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       if (!STICKER_MAP[stickerId]) return;
       closePicker();
       if (state.editingMsgId) cancelEdit();
+      if (state.selectMode) toggleSelectMode(false);
       await dispatchMessage({ text: "", img: "", sticker: stickerId });
     }
 
@@ -2490,6 +2786,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     function saveUserName() {
       const nextName = $("nameInput").value.trim();
       if (!nextName) { showToast("Nama tidak boleh kosong"); $("nameInput").focus(); return; }
+      if (state.selectMode) toggleSelectMode(false);
+      if (state.editingMsgId) cancelEdit();
       state.name = nextName;
       safeSet("aurum_user_name", nextName);
       $("displayMyName").textContent = nextName;
@@ -2759,6 +3057,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
     async function enterRoom(roomName, secretKey) {
       stopPolling();
+      if (state.selectMode) toggleSelectMode(false);
       cancelReply();
       cancelEdit();
       cancelPendingPhoto();
@@ -2793,7 +3092,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       state.roomHash = sec.roomHash;
       state.cryptoKey = sec.cryptoKey;
 
-      // MUAT INSTAN DARI CACHE LOKAL SEBELUM MENUNGGU SERVER
       const cached = loadRoomCache(state.roomHash);
       if (cached.length > 0) {
         for (const m of cached) {
@@ -2939,7 +3237,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
           serverIds.add(item.id);
           const existing = state.messages.get(item.id);
 
-          // Dekripsi ulang jika pesan baru, masih pending, atau payload berubah (diedit)
           if (!existing || existing.pending || existing.rawPayload !== item.payload) {
             try {
               const decoded = await decryptData(item.payload);
@@ -2972,6 +3269,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
         for (const [id, msg] of state.messages.entries()) {
           if (!msg.pending && !serverIds.has(id)) {
             state.messages.delete(id);
+            state.selectedIds.delete(id);
             changed = true;
             deletedAny = true;
           }
@@ -2987,6 +3285,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
             }
             renderMessages(Boolean(forceScroll) || hasNewIncoming, false);
           }
+          if (state.selectMode) updateSelectBarUI();
           saveRoomCache(activeHash);
         }
 
@@ -3007,11 +3306,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       const input = $("msgInput");
       const text = input.value.trim();
 
-      // Jika sedang dalam Mode Edit Pesan
       if (state.editingMsgId) {
         await saveEditedMessage(text);
         return;
       }
+
+      if (state.selectMode) toggleSelectMode(false);
 
       const img = state.pendingPhoto ? state.pendingPhoto.dataUrl : "";
       if (!text && !img) return;
@@ -3107,6 +3407,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       const scriptUrl = getScriptUrl();
       if (validateGasUrl(scriptUrl)) { openSettingsModal(); return; }
       if (!confirm('Sapu bersih semua pesan di ruang "' + state.roomDisplay + '"?')) return;
+      if (state.selectMode) toggleSelectMode(false);
       showToast("Membersihkan ruangan...");
 
       try {
@@ -3184,6 +3485,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
     function buildMessageHtml(msg) {
       const isMine = msg.sender === state.name;
+      const isSelected = isMine && state.selectedIds.has(msg.id);
       const isCustomSticker = Boolean(msg.customSticker && msg.customSticker.label);
       const isBuiltInSticker = Boolean(msg.sticker && STICKER_MAP[msg.sticker]);
       const isSticker = isCustomSticker || isBuiltInSticker;
@@ -3232,9 +3534,24 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
         }
       }
 
+      const selectBoxHtml = isMine
+        ? '<button type="button" class="msg-select-box" aria-label="Pilih pesan">' + (isSelected ? "✓" : "") + "</button>"
+        : "";
+
+      const delBtnHtml = isMine
+        ? '<button type="button" class="msg-action-btn del" title="Hapus pesan ini" data-del-id="' + escapeHtml(msg.id) + '">' +
+            '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+              '<polyline points="3 6 5 6 21 6"></polyline>' +
+              '<path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>' +
+              '<path d="M10 11v6"></path>' +
+              '<path d="M14 11v6"></path>' +
+            "</svg>" +
+          "</button>"
+        : "";
+
       const editBtnHtml = (isMine && !isSticker)
         ? '<button type="button" class="msg-action-btn" title="Edit pesan" data-edit-id="' + escapeHtml(msg.id) + '">' +
-            '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+            '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
               '<path d="M12 20h9"></path>' +
               '<path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>' +
             "</svg>" +
@@ -3243,21 +3560,22 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
       const replyBtnHtml =
         '<button type="button" class="msg-action-btn" title="Balas pesan" data-reply-id="' + escapeHtml(msg.id) + '">' +
-          '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+          '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
             '<polyline points="9 14 4 9 9 4"></polyline>' +
             '<path d="M20 20v-7a4 4 0 0 0-4-4H4"></path>' +
           "</svg>" +
         "</button>";
 
       return (
-        '<div class="msg-row ' + (isMine ? "mine" : "theirs") + '" data-msg-id="' + escapeHtml(msg.id) + '">' +
+        '<div class="msg-row ' + (isMine ? "mine" : "theirs") + (isSelected ? " selected" : "") + '" data-msg-id="' + escapeHtml(msg.id) + '">' +
+          selectBoxHtml +
           '<div class="msg-bubble ' + (isSticker ? "sticker-mode" : "") + '">' +
             (!isMine ? '<div class="msg-sender">' + escapeHtml(msg.sender) + "</div>" : "") +
             quoteHtml +
             contentHtml +
             '<div class="msg-meta">' + editedHtml + "<span>" + formatTime(msg.ts) + "</span>" + statusHtml + "</div>" +
           "</div>" +
-          '<div class="msg-side-actions">' + editBtnHtml + replyBtnHtml + "</div>" +
+          '<div class="msg-side-actions">' + delBtnHtml + editBtnHtml + replyBtnHtml + "</div>" +
         "</div>"
       );
     }
