@@ -300,7 +300,6 @@
       box-shadow: 0 0 14px rgba(212, 175, 55, 0.22);
     }
 
-    /* Gaya khusus Tab Ruang Rahasia */
     .room-tab.secret {
       border-color: rgba(52, 211, 153, 0.3);
       background: rgba(16, 185, 129, 0.08);
@@ -448,9 +447,17 @@
       transition: box-shadow 0.3s;
     }
 
-    .msg-reply-trigger {
-      width: 27px;
-      height: 27px;
+    .msg-side-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex-shrink: 0;
+      margin-bottom: 2px;
+    }
+
+    .msg-action-btn {
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
       border: 1px solid rgba(212, 175, 55, 0.18);
       background: rgba(255, 255, 255, 0.03);
@@ -459,12 +466,10 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      flex-shrink: 0;
-      opacity: 0.68;
-      margin-bottom: 2px;
+      opacity: 0.7;
     }
 
-    .msg-reply-trigger:hover, .msg-reply-trigger:active {
+    .msg-action-btn:hover, .msg-action-btn:active {
       opacity: 1;
       color: var(--gold-3);
       border-color: var(--border-strong);
@@ -497,6 +502,15 @@
     }
 
     .msg-sender { font-size: 0.72rem; font-weight: 700; color: var(--gold-2); margin-bottom: 3px; }
+
+    /* Tautan aktif dalam obrolan */
+    .chat-link {
+      color: #6ee7b7;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      word-break: break-all;
+    }
+    .chat-link:hover { color: var(--gold-3); }
 
     .quoted-box {
       background: rgba(0, 0, 0, 0.32);
@@ -557,13 +571,14 @@
     .stk-violet { background: linear-gradient(145deg, #3b1754, #1b0b28); border-color: rgba(192, 132, 252, 0.48); }
 
     .sticker-emoji { font-size: 2.45rem; line-height: 1.1; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.4)); }
-    .sticker-label { margin-top: 6px; font-size: 0.76rem; font-weight: 800; letter-spacing: 0.04em; color: var(--gold-3); text-transform: uppercase; }
-    .sticker-sub { margin-top: 2px; font-size: 0.65rem; color: rgba(244, 241, 234, 0.78); }
+    .sticker-label { margin-top: 6px; font-size: 0.76rem; font-weight: 800; letter-spacing: 0.04em; color: var(--gold-3); text-transform: uppercase; word-break: break-word; }
+    .sticker-sub { margin-top: 2px; font-size: 0.65rem; color: rgba(244, 241, 234, 0.78); word-break: break-word; }
 
     .msg-meta { display: flex; align-items: center; justify-content: flex-end; gap: 5px; margin-top: 4px; font-size: 0.65rem; color: rgba(244, 241, 234, 0.55); }
+    .msg-edited-tag { font-style: italic; opacity: 0.85; color: var(--gold-3); }
     .msg-status-ok { color: var(--gold-3); }
 
-    /* ==================== REPLY & PHOTO PREVIEW STRIPS ==================== */
+    /* ==================== REPLY, EDIT & PHOTO STRIPS ==================== */
     .preview-strip {
       display: flex;
       align-items: center;
@@ -575,8 +590,15 @@
       animation: msgIn 0.14s ease-out;
     }
 
+    .preview-strip.edit-strip {
+      border-top-color: rgba(52, 211, 153, 0.48);
+      background: rgba(10, 28, 22, 0.96);
+    }
+
     .reply-strip-info { flex: 1; min-width: 0; border-left: 3px solid var(--gold-2); padding-left: 8px; }
+    .edit-strip .reply-strip-info { border-left-color: var(--emerald-accent); }
     .reply-strip-title { font-size: 0.71rem; font-weight: 700; color: var(--gold-3); }
+    .edit-strip .reply-strip-title { color: #6ee7b7; }
     .reply-strip-text { font-size: 0.76rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .photo-strip-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
@@ -590,13 +612,13 @@
       border-top: 1px solid var(--border-strong);
       display: flex;
       flex-direction: column;
-      height: 255px;
-      max-height: 42vh;
+      height: 265px;
+      max-height: 44vh;
       animation: msgIn 0.15s ease-out;
     }
 
     .picker-top-tabs { display: flex; align-items: center; justify-content: space-between; padding: 6px 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.07); gap: 8px; }
-    .picker-mode-btns { display: flex; gap: 6px; }
+    .picker-mode-btns { display: flex; gap: 6px; align-items: center; }
 
     .picker-mode-btn {
       padding: 5px 12px;
@@ -612,7 +634,21 @@
 
     .picker-mode-btn.active { background: linear-gradient(135deg, rgba(245, 223, 152, 0.22), rgba(159, 122, 36, 0.16)); border-color: var(--border-strong); color: var(--gold-3); }
 
-    .picker-cats { display: flex; gap: 5px; overflow-x: auto; padding: 6px 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.05); scrollbar-width: none; }
+    .make-sticker-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(52, 211, 153, 0.55);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.28), rgba(6, 78, 59, 0.45));
+      color: #a7f3d0;
+      font-family: inherit;
+      font-size: 0.71rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .picker-cats { display: flex; gap: 5px; overflow-x: auto; padding: 6px 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.05); scrollbar-width: none; align-items: center; }
     .picker-cats::-webkit-scrollbar { display: none; }
 
     .cat-pill {
@@ -639,11 +675,30 @@
     .emoji-btn:active { transform: scale(0.9); }
 
     .sticker-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(102px, 1fr)); gap: 7px; }
-    .sticker-pick-btn { padding: 9px 7px; border-radius: 13px; text-align: center; cursor: pointer; border: 1px solid rgba(255, 255, 255, 0.14); font-family: inherit; }
+    .sticker-pick-wrap { position: relative; }
+    .sticker-pick-btn { width: 100%; padding: 9px 7px; border-radius: 13px; text-align: center; cursor: pointer; border: 1px solid rgba(255, 255, 255, 0.14); font-family: inherit; display: block; }
     .sticker-pick-btn:active { transform: scale(0.95); }
     .sticker-pick-btn .sticker-emoji { font-size: 1.7rem; }
     .sticker-pick-btn .sticker-label { font-size: 0.64rem; margin-top: 4px; }
     .sticker-pick-btn .sticker-sub { font-size: 0.58rem; }
+
+    .sticker-del-badge {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1px solid rgba(248, 113, 113, 0.5);
+      background: rgba(15, 18, 26, 0.88);
+      color: #fca5a5;
+      font-size: 0.64rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 2;
+    }
 
     /* ==================== COMPOSER ==================== */
     .chat-composer {
@@ -706,9 +761,15 @@
       box-shadow: 0 4px 16px rgba(212, 175, 55, 0.3);
     }
 
+    .send-btn.edit-save {
+      background: linear-gradient(135deg, #6ee7b7, #10b981, #047857);
+      color: #031f17;
+      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.35);
+    }
+
     .send-btn:active { transform: scale(0.93); }
 
-    /* ==================== MODALS & LIGHTBOX ==================== */
+    /* ==================== MODALS & STICKER MAKER ==================== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -724,7 +785,7 @@
     .modal-box {
       width: 100%;
       max-width: 455px;
-      max-height: 87vh;
+      max-height: 88vh;
       overflow-y: auto;
       background: #10141c;
       border: 1px solid var(--border-strong);
@@ -744,7 +805,60 @@
 
     .modal-title { font-family: 'Cinzel', serif; font-size: 0.96rem; color: var(--gold-3); letter-spacing: 0.08em; }
 
-    /* Toggle Mode Ruang (Terbuka vs Rahasia) */
+    .maker-preview-stage {
+      display: flex;
+      justify-content: center;
+      padding: 14px;
+      margin-bottom: 14px;
+      border-radius: 16px;
+      background: radial-gradient(circle at center, rgba(212, 175, 55, 0.08), rgba(4, 6, 10, 0.8));
+      border: 1px dashed rgba(212, 175, 55, 0.25);
+    }
+
+    .quick-emoji-row {
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+      padding: 4px 0 8px;
+      scrollbar-width: none;
+    }
+    .quick-emoji-row::-webkit-scrollbar { display: none; }
+
+    .q-em-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.04);
+      font-size: 1.2rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .q-em-btn:hover, .q-em-btn:active { border-color: var(--gold-2); background: rgba(212, 175, 55, 0.18); }
+
+    .theme-swatches {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 7px;
+      margin-top: 6px;
+    }
+
+    .swatch-btn {
+      height: 34px;
+      border-radius: 10px;
+      border: 2px solid rgba(255, 255, 255, 0.16);
+      cursor: pointer;
+      position: relative;
+    }
+
+    .swatch-btn.active {
+      border-color: var(--gold-3);
+      box-shadow: 0 0 0 2px rgba(245, 223, 152, 0.35);
+      transform: scale(1.06);
+    }
+
+    .form-group { margin-bottom: 10px; }
+
     .mode-switch {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -767,17 +881,8 @@
     .mode-card-title { font-size: 0.78rem; font-weight: 700; display: flex; align-items: center; gap: 5px; }
     .mode-card-desc { font-size: 0.66rem; margin-top: 2px; opacity: 0.8; line-height: 1.3; }
 
-    .mode-card.active-open {
-      border-color: var(--gold-2);
-      background: rgba(212, 175, 55, 0.12);
-      color: var(--gold-3);
-    }
-
-    .mode-card.active-secret {
-      border-color: var(--emerald-accent);
-      background: rgba(16, 185, 129, 0.14);
-      color: #a7f3d0;
-    }
+    .mode-card.active-open { border-color: var(--gold-2); background: rgba(212, 175, 55, 0.12); color: var(--gold-3); }
+    .mode-card.active-secret { border-color: var(--emerald-accent); background: rgba(16, 185, 129, 0.14); color: #a7f3d0; }
 
     .field-label {
       display: block;
@@ -785,7 +890,7 @@
       letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--gold-3);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
       font-weight: 600;
     }
 
@@ -795,8 +900,8 @@
       border: 1px solid rgba(212, 175, 55, 0.3);
       color: var(--text-main);
       border-radius: 12px;
-      padding: 11px 14px;
-      font-size: 0.94rem;
+      padding: 10px 13px;
+      font-size: 0.92rem;
       font-family: inherit;
       outline: none;
     }
@@ -816,7 +921,7 @@
     .test-box.ok { border-color: rgba(34, 197, 94, 0.45); background: rgba(34, 197, 94, 0.1); color: #bbf7d0; }
     .test-box.err { border-color: rgba(224, 82, 82, 0.45); background: rgba(224, 82, 82, 0.1); color: #fecaca; }
 
-    .btn-row { display: flex; gap: 8px; margin-top: 11px; }
+    .btn-row { display: flex; gap: 8px; margin-top: 12px; }
 
     .btn-gold {
       flex: 1;
@@ -942,7 +1047,6 @@
       line-height: 1.5;
     }
 
-    /* Lightbox Foto */
     .lightbox-box { max-width: 94vw; max-height: 90vh; display: flex; flex-direction: column; align-items: center; gap: 12px; }
     .lightbox-img { max-width: 100%; max-height: 75vh; border-radius: 14px; border: 1px solid var(--border-strong); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85); }
     .lightbox-bar { display: flex; align-items: center; gap: 10px; }
@@ -971,13 +1075,12 @@
 
     #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    /* ==================== RESPONSIVE HP PORTRAIT (ANTI-TUMPUK) ==================== */
     @media (max-width: 640px) {
       .desktop-only-actions { display: none; }
       .mobile-menu-wrap { display: block; }
       .identity-chip { max-width: 112px; padding: 0 8px; font-size: 0.7rem; }
       .brand-title { font-size: 0.82rem; }
-      .msg-row { max-width: 91%; }
+      .msg-row { max-width: 92%; }
       .msg-photo-wrap { max-width: 225px; }
       .sticker-card { width: 144px; }
     }
@@ -1077,6 +1180,9 @@
             <button type="button" class="dropdown-item" onclick="closeMoreMenu(); copyRoomLink();">
               <span>🔗</span><span>Salin Link Ruang Aktif</span>
             </button>
+            <button type="button" class="dropdown-item" onclick="closeMoreMenu(); openStickerMaker();">
+              <span>✨</span><span>Buat Stiker Mewah Sendiri</span>
+            </button>
             <button type="button" class="dropdown-item" onclick="closeMoreMenu(); toggleSound();">
               <span id="menuSoundIcon">🔊</span><span id="menuSoundText">Suara Notifikasi: Aktif</span>
             </button>
@@ -1095,7 +1201,7 @@
       </div>
     </header>
 
-    <!-- BARIS 2: DERETAN NAMA RUANG (TERBUKA & RAHASIA PERANGKAT INI) -->
+    <!-- BARIS 2: DERETAN NAMA RUANG -->
     <nav class="room-tabs-bar" aria-label="Pilih Ruang Obrolan">
       <div class="room-tabs-scroll" id="roomTabsScroll">
         <button type="button" class="room-tab active">Lounge Utama</button>
@@ -1112,6 +1218,15 @@
     <section class="chat-feed" id="chatFeed">
       <div class="empty-state">Membuka ruang obrolan...</div>
     </section>
+
+    <!-- Preview Mode Edit Pesan -->
+    <div id="editStrip" class="preview-strip edit-strip hidden">
+      <div class="reply-strip-info">
+        <div class="reply-strip-title">✎ Mengedit pesan terkirim</div>
+        <div class="reply-strip-text" id="editStripText"></div>
+      </div>
+      <button type="button" class="mini-btn" onclick="cancelEdit()" aria-label="Batal edit">✕</button>
+    </div>
 
     <!-- Preview Balas Pesan -->
     <div id="replyStrip" class="preview-strip hidden">
@@ -1138,10 +1253,13 @@
     <div id="pickerDrawer" class="picker-drawer hidden">
       <div class="picker-top-tabs">
         <div class="picker-mode-btns">
-          <button type="button" id="tabEmojiBtn" class="picker-mode-btn active" onclick="switchPickerTab('emoji')">😊 Emoji Lengkap</button>
+          <button type="button" id="tabEmojiBtn" class="picker-mode-btn active" onclick="switchPickerTab('emoji')">😊 Emoji</button>
           <button type="button" id="tabStickerBtn" class="picker-mode-btn" onclick="switchPickerTab('sticker')">✨ Stiker Mewah</button>
         </div>
-        <button type="button" class="mini-btn" onclick="closePicker()" aria-label="Tutup panel">✕</button>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <button type="button" id="openMakerTopBtn" class="make-sticker-pill hidden" onclick="openStickerMaker()">+ Buat</button>
+          <button type="button" class="mini-btn" onclick="closePicker()" aria-label="Tutup panel">✕</button>
+        </div>
       </div>
       <div id="pickerCats" class="picker-cats"></div>
       <div id="pickerBody" class="picker-body"></div>
@@ -1169,13 +1287,68 @@
       <textarea id="msgInput" rows="1" placeholder="Tulis pesan..." maxlength="1200"></textarea>
 
       <button type="button" id="sendBtn" class="send-btn" title="Kirim Pesan" onclick="sendMessage()">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <svg id="sendIconPlane" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <line x1="22" y1="2" x2="11" y2="13"></line>
           <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+        </svg>
+        <svg id="sendIconCheck" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"></polyline>
         </svg>
       </button>
     </footer>
   </main>
+
+  <!-- ==================== MODAL BUAT STIKER MEWAH ==================== -->
+  <div id="stickerMakerModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeStickerMaker()">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title">✨ BUAT STIKER MEWAH</div>
+        <button type="button" class="icon-btn" onclick="closeStickerMaker()">✕</button>
+      </div>
+
+      <!-- Pratinjau Langsung -->
+      <div class="maker-preview-stage">
+        <div id="makerPreviewCard" class="sticker-card stk-gold">
+          <div id="makerPrevEmoji" class="sticker-emoji">☕</div>
+          <div id="makerPrevLabel" class="sticker-label">SUGENG ENJANG</div>
+          <div id="makerPrevSub" class="sticker-sub">Ojo lali ngopi bro!</div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="field-label" for="makerEmojiInput">1. Pilih atau Ketik Emoji</label>
+        <div class="quick-emoji-row" id="makerQuickEmojis"></div>
+        <input id="makerEmojiInput" class="modal-input" type="text" maxlength="8" value="☕" placeholder="Ketik 1 emoji..." oninput="updateMakerPreview()" />
+      </div>
+
+      <div class="form-group">
+        <label class="field-label" for="makerLabelInput">2. Judul Utama (Kapital Tebal)</label>
+        <input id="makerLabelInput" class="modal-input" type="text" maxlength="22" placeholder="Misal: SUGENG ENJANG" oninput="updateMakerPreview()" />
+      </div>
+
+      <div class="form-group">
+        <label class="field-label" for="makerSubInput">3. Kalimat Pendek (Opsional)</label>
+        <input id="makerSubInput" class="modal-input" type="text" maxlength="36" placeholder="Misal: Ojo lali ngopi bro!" oninput="updateMakerPreview()" />
+      </div>
+
+      <div class="form-group">
+        <label class="field-label">4. Tema Warna Kartu</label>
+        <div class="theme-swatches" id="makerThemeSwatches">
+          <button type="button" class="swatch-btn stk-gold active" data-theme="stk-gold" title="Gold"></button>
+          <button type="button" class="swatch-btn stk-emerald" data-theme="stk-emerald" title="Emerald"></button>
+          <button type="button" class="swatch-btn stk-crimson" data-theme="stk-crimson" title="Crimson"></button>
+          <button type="button" class="swatch-btn stk-coffee" data-theme="stk-coffee" title="Coffee"></button>
+          <button type="button" class="swatch-btn stk-indigo" data-theme="stk-indigo" title="Indigo"></button>
+          <button type="button" class="swatch-btn stk-violet" data-theme="stk-violet" title="Violet"></button>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn-outline" onclick="saveCustomSticker(false)">Simpan Saja</button>
+        <button type="button" class="btn-gold" onclick="saveCustomSticker(true)">Simpan &amp; Kirim</button>
+      </div>
+    </div>
+  </div>
 
   <!-- ==================== MODAL LIGHTBOX FOTO ==================== -->
   <div id="lightboxModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeLightbox()">
@@ -1220,7 +1393,6 @@
         </div>
       </form>
 
-      <!-- Daftar Ruang Rahasia (Khusus Perangkat Ini) -->
       <div id="secretRoomsSection" class="hidden">
         <div class="section-divider">
           <span style="color:#6ee7b7;">🔒 Ruang Rahasia Anda (Privat)</span>
@@ -1228,7 +1400,6 @@
         <div id="secretRoomsList" class="room-list"></div>
       </div>
 
-      <!-- Daftar Ruang Terbuka (Semua Orang) -->
       <div class="section-divider">
         <span>🌐 Ruang Terbuka (Umum)</span>
         <div style="display:flex;gap:6px;">
@@ -1290,20 +1461,15 @@
         <button type="button" class="icon-btn" onclick="closeReadme()">✕</button>
       </div>
       <div class="modal-body">
-        <p><strong>Aurum Privé</strong> adalah ruang obrolan satu file berbasis Google Sheets yang mendukung <strong>Ruang Terbuka</strong> sekaligus <strong>🔒 Ruang Rahasia berdua</strong> tanpa PIN.</p>
+        <p><strong>Aurum Privé</strong> adalah aplikasi obrolan satu file berbasis Google Sheets dengan enkripsi AES-256, <em>cache</em> muat instan, mode ruang terbuka &amp; rahasia, edit pesan, tautan klik langsung, serta pembuat stiker mewah.</p>
 
-        <h4>Cara Ngobrol Rahasia Berdua</h4>
+        <h4>Fitur Utama</h4>
         <ul>
-          <li>Ketuk <strong>+ Ruang</strong>, lalu pilih <strong>🔒 Ruang Rahasia</strong>.</li>
-          <li>Beri nama ruang (misal: <em>Obrolan Berdua</em>) lalu ketuk <strong>Buat Ruang Rahasia</strong>.</li>
-          <li>Kirim link undangan lewat tombol <strong>Bagikan ke WhatsApp</strong> khusus ke 1 orang tujuan. Ruang ini tidak akan pernah muncul di layar pengguna lain.</li>
-          <li>Untuk menghapus ruang rahasia beserta seluruh isi chat-nya dari Spreadsheet, ketuk <strong>+ Ruang</strong> lalu klik ikon <strong>✕</strong> di samping nama ruang rahasia.</li>
-        </ul>
-
-        <h4>Fitur Lainnya</h4>
-        <ul>
-          <li><strong>Kirim Foto Ringan:</strong> Foto otomatis dikompresi (&lt;18 KB) sebelum dienkripsi AES-256 ke Spreadsheet.</li>
-          <li><strong>Balas Pesan &amp; Stiker:</strong> Ketuk panah <strong>↩</strong> untuk membalas, atau ikon <strong>😊</strong> untuk 350+ emoji &amp; 30 stiker mewah.</li>
+          <li><strong>Muat Instan + 60 Pesan Terakhir:</strong> Riwayat terbaru tampil seketika dari cache HP sambil menyinkronkan pesan baru di latar belakang.</li>
+          <li><strong>Edit Pesan Terkirim:</strong> Ketuk ikon pensil <strong>✎</strong> di samping pesan Anda untuk memperbaiki teks yang sudah terkirim.</li>
+          <li><strong>Link Otomatis Aktif:</strong> Semua URL (<code>https://...</code> atau <code>www....</code>) di dalam chat bisa langsung diklik.</li>
+          <li><strong>Buat Stiker Sendiri:</strong> Buka ikon <strong>😊 &gt; ✨ Stiker Mewah &gt; + Buat</strong> untuk membuat stiker kartu mewah dengan kata-kata sendiri.</li>
+          <li><strong>🔒 Ruang Rahasia Berdua:</strong> Ketuk <strong>+ Ruang &gt; 🔒 Ruang Rahasia</strong> lalu bagikan link-nya via WhatsApp ke 1 orang tujuan.</li>
         </ul>
 
         <h4>Lisensi MIT</h4>
@@ -1328,6 +1494,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     const DEFAULT_ROOM = "Lounge Utama";
     const POLL_INTERVAL_MS = 3500;
     const MAX_IMG_CHARS = 26000;
+    const MAX_CACHE_MSGS = 50;
 
     // =========================================================================
     // KATALOG 350+ EMOJI LENGKAP
@@ -1344,8 +1511,11 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       { id: "symbols", icon: "✅", label: "Simbol", items: "✅ ☑️ ✔️ ❌ ❎ ➕ ➖ ➗ ✖️ ♾️ 💲 💱 ™️ ©️ ®️ 〰️ ➰ ➿ 🔚 🔙 🔛 🔝 🔜 ‼️ ⁉️ ❓ ❔ ❕ ❗ ⚠️ 🚸 ⛔ 🚫 🚳 🚭 🚯 🚱 🚷 📵 🔞 ☢️ ☣️ ⬆️ ↗️ ➡️ ↘️ ⬇️ ↙️ ⬅️ ↖️ ↕️ ↔️ ↩️ ↪️ ⤴️ ⤵️ 🔃 🔄 🔙 🆕 🆓 🆙 🆗 🆒 🆘 🆚 🔴 🟠 🟡 🟢 🔵 🟣 ⚫ ⚪ 🟤 🔺 🔻 🔸 🔹 🔶 🔷" }
     ];
 
+    const MAKER_QUICK_EMOJIS = ["☕", "🙏", "🔥", "🤣", "😎", "☀️", "🕌", "🤲", "👍", "✨", "🎉", "💪", "❤️", "💚", "🏆", "👑", "🛵", "🍜", "🎵", "🌙", "😅", "🫡", "👏", "🚀"];
+    const VALID_THEMES = ["stk-gold", "stk-emerald", "stk-crimson", "stk-coffee", "stk-indigo", "stk-violet"];
+
     // =========================================================================
-    // KATALOG 30 STIKER MEWAH RINGAN
+    // KATALOG 30 STIKER MEWAH BAWAAN
     // =========================================================================
     const STICKERS = [
       { id: "pagi", cat: "Sapaan", emoji: "☀️", label: "SELAMAT PAGI", sub: "Semangat hari ini!", theme: "stk-gold" },
@@ -1388,7 +1558,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     STICKERS.forEach(s => { STICKER_MAP[s.id] = s; });
 
     // =========================================================================
-    // PENYIMPANAN LOKAL ANTI-CRASH
+    // PENYIMPANAN LOKAL & CACHE INSTAN
     // =========================================================================
     const memStore = {};
     function safeGet(key) {
@@ -1397,7 +1567,44 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     }
     function safeSet(key, val) {
       memStore[key] = String(val);
-      try { window.localStorage.setItem(key, String(val)); } catch (_) {}
+      try { window.localStorage.setItem(key, String(val)); return true; }
+      catch (_) { return false; }
+    }
+
+    function saveRoomCache(roomHash) {
+      if (!roomHash) return;
+      const arr = Array.from(state.messages.values())
+        .filter(m => !m.pending)
+        .sort((a, b) => a.ts - b.ts)
+        .slice(-MAX_CACHE_MSGS);
+
+      const key = "aurum_cache_" + roomHash;
+      try {
+        window.localStorage.setItem(key, JSON.stringify(arr));
+      } catch (_) {
+        // Jika kuota HP penuh karena banyak foto, simpan versi tanpa foto lama
+        try {
+          const lighter = arr.map((m, idx) => (idx < arr.length - 6 ? { ...m, img: "" } : m));
+          window.localStorage.setItem(key, JSON.stringify(lighter));
+        } catch (__) {
+          try {
+            const textOnly = arr.map(m => ({ ...m, img: "" }));
+            window.localStorage.setItem(key, JSON.stringify(textOnly));
+          } catch (___) {}
+        }
+      }
+    }
+
+    function loadRoomCache(roomHash) {
+      if (!roomHash) return [];
+      try {
+        const raw = safeGet("aurum_cache_" + roomHash);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (_) {
+        return [];
+      }
     }
 
     function getScriptUrl() {
@@ -1427,17 +1634,20 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     const state = {
       name: "",
       roomDisplay: DEFAULT_ROOM,
-      roomKey: "",        // Kosong = Ruang Terbuka; Terisi = Ruang Rahasia Privat
+      roomKey: "",
       roomHash: "",
       cryptoKey: null,
       useWebCrypto: Boolean(window.crypto && window.crypto.subtle),
       messages: new Map(),
       renderedIds: new Set(),
       lastRenderedDay: "",
-      serverRooms: [],    // Daftar ruang terbuka dari tab Rooms di Sheets
-      secretRooms: [],    // Daftar ruang rahasia yang hanya disimpan di HP/laptop ini
-      createMode: "open", // "open" | "secret"
+      serverRooms: [],
+      secretRooms: [],
+      customStickers: [],
+      makerTheme: "stk-gold",
+      createMode: "open",
       replyTo: null,
+      editingMsgId: null,
       pendingPhoto: null,
       pickerOpen: false,
       pickerTab: "emoji",
@@ -1468,8 +1678,23 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     }
 
     // =========================================================================
-    // MANAJEMEN RUANG RAHASIA LOKAL (TIDAK TERCATAT DI TAB ROOMS SHEETS)
+    // MANAJEMEN STIKER CUSTOM & RUANG RAHASIA LOKAL
     // =========================================================================
+    function loadCustomStickers() {
+      try {
+        const parsed = JSON.parse(safeGet("aurum_custom_stickers") || "[]");
+        if (Array.isArray(parsed)) {
+          state.customStickers = parsed.filter(s => s && s.id && s.label);
+        }
+      } catch (_) {
+        state.customStickers = [];
+      }
+    }
+
+    function saveCustomStickersStore() {
+      safeSet("aurum_custom_stickers", JSON.stringify(state.customStickers));
+    }
+
     function loadSecretRooms() {
       try {
         const parsed = JSON.parse(safeGet("aurum_secret_rooms") || "[]");
@@ -1525,6 +1750,13 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     // =========================================================================
     async function initApp() {
       loadSecretRooms();
+      loadCustomStickers();
+
+      // Muat daftar ruang terbuka dari cache agar tab langsung muncul
+      try {
+        const cachedRooms = JSON.parse(safeGet("aurum_cached_rooms") || "[]");
+        if (Array.isArray(cachedRooms)) state.serverRooms = cachedRooms;
+      } catch (_) {}
 
       let savedName = safeGet("aurum_user_name");
       if (!savedName) {
@@ -1539,6 +1771,27 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
         if (Array.isArray(rec)) state.recentEmojis = rec;
       } catch (_) {}
 
+      // Render quick emojis untuk Pembuat Stiker
+      $("makerQuickEmojis").innerHTML = MAKER_QUICK_EMOJIS.map(em =>
+        '<button type="button" class="q-em-btn" data-q-em="' + em + '">' + em + "</button>"
+      ).join("");
+
+      $("makerQuickEmojis").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-q-em]");
+        if (!btn) return;
+        $("makerEmojiInput").value = btn.getAttribute("data-q-em");
+        updateMakerPreview();
+      });
+
+      $("makerThemeSwatches").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-theme]");
+        if (!btn) return;
+        state.makerTheme = btn.getAttribute("data-theme");
+        const all = $("makerThemeSwatches").querySelectorAll(".swatch-btn");
+        all.forEach(el => el.classList.toggle("active", el === btn));
+        updateMakerPreview();
+      });
+
       const msgInput = $("msgInput");
       msgInput.addEventListener("input", () => {
         msgInput.style.height = "auto";
@@ -1549,6 +1802,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
         if (e.key === "Enter" && !e.shiftKey && window.innerWidth > 768) {
           e.preventDefault();
           sendMessage();
+        } else if (e.key === "Escape" && state.editingMsgId) {
+          cancelEdit();
         }
       });
 
@@ -1559,7 +1814,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
         if (wrap && !wrap.contains(e.target)) closeMoreMenu();
       });
 
-      // Klik langsung tab ruang di bar atas
       $("roomTabsScroll").addEventListener("click", async (e) => {
         const tab = e.target.closest("[data-tab-room]");
         if (!tab) return;
@@ -1570,8 +1824,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
         await enterRoom(roomName, roomKey);
       });
 
-      // Feed interaksi (balas, lompat kutipan, perbesar foto)
+      // Delegasi aksi pada gelembung obrolan (Edit, Balas, Lompat Kutipan, Lightbox Foto)
       $("chatFeed").addEventListener("click", (e) => {
+        const editBtn = e.target.closest("[data-edit-id]");
+        if (editBtn) { startEdit(editBtn.getAttribute("data-edit-id")); return; }
         const replyBtn = e.target.closest("[data-reply-id]");
         if (replyBtn) { startReply(replyBtn.getAttribute("data-reply-id")); return; }
         const quoteBox = e.target.closest("[data-jump-id]");
@@ -1583,7 +1839,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
         }
       });
 
-      // Delegasi daftar ruang terbuka & rahasia dalam modal
       const handleRoomListClick = async (e) => {
         const btn = e.target.closest("[data-action]");
         if (!btn) return;
@@ -1599,21 +1854,32 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
         } else if (action === "share") {
           shareViaWA(roomName, roomKey);
         } else if (action === "delete") {
-          if (roomKey) {
-            await deleteSecretRoom(roomName, roomKey);
-          } else {
-            await deleteRoomGlobal(roomName, roomHash);
-          }
+          if (roomKey) await deleteSecretRoom(roomName, roomKey);
+          else await deleteRoomGlobal(roomName, roomHash);
         }
       };
 
       $("serverRoomsList").addEventListener("click", handleRoomListClick);
       $("secretRoomsList").addEventListener("click", handleRoomListClick);
 
-      // Laci emoji & stiker
+      // Laci emoji & stiker (termasuk stiker buatan sendiri)
       $("pickerBody").addEventListener("click", (e) => {
+        const delCustom = e.target.closest("[data-del-custom]");
+        if (delCustom) {
+          e.stopPropagation();
+          deleteCustomSticker(delCustom.getAttribute("data-del-custom"));
+          return;
+        }
         const emBtn = e.target.closest("[data-emoji]");
         if (emBtn) { insertEmojiAtCursor(emBtn.getAttribute("data-emoji")); return; }
+
+        const customBtn = e.target.closest("[data-custom-sticker]");
+        if (customBtn) {
+          const cs = state.customStickers.find(x => x.id === customBtn.getAttribute("data-custom-sticker"));
+          if (cs) sendCustomSticker(cs);
+          return;
+        }
+
         const stkBtn = e.target.closest("[data-sticker]");
         if (stkBtn) { sendSticker(stkBtn.getAttribute("data-sticker")); }
       });
@@ -1626,15 +1892,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
       document.addEventListener("visibilitychange", () => {
         if (!state.roomHash) return;
-        if (document.hidden) {
-          stopPolling();
-        } else {
-          fetchMessages(false);
-          startPolling();
-        }
+        if (document.hidden) stopPolling();
+        else { fetchMessages(false); startPolling(); }
       });
 
-      // Cek link undangan (?room=...&key=...) atau ruang terakhir
       let urlRoom = "";
       let urlKey = "";
       try {
@@ -1653,7 +1914,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     }
 
     // =========================================================================
-    // KRIPTOGRAFI AES-256-GCM (MENDUKUNG MODE TERBUKA & RAHASIA)
+    // KRIPTOGRAFI AES-256-GCM
     // =========================================================================
     function bytesToBase64(bytes) {
       let binary = "";
@@ -1688,15 +1949,9 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       const k = (secretKey || "").trim();
       const isSecret = Boolean(k);
 
-      const hashSeed = isSecret
-        ? "aurum-priv-v3::" + normRoom + "::" + k
-        : "aurum-v2::" + normRoom;
-      const keyMaterial = isSecret
-        ? "aurum-priv-key::" + normRoom + "::" + k
-        : "aurum-secret-key::" + normRoom;
-      const saltStr = isSecret
-        ? "aurum-priv-salt::" + k
-        : "aurum-salt-v2::" + normRoom;
+      const hashSeed = isSecret ? "aurum-priv-v3::" + normRoom + "::" + k : "aurum-v2::" + normRoom;
+      const keyMaterial = isSecret ? "aurum-priv-key::" + normRoom + "::" + k : "aurum-secret-key::" + normRoom;
+      const saltStr = isSecret ? "aurum-priv-salt::" + k : "aurum-salt-v2::" + normRoom;
 
       if (!state.useWebCrypto) {
         return { roomHash: fallbackHash(hashSeed), cryptoKey: null };
@@ -1710,21 +1965,9 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
           .join("")
           .slice(0, 32);
 
-        const baseKey = await crypto.subtle.importKey(
-          "raw",
-          enc.encode(keyMaterial),
-          "PBKDF2",
-          false,
-          ["deriveKey"]
-        );
-
+        const baseKey = await crypto.subtle.importKey("raw", enc.encode(keyMaterial), "PBKDF2", false, ["deriveKey"]);
         const aesKey = await crypto.subtle.deriveKey(
-          {
-            name: "PBKDF2",
-            salt: enc.encode(saltStr),
-            iterations: 60000,
-            hash: "SHA-256"
-          },
+          { name: "PBKDF2", salt: enc.encode(saltStr), iterations: 60000, hash: "SHA-256" },
           baseKey,
           { name: "AES-GCM", length: 256 },
           false,
@@ -1765,9 +2008,98 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     }
 
     // =========================================================================
+    // PEMBUAT STIKER MEWAH CUSTOM
+    // =========================================================================
+    function openStickerMaker() {
+      closePicker();
+      $("makerEmojiInput").value = "☕";
+      $("makerLabelInput").value = "";
+      $("makerSubInput").value = "";
+      state.makerTheme = "stk-gold";
+      const swatches = $("makerThemeSwatches").querySelectorAll(".swatch-btn");
+      swatches.forEach(el => el.classList.toggle("active", el.getAttribute("data-theme") === "stk-gold"));
+      updateMakerPreview();
+      $("stickerMakerModal").classList.remove("hidden");
+      setTimeout(() => $("makerLabelInput").focus(), 60);
+    }
+
+    function closeStickerMaker() {
+      $("stickerMakerModal").classList.add("hidden");
+    }
+
+    function updateMakerPreview() {
+      const emoji = ($("makerEmojiInput").value || "").trim() || "✨";
+      const label = ($("makerLabelInput").value || "").trim() || "JUDUL STIKER";
+      const sub = ($("makerSubInput").value || "").trim();
+      const card = $("makerPreviewCard");
+      card.className = "sticker-card " + state.makerTheme;
+      $("makerPrevEmoji").textContent = emoji;
+      $("makerPrevLabel").textContent = label.toUpperCase();
+      $("makerPrevSub").textContent = sub;
+    }
+
+    async function saveCustomSticker(sendNow) {
+      const emoji = ($("makerEmojiInput").value || "").trim() || "✨";
+      const label = ($("makerLabelInput").value || "").trim();
+      const sub = ($("makerSubInput").value || "").trim();
+
+      if (!label) {
+        showToast("Isi judul stiker dulu bro");
+        $("makerLabelInput").focus();
+        return;
+      }
+
+      const item = {
+        id: "cs_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        emoji: emoji.slice(0, 8),
+        label: label.toUpperCase().slice(0, 22),
+        sub: sub.slice(0, 36),
+        theme: VALID_THEMES.includes(state.makerTheme) ? state.makerTheme : "stk-gold"
+      };
+
+      state.customStickers.unshift(item);
+      state.customStickers = state.customStickers.slice(0, 40);
+      saveCustomStickersStore();
+      closeStickerMaker();
+
+      if (sendNow) {
+        await sendCustomSticker(item);
+        showToast("Stiker disimpan & terkirim!");
+      } else {
+        state.pickerOpen = true;
+        state.pickerTab = "sticker";
+        state.stickerCat = "Koleksiku";
+        $("pickerDrawer").classList.remove("hidden");
+        $("emojiToggleBtn").classList.add("active");
+        switchPickerTab("sticker");
+        showToast("Stiker tersimpan di ⭐ Koleksiku");
+      }
+    }
+
+    function deleteCustomSticker(id) {
+      if (!confirm("Hapus stiker ini dari koleksi Anda?")) return;
+      state.customStickers = state.customStickers.filter(s => s.id !== id);
+      saveCustomStickersStore();
+      renderPicker();
+      showToast("Stiker dihapus dari koleksi");
+    }
+
+    async function sendCustomSticker(cs) {
+      closePicker();
+      if (state.editingMsgId) cancelEdit();
+      await dispatchMessage({
+        text: "",
+        img: "",
+        sticker: "",
+        customSticker: { emoji: cs.emoji, label: cs.label, sub: cs.sub || "", theme: cs.theme || "stk-gold" }
+      });
+    }
+
+    // =========================================================================
     // KOMPRESI FOTO OTOMATIS (HTML5 CANVAS)
     // =========================================================================
     function triggerPhotoPick() {
+      if (state.editingMsgId) cancelEdit();
       closePicker();
       $("photoInput").value = "";
       $("photoInput").click();
@@ -1865,9 +2197,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     }
 
     // =========================================================================
-    // BALAS PESAN (REPLY)
+    // BALAS & EDIT PESAN
     // =========================================================================
     function makeSnippet(msg) {
+      if (msg.customSticker && msg.customSticker.label) {
+        return (msg.customSticker.emoji || "✨") + " Stiker: " + msg.customSticker.label;
+      }
       if (msg.sticker) {
         const s = STICKER_MAP[msg.sticker];
         return s ? (s.emoji + " Stiker: " + s.label) : "✨ Stiker";
@@ -1879,6 +2214,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     function startReply(msgId) {
       const msg = state.messages.get(msgId);
       if (!msg) return;
+      if (state.editingMsgId) cancelEdit();
       state.replyTo = { id: msg.id, sender: msg.sender, snippet: makeSnippet(msg) };
       $("replyStripSender").textContent = "Membalas " + msg.sender;
       $("replyStripText").textContent = state.replyTo.snippet;
@@ -1891,12 +2227,125 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       $("replyStrip").classList.add("hidden");
     }
 
+    function startEdit(msgId) {
+      const msg = state.messages.get(msgId);
+      if (!msg || msg.sender !== state.name || msg.sticker || msg.customSticker) return;
+      cancelReply();
+      cancelPendingPhoto();
+      closePicker();
+
+      state.editingMsgId = msgId;
+      $("editStripText").textContent = makeSnippet(msg) || "(Pesan foto)";
+      $("editStrip").classList.remove("hidden");
+
+      const input = $("msgInput");
+      input.value = msg.text || "";
+      input.style.height = "auto";
+      input.style.height = Math.min(input.scrollHeight, 110) + "px";
+      input.focus();
+      input.setSelectionRange(input.value.length, input.value.length);
+
+      $("sendBtn").classList.add("edit-save");
+      $("sendBtn").title = "Simpan Perubahan";
+      $("sendIconPlane").classList.add("hidden");
+      $("sendIconCheck").classList.remove("hidden");
+    }
+
+    function cancelEdit() {
+      state.editingMsgId = null;
+      $("editStrip").classList.add("hidden");
+      $("sendBtn").classList.remove("edit-save");
+      $("sendBtn").title = "Kirim Pesan";
+      $("sendIconPlane").classList.remove("hidden");
+      $("sendIconCheck").classList.add("hidden");
+      const input = $("msgInput");
+      input.value = "";
+      input.style.height = "auto";
+    }
+
+    async function saveEditedMessage(newText) {
+      const msgId = state.editingMsgId;
+      const msg = state.messages.get(msgId);
+      if (!msg) { cancelEdit(); return; }
+
+      if (!newText && !msg.img) {
+        showToast("Teks pesan tidak boleh kosong");
+        return;
+      }
+
+      if (newText === msg.text) {
+        cancelEdit();
+        return;
+      }
+
+      const scriptUrl = getScriptUrl();
+      if (validateGasUrl(scriptUrl)) { openSettingsModal(); return; }
+
+      const prevText = msg.text;
+      const prevEdited = msg.edited;
+      const targetHash = state.roomHash;
+
+      cancelEdit();
+
+      // Update tampilan langsung (optimistic UI)
+      msg.text = newText;
+      msg.edited = true;
+      msg.pending = true;
+      updateMessageRowInPlace(msg);
+
+      try {
+        const payloadObj = { sender: msg.sender, edited: true };
+        if (msg.text) payloadObj.text = msg.text;
+        if (msg.img) payloadObj.img = msg.img;
+        if (msg.reply) payloadObj.reply = msg.reply;
+
+        const encryptedPayload = await encryptData(payloadObj);
+        if (encryptedPayload.length > 48500) {
+          throw new Error("Ukuran pesan terlalu besar");
+        }
+
+        const res = await fetch(scriptUrl, {
+          method: "POST",
+          redirect: "follow",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "edit",
+            id: msgId,
+            room: targetHash,
+            payload: encryptedPayload
+          })
+        });
+
+        const json = await res.json();
+        if (json.status !== "ok") throw new Error(json.message || "Gagal mengedit pesan");
+
+        msg.rawPayload = encryptedPayload;
+        msg.pending = false;
+        updateMessageRowInPlace(msg);
+        saveRoomCache(targetHash);
+        showToast("Pesan berhasil diperbarui");
+      } catch (err) {
+        msg.text = prevText;
+        msg.edited = prevEdited;
+        msg.pending = false;
+        updateMessageRowInPlace(msg);
+        showToast("Gagal edit: " + (err.message || "pastikan Code.gs sudah di-deploy versi baru"));
+      }
+    }
+
     function findMessageRow(msgId) {
       const rows = $("chatFeed").querySelectorAll("[data-msg-id]");
       for (let i = 0; i < rows.length; i++) {
         if (rows[i].getAttribute("data-msg-id") === msgId) return rows[i];
       }
       return null;
+    }
+
+    function updateMessageRowInPlace(msg) {
+      const row = findMessageRow(msg.id);
+      if (row) {
+        row.outerHTML = buildMessageHtml(msg);
+      }
     }
 
     function jumpToMessage(msgId) {
@@ -1927,6 +2376,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       state.pickerTab = tab;
       $("tabEmojiBtn").classList.toggle("active", tab === "emoji");
       $("tabStickerBtn").classList.toggle("active", tab === "sticker");
+      $("openMakerTopBtn").classList.toggle("hidden", tab !== "sticker");
       renderPicker();
     }
 
@@ -1936,6 +2386,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     function renderPicker() {
       const catsEl = $("pickerCats");
       const bodyEl = $("pickerBody");
+      $("openMakerTopBtn").classList.toggle("hidden", state.pickerTab !== "sticker");
 
       if (state.pickerTab === "emoji") {
         catsEl.innerHTML = EMOJI_CATS.map(c =>
@@ -1958,22 +2409,50 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
           '<button type="button" class="emoji-btn" data-emoji="' + em + '">' + em + "</button>"
         ).join("") + "</div>";
       } else {
-        const sCats = ["Semua", "Sapaan", "Reaksi", "Nongkrong", "Semangat", "Kocak"];
-        catsEl.innerHTML = sCats.map(c =>
-          '<button type="button" class="cat-pill ' + (state.stickerCat === c ? "active" : "") + '" onclick="selectStickerCat(\'' + c + '\')">' +
-            c +
-          "</button>"
-        ).join("");
+        const sCats = ["Semua", "Koleksiku", "Sapaan", "Reaksi", "Nongkrong", "Semangat", "Kocak"];
+        catsEl.innerHTML = sCats.map(c => {
+          const label = c === "Koleksiku" ? ("⭐ Koleksiku (" + state.customStickers.length + ")") : c;
+          return '<button type="button" class="cat-pill ' + (state.stickerCat === c ? "active" : "") + '" onclick="selectStickerCat(\'' + c + '\')">' + label + "</button>";
+        }).join("");
+
+        let cardsHtml = "";
+
+        if (state.stickerCat === "Koleksiku" || state.stickerCat === "Semua") {
+          cardsHtml += state.customStickers.map(s =>
+            '<div class="sticker-pick-wrap">' +
+              '<button type="button" class="sticker-del-badge" title="Hapus stiker ini" data-del-custom="' + escapeHtml(s.id) + '">✕</button>' +
+              '<button type="button" class="sticker-pick-btn ' + escapeHtml(s.theme) + '" data-custom-sticker="' + escapeHtml(s.id) + '">' +
+                '<div class="sticker-emoji">' + escapeHtml(s.emoji) + "</div>" +
+                '<div class="sticker-label">' + escapeHtml(s.label) + "</div>" +
+                '<div class="sticker-sub">' + escapeHtml(s.sub || "") + "</div>" +
+              "</button>" +
+            "</div>"
+          ).join("");
+        }
+
+        if (state.stickerCat === "Koleksiku") {
+          if (state.customStickers.length === 0) {
+            bodyEl.innerHTML =
+              '<div style="text-align:center;padding:24px 12px;color:var(--text-muted);font-size:0.78rem;line-height:1.6;">' +
+                "Belum ada stiker buatan sendiri.<br>" +
+                '<button type="button" class="invite-cta-btn" onclick="openStickerMaker()">✨ + Buat Stiker Pertama</button>' +
+              "</div>";
+            return;
+          }
+          bodyEl.innerHTML = '<div class="sticker-grid">' + cardsHtml + "</div>";
+          return;
+        }
 
         const filtered = state.stickerCat === "Semua" ? STICKERS : STICKERS.filter(s => s.cat === state.stickerCat);
-
-        bodyEl.innerHTML = '<div class="sticker-grid">' + filtered.map(s =>
+        cardsHtml += filtered.map(s =>
           '<button type="button" class="sticker-pick-btn ' + s.theme + '" data-sticker="' + s.id + '">' +
             '<div class="sticker-emoji">' + s.emoji + "</div>" +
             '<div class="sticker-label">' + escapeHtml(s.label) + "</div>" +
             '<div class="sticker-sub">' + escapeHtml(s.sub) + "</div>" +
           "</button>"
-        ).join("") + "</div>";
+        ).join("");
+
+        bodyEl.innerHTML = '<div class="sticker-grid">' + cardsHtml + "</div>";
       }
     }
 
@@ -1993,11 +2472,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     async function sendSticker(stickerId) {
       if (!STICKER_MAP[stickerId]) return;
       closePicker();
+      if (state.editingMsgId) cancelEdit();
       await dispatchMessage({ text: "", img: "", sticker: stickerId });
     }
 
     // =========================================================================
-    // MANAJEMEN NAMA & TAB RUANG (HYBRID TERBUKA + RAHASIA)
+    // MANAJEMEN NAMA & TAB RUANG
     // =========================================================================
     function openNameModal() {
       const input = $("nameInput");
@@ -2045,12 +2525,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
     function getOpenRoomsMerged() {
       const map = new Map();
-      map.set(DEFAULT_ROOM.toLowerCase(), {
-        name: DEFAULT_ROOM,
-        hash: "",
-        lastActive: 0,
-        isDefault: true
-      });
+      map.set(DEFAULT_ROOM.toLowerCase(), { name: DEFAULT_ROOM, hash: "", lastActive: 0, isDefault: true });
 
       for (const r of state.serverRooms) {
         if (!r || !r.name) continue;
@@ -2089,7 +2564,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       const openRooms = getOpenRoomsMerged();
       let html = "";
 
-      // 1. Ruang Rahasia (Khusus perangkat ini) muncul duluan dengan ikon gembok
       for (const sr of state.secretRooms) {
         const isCurrent = Boolean(state.roomKey) && sr.key === state.roomKey;
         const safeName = escapeHtml(sr.name);
@@ -2100,7 +2574,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
           "</button>";
       }
 
-      // 2. Ruang Terbuka (Umum)
       for (const r of openRooms) {
         const isCurrent = !state.roomKey && r.name.toLowerCase() === state.roomDisplay.toLowerCase();
         const safeName = escapeHtml(r.name);
@@ -2122,7 +2595,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     }
 
     function renderRoomsList() {
-      // Bagian Ruang Rahasia
       const secretSec = $("secretRoomsSection");
       const secretList = $("secretRoomsList");
 
@@ -2150,7 +2622,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
         secretList.innerHTML = "";
       }
 
-      // Bagian Ruang Terbuka
       const listEl = $("serverRoomsList");
       const openRooms = getOpenRoomsMerged();
       listEl.innerHTML = openRooms.map(r => {
@@ -2174,11 +2645,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
     async function submitNewRoom() {
       const raw = $("newRoomInput").value.trim();
-      if (!raw) {
-        showToast("Ketik nama ruang dulu");
-        $("newRoomInput").focus();
-        return;
-      }
+      if (!raw) { showToast("Ketik nama ruang dulu"); $("newRoomInput").focus(); return; }
 
       const btn = $("createRoomBtn");
       const isSecret = state.createMode === "secret";
@@ -2187,13 +2654,11 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
       try {
         if (isSecret) {
-          // MODE RAHASIA: Buat kunci acak, JANGAN daftarkan ke tab Rooms Spreadsheet
           const key = generateSecretKey();
           closeRoomModal();
           await enterRoom(raw, key);
           showToast("🔒 Ruang rahasia siap! Bagikan link-nya ke lawan bicara.");
         } else {
-          // MODE TERBUKA: Daftarkan ke tab Rooms Spreadsheet agar semua perangkat melihatnya
           const sec = await deriveRoomSecurity(raw, "");
           const scriptUrl = getScriptUrl();
 
@@ -2202,16 +2667,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
               method: "POST",
               redirect: "follow",
               headers: { "Content-Type": "text/plain;charset=utf-8" },
-              body: JSON.stringify({
-                action: "create_room",
-                room: sec.roomHash,
-                roomName: raw,
-                ts: Date.now()
-              })
+              body: JSON.stringify({ action: "create_room", room: sec.roomHash, roomName: raw, ts: Date.now() })
             });
             const json = await res.json();
             if (json.status === "ok" && Array.isArray(json.rooms)) {
               state.serverRooms = json.rooms;
+              safeSet("aurum_cached_rooms", JSON.stringify(json.rooms));
             }
           }
 
@@ -2234,8 +2695,9 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
       showToast("Menghapus ruang rahasia...");
       try {
+        const sec = await deriveRoomSecurity(roomName, secretKey);
+        try { window.localStorage.removeItem("aurum_cache_" + sec.roomHash); } catch (_) {}
         if (!validateGasUrl(scriptUrl)) {
-          const sec = await deriveRoomSecurity(roomName, secretKey);
           await fetch(scriptUrl, {
             method: "POST",
             redirect: "follow",
@@ -2268,6 +2730,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
           const sec = await deriveRoomSecurity(roomName, "");
           targetHash = sec.roomHash;
         }
+        try { window.localStorage.removeItem("aurum_cache_" + targetHash); } catch (_) {}
         const res = await fetch(scriptUrl, {
           method: "POST",
           redirect: "follow",
@@ -2277,7 +2740,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
         const json = await res.json();
         if (json.status !== "ok") throw new Error(json.message);
 
-        if (Array.isArray(json.rooms)) state.serverRooms = json.rooms;
+        if (Array.isArray(json.rooms)) {
+          state.serverRooms = json.rooms;
+          safeSet("aurum_cached_rooms", JSON.stringify(json.rooms));
+        }
         renderRoomTabs(false);
         renderRoomsList();
 
@@ -2294,6 +2760,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     async function enterRoom(roomName, secretKey) {
       stopPolling();
       cancelReply();
+      cancelEdit();
       cancelPendingPhoto();
       closePicker();
 
@@ -2307,9 +2774,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       state.lastRenderedDay = "";
       state.initialLoaded = false;
 
-      if (cleanKey) {
-        saveSecretRoomLocal(cleanName, cleanKey);
-      }
+      if (cleanKey) saveSecretRoomLocal(cleanName, cleanKey);
 
       safeSet("aurum_last_room", cleanName);
       safeSet("aurum_last_key", cleanKey);
@@ -2317,24 +2782,32 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       try {
         const url = new URL(window.location.href);
         url.searchParams.set("room", cleanName);
-        if (cleanKey) {
-          url.searchParams.set("key", cleanKey);
-        } else {
-          url.searchParams.delete("key");
-        }
+        if (cleanKey) url.searchParams.set("key", cleanKey);
+        else url.searchParams.delete("key");
         window.history.replaceState({}, "", url.toString());
       } catch (_) {}
 
       renderRoomTabs(true);
-      setConnectionStatus("", "Menghubungkan...", "");
-      $("chatFeed").innerHTML =
-        '<div class="empty-state ' + (cleanKey ? "secret-box" : "") + '">' +
-          "Memuat obrolan " + (cleanKey ? "rahasia <strong>🔒 " : "ruang <strong>") + escapeHtml(cleanName) + "</strong>..." +
-        "</div>";
 
       const sec = await deriveRoomSecurity(cleanName, cleanKey);
       state.roomHash = sec.roomHash;
       state.cryptoKey = sec.cryptoKey;
+
+      // MUAT INSTAN DARI CACHE LOKAL SEBELUM MENUNGGU SERVER
+      const cached = loadRoomCache(state.roomHash);
+      if (cached.length > 0) {
+        for (const m of cached) {
+          if (m && m.id) state.messages.set(m.id, { ...m, pending: false });
+        }
+        renderMessages(true, true);
+        setConnectionStatus("", "Menyinkronkan...", "");
+      } else {
+        setConnectionStatus("", "Menghubungkan...", "");
+        $("chatFeed").innerHTML =
+          '<div class="empty-state ' + (cleanKey ? "secret-box" : "") + '">' +
+            "Memuat obrolan " + (cleanKey ? "rahasia <strong>🔒 " : "ruang <strong>") + escapeHtml(cleanName) + "</strong>..." +
+          "</div>";
+      }
 
       await fetchMessages(true);
       startPolling();
@@ -2412,9 +2885,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     }
 
     function getConnectedLabel() {
-      if (state.roomKey) {
-        return state.useWebCrypto ? "🔒 Privat • AES-256" : "🔒 Ruang Rahasia";
-      }
+      if (state.roomKey) return state.useWebCrypto ? "🔒 Privat • AES-256" : "🔒 Ruang Rahasia";
       return state.useWebCrypto ? "Terhubung • AES-256" : "Terhubung";
     }
 
@@ -2425,7 +2896,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       const urlErr = validateGasUrl(scriptUrl);
       if (urlErr) {
         setConnectionStatus("error", "Server belum diatur", urlErr);
-        if (!state.initialLoaded) {
+        if (!state.initialLoaded && state.messages.size === 0) {
           $("chatFeed").innerHTML = '<div class="empty-state">Server belum terhubung.<br><br>Ketuk tombol <strong>Atur Server</strong> di atas untuk menempel URL Web App Google Apps Script.</div>';
         }
         return;
@@ -2451,6 +2922,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
           const prevSig = state.serverRooms.map(r => r.name).join("|");
           const nextSig = json.rooms.map(r => r.name).join("|");
           state.serverRooms = json.rooms;
+          safeSet("aurum_cached_rooms", JSON.stringify(json.rooms));
           if (prevSig !== nextSig || !state.initialLoaded) {
             renderRoomTabs(false);
           }
@@ -2460,30 +2932,38 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
         let hasNewIncoming = false;
         let changed = false;
         let deletedAny = false;
+        const editedIds = [];
         const serverIds = new Set();
 
         for (const item of json.messages) {
           serverIds.add(item.id);
           const existing = state.messages.get(item.id);
 
-          if (!existing || existing.pending) {
+          // Dekripsi ulang jika pesan baru, masih pending, atau payload berubah (diedit)
+          if (!existing || existing.pending || existing.rawPayload !== item.payload) {
             try {
               const decoded = await decryptData(item.payload);
-              if (decoded && (typeof decoded.text === "string" || decoded.img || decoded.sticker)) {
+              if (decoded && (typeof decoded.text === "string" || decoded.img || decoded.sticker || decoded.customSticker)) {
+                const isEditedUpdate = Boolean(existing && !existing.pending && existing.rawPayload !== item.payload);
                 if (!existing && state.initialLoaded && decoded.sender !== state.name) {
                   hasNewIncoming = true;
                 }
-                state.messages.set(item.id, {
+                const nextMsg = {
                   id: item.id,
                   ts: item.ts,
                   sender: decoded.sender || "Anonim",
                   text: decoded.text || "",
                   img: decoded.img || "",
                   sticker: decoded.sticker || "",
+                  customSticker: decoded.customSticker || null,
                   reply: decoded.reply || null,
+                  edited: Boolean(decoded.edited),
+                  rawPayload: item.payload,
                   pending: false
-                });
+                };
+                state.messages.set(item.id, nextMsg);
                 changed = true;
+                if (isEditedUpdate) editedIds.push(item.id);
               }
             } catch (_) {}
           }
@@ -2498,7 +2978,16 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
         }
 
         if (!state.initialLoaded || changed) {
-          renderMessages(Boolean(forceScroll) || hasNewIncoming, !state.initialLoaded || deletedAny);
+          if (deletedAny || !state.initialLoaded) {
+            renderMessages(Boolean(forceScroll) || hasNewIncoming, true);
+          } else {
+            for (const eid of editedIds) {
+              const m = state.messages.get(eid);
+              if (m) updateMessageRowInPlace(m);
+            }
+            renderMessages(Boolean(forceScroll) || hasNewIncoming, false);
+          }
+          saveRoomCache(activeHash);
         }
 
         if (hasNewIncoming) playChime();
@@ -2517,6 +3006,13 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     async function sendMessage() {
       const input = $("msgInput");
       const text = input.value.trim();
+
+      // Jika sedang dalam Mode Edit Pesan
+      if (state.editingMsgId) {
+        await saveEditedMessage(text);
+        return;
+      }
+
       const img = state.pendingPhoto ? state.pendingPhoto.dataUrl : "";
       if (!text && !img) return;
 
@@ -2525,7 +3021,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       cancelPendingPhoto();
       closePicker();
 
-      await dispatchMessage({ text: text, img: img, sticker: "" });
+      await dispatchMessage({ text: text, img: img, sticker: "", customSticker: null });
     }
 
     async function dispatchMessage(opts) {
@@ -2552,7 +3048,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
         text: opts.text || "",
         img: opts.img || "",
         sticker: opts.sticker || "",
+        customSticker: opts.customSticker || null,
         reply: replyObj,
+        edited: false,
+        rawPayload: "",
         pending: true
       };
 
@@ -2564,6 +3063,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
         if (msgObj.text) payloadObj.text = msgObj.text;
         if (msgObj.img) payloadObj.img = msgObj.img;
         if (msgObj.sticker) payloadObj.sticker = msgObj.sticker;
+        if (msgObj.customSticker) payloadObj.customSticker = msgObj.customSticker;
         if (msgObj.reply) payloadObj.reply = msgObj.reply;
 
         const encryptedPayload = await encryptData(payloadObj);
@@ -2571,7 +3071,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
           throw new Error("Ukuran pesan melebihi batas sel Spreadsheet");
         }
 
-        // PENTING: Jika Ruang Rahasia, roomName dikosongkan agar tidak tercatat di tab Rooms!
         const res = await fetch(scriptUrl, {
           method: "POST",
           redirect: "follow",
@@ -2591,8 +3090,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
         const saved = state.messages.get(msgId);
         if (saved) {
+          saved.rawPayload = encryptedPayload;
           saved.pending = false;
           renderMessages(false, false);
+          saveRoomCache(targetHash);
         }
         setConnectionStatus("online", getConnectedLabel(), "");
       } catch (err) {
@@ -2619,6 +3120,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
         if (json.status !== "ok") throw new Error(json.message);
 
         state.messages.clear();
+        try { window.localStorage.removeItem("aurum_cache_" + state.roomHash); } catch (_) {}
         renderMessages(true, true);
         showToast("Riwayat ruangan bersih");
       } catch (_) {
@@ -2627,7 +3129,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     }
 
     // =========================================================================
-    // SMART DOM RENDER
+    // SMART DOM RENDER + AUTO-LINK AMAN
     // =========================================================================
     function escapeHtml(str) {
       return String(str)
@@ -2636,6 +3138,33 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#039;");
+    }
+
+    function formatMessageText(rawText) {
+      if (!rawText) return "";
+      const urlRegex = /(https?:\/\/[^\s<>"']+|www\.[^\s<>"']+)/gi;
+      let result = "";
+      let lastIndex = 0;
+      let match;
+
+      while ((match = urlRegex.exec(rawText)) !== null) {
+        result += escapeHtml(rawText.slice(lastIndex, match.index));
+        let url = match[0];
+        let trailing = "";
+        while (url.length > 0 && /[.,;:!?)\]]$/.test(url)) {
+          trailing = url.slice(-1) + trailing;
+          url = url.slice(0, -1);
+        }
+        if (url) {
+          const href = /^https?:\/\//i.test(url) ? url : "https://" + url;
+          result += '<a class="chat-link" href="' + escapeHtml(href) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(url) + "</a>";
+        }
+        result += escapeHtml(trailing);
+        lastIndex = match.index + match[0].length;
+      }
+
+      result += escapeHtml(rawText.slice(lastIndex));
+      return result;
     }
 
     function formatTime(ts) {
@@ -2655,7 +3184,11 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
     function buildMessageHtml(msg) {
       const isMine = msg.sender === state.name;
-      const isSticker = Boolean(msg.sticker && STICKER_MAP[msg.sticker]);
+      const isCustomSticker = Boolean(msg.customSticker && msg.customSticker.label);
+      const isBuiltInSticker = Boolean(msg.sticker && STICKER_MAP[msg.sticker]);
+      const isSticker = isCustomSticker || isBuiltInSticker;
+
+      const editedHtml = msg.edited ? '<span class="msg-edited-tag">diedit</span>' : "";
       const statusHtml = isMine
         ? '<span class="msg-status-el">' + (msg.pending ? "⏳" : '<span class="msg-status-ok">✓✓</span>') + "</span>"
         : "";
@@ -2670,7 +3203,16 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       }
 
       let contentHtml = "";
-      if (isSticker) {
+      if (isCustomSticker) {
+        const cs = msg.customSticker;
+        const theme = VALID_THEMES.includes(cs.theme) ? cs.theme : "stk-gold";
+        contentHtml =
+          '<div class="sticker-card ' + theme + '">' +
+            '<div class="sticker-emoji">' + escapeHtml(cs.emoji || "✨") + "</div>" +
+            '<div class="sticker-label">' + escapeHtml(cs.label) + "</div>" +
+            (cs.sub ? '<div class="sticker-sub">' + escapeHtml(cs.sub) + "</div>" : "") +
+          "</div>";
+      } else if (isBuiltInSticker) {
         const s = STICKER_MAP[msg.sticker];
         contentHtml =
           '<div class="sticker-card ' + s.theme + '">' +
@@ -2686,13 +3228,22 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
             "</div>";
         }
         if (msg.text) {
-          contentHtml += "<div>" + escapeHtml(msg.text) + "</div>";
+          contentHtml += "<div>" + formatMessageText(msg.text) + "</div>";
         }
       }
 
+      const editBtnHtml = (isMine && !isSticker)
+        ? '<button type="button" class="msg-action-btn" title="Edit pesan" data-edit-id="' + escapeHtml(msg.id) + '">' +
+            '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+              '<path d="M12 20h9"></path>' +
+              '<path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>' +
+            "</svg>" +
+          "</button>"
+        : "";
+
       const replyBtnHtml =
-        '<button type="button" class="msg-reply-trigger" title="Balas pesan" data-reply-id="' + escapeHtml(msg.id) + '">' +
-          '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+        '<button type="button" class="msg-action-btn" title="Balas pesan" data-reply-id="' + escapeHtml(msg.id) + '">' +
+          '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
             '<polyline points="9 14 4 9 9 4"></polyline>' +
             '<path d="M20 20v-7a4 4 0 0 0-4-4H4"></path>' +
           "</svg>" +
@@ -2704,9 +3255,9 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
             (!isMine ? '<div class="msg-sender">' + escapeHtml(msg.sender) + "</div>" : "") +
             quoteHtml +
             contentHtml +
-            '<div class="msg-meta"><span>' + formatTime(msg.ts) + "</span>" + statusHtml + "</div>" +
+            '<div class="msg-meta">' + editedHtml + "<span>" + formatTime(msg.ts) + "</span>" + statusHtml + "</div>" +
           "</div>" +
-          replyBtnHtml +
+          '<div class="msg-side-actions">' + editBtnHtml + replyBtnHtml + "</div>" +
         "</div>"
       );
     }
@@ -2728,7 +3279,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
             "</div>";
         } else {
           feed.innerHTML =
-            '<div class="empty-state">Ruang <strong>' + escapeHtml(state.roomDisplay) + "</strong> siap dipakai.<br><br>Kirim pesan, foto ringan, atau stiker mewah lewat tombol di bawah.</div>";
+            '<div class="empty-state">Ruang <strong>' + escapeHtml(state.roomDisplay) + "</strong> siap dipakai.<br><br>Kirim pesan, foto ringan, atau buat stiker mewah lewat tombol di bawah.</div>";
         }
         return;
       }
@@ -2780,7 +3331,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     }
 
     // =========================================================================
-    // SHARE LINK (TERBUKA & RAHASIA), AUDIO & MODAL
+    // SHARE LINK, AUDIO & MODAL
     // =========================================================================
     function buildRoomUrl(roomName, secretKey) {
       const r = roomName !== undefined ? roomName : state.roomDisplay;
